@@ -1,5 +1,5 @@
 # Validation
-## 1.  Validate Decimal Attribute
+## 1.  Decimal Validation
 It checks whether the values of your properties are decimal. 
 
 ```csharp
