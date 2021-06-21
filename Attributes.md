@@ -7,10 +7,10 @@ public int Level { get; set; }`
 
 If the value is outside the specified range, it gives the following error.
 
-`{
+```{
   "result": {},
   "errorCodes": [],
   "success": false,
   "message": "Please enter a valid Localized MaxDeliveryDay.",
   "statusCode": 600
-}`
+}```
