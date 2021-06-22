@@ -146,3 +146,29 @@ public string AnyProperties { get; set; }
 ***
 ***
 
+# Action Filter
+## 1. String Parameters Validation
+It provides control of string parameters to be taken in a method. 
+
+
+```csharp
+[HttpGet("Activity/Send/Mail/ForgotPassword/{email}")]
+[OValidateStringParameter(3, 30)]
+public async Task<IActionResult> SendForgotPasswordMailAsync(string email)
+```
+
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [OValidateStringParameter(3, 30)] | "el" | "Email must have a character length in the range 3 to 30." |
+
+If the entered value is not within the specified ranges, the following error is thrown. 
+
+```json
+{
+  "result": {},
+  "errorCodes": [],
+  "success": false,
+  "message": "Email must have a character length in the range 3 to 30.",
+  "statusCode": 400
+}
+ ```
