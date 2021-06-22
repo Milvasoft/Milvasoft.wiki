@@ -19,6 +19,10 @@ If the value is outside the specified range, it gives the following error messag
 }
 ```
 
+
+***
+
+
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
 | [OValidateDecimal(20)] | 15 | Please enter a valid Localized MaxDeliveryDay. |
@@ -28,9 +32,23 @@ If the value is outside the specified range, it gives the following error messag
 Checks if the value is a string and is within the specified number of characters. 
 
 ```csharp
-[OValidateString(2000)]
-public string RemarksToMentor { get; set; }
+[OValidateString(20)]
+public string Descripton{ get; set; }
 ```
+Throws the following error if the given value is more than 20 characters. 
+
+```json
+{
+  "result": {},
+  "errorCodes": [],
+  "success": false,
+  "message": "Description must have a character length in the range 0 to 20.",
+  "statusCode": 600
+}
+```
+
+***
+
 
 ```csharp
 [OValidateString(10, 200)]
