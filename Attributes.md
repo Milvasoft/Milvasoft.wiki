@@ -113,3 +113,31 @@ If the Id is not a guid, the following error message is thrown.
 ***
 
 ## 4. Regex
+Regular expressions are specially encoded text strings used as patterns for matching sets of strings.
+```csharp
+[MilvaRegex(typeof(SharedResource), IsRequired = false)]
+public string Email { get; set; }
+```
+
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [MilvaRegex(typeof(SharedResource), IsRequired = false)] | "email" | "Email is not in the correct format. Please enter in this format: sample@milvasoft.com" |
+
+If the entered values do not match the specified regex, the following error is thrown. 
+
+```json
+{
+  "result": {},
+  "errorCodes": [],
+  "success": false,
+  "message": "Email is not in the correct format. Please enter in this format: sample@milvasoft.com",
+  "statusCode": 600
+}
+ ```
+
+Also, the desired regex pattern can be applied by writing it into the attribute. 
+
+```csharp
+[MilvaRegex("AnyPattern")]
+public string AnyProperties { get; set; }
+```
