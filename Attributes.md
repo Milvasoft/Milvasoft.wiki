@@ -172,6 +172,11 @@ If the entered value is not within the specified ranges, the following error is 
   "statusCode": 400
 }
  ```
+
+
+***
+***
+
 ## 2. Id Parameters Validation
 Specifies that the class or method that this attribute is applied to requires the specified the valid id.
 
@@ -183,3 +188,6 @@ public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 | Attribute        | Exception |
 | ------------- |:-----:|
 | [OValidateIdParameter(EntityName = "Mentor")] | "Please select a valid Mentor." |
+
+***
+***
