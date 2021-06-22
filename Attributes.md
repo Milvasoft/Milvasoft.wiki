@@ -35,6 +35,11 @@ Checks if the value is a string and is within the specified number of characters
 [OValidateString(20)]
 public string Descripton{ get; set; }
 ```
+
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [OValidateString(20)] | "Assignment Description!!!!!!" | Description must have a character length in the range 0 to 20. |
+
 Throws the following error if the given value is more than 20 characters. 
 
 ```json
