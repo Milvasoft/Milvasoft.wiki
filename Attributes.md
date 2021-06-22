@@ -83,6 +83,10 @@ It provides control of the Id value.
 public Guid MentorId { get; set; }
 ```
 
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [OValidateId] | "3" | "Error converting value \"3\" to type 'System.Guid'. Path 'MentorId', line 1, position 168." |
+
 If the Id is not a guid, the following error message is thrown. 
 
 ```json
