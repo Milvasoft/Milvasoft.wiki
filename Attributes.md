@@ -58,7 +58,7 @@ If the Id is not a guid, the following error message is thrown.
   "result": {},
   "errorCodes": [],
   "success": false,
-  "message": "Error converting value \"3\" to type 'System.Guid'. Path 'professionId', line 1, position 168.",
+  "message": "Error converting value \"3\" to type 'System.Guid'. Path 'MentorId', line 1, position 168.",
   "statusCode": 600
 }
 ```
