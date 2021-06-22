@@ -38,7 +38,7 @@ public string Descripton{ get; set; }
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateString(20)] | "Assignment Description!!!!!!" | Description must have a character length in the range 0 to 20. |
+| [OValidateString(20)] | "Assignment Description!!!!!!" | "Description must have a character length in the range 0 to 20." |
 
 Throws the following error if the given value is more than 20 characters. 
 
@@ -59,6 +59,10 @@ Throws the following error if the given value is more than 20 characters.
 [OValidateString(10, 200)]
 public string Title { get; set; }
 ```
+
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [OValidateString(10, 200)] | "Assignmen" | "Title must have a character length in the range 10 to 200." |
 
 If the value is outside the specified range, it gives the following error message.
 
