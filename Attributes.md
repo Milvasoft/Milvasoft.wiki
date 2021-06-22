@@ -1,4 +1,6 @@
 # Validation
+
+
 ## 1.  Decimal Validation
 It checks if the value is decimal and within certain ranges. 
 
@@ -27,6 +29,10 @@ If the value is outside the specified range, it gives the following error messag
 | ------------- |:-------------:| :-----:|
 | [OValidateDecimal(20)] | 15 | Please enter a valid Localized MaxDeliveryDay. |
 | [OValidateDecimal]    | "s"|  Could not convert string to integer: s. Path 'level', line 1, position 117. |
+
+***
+***
+
 
 ## 2. String Validation
 Checks if the value is a string and is within the specified number of characters. 
@@ -76,6 +82,10 @@ If the value is outside the specified range, it gives the following error messag
 }
 ```
 
+***
+
+***
+
 ## 3. Id Validation
 It provides control of the Id value. 
 ```csharp
@@ -98,3 +108,5 @@ If the Id is not a guid, the following error message is thrown.
   "statusCode": 600
 }
 ```
+
+***
