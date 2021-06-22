@@ -110,3 +110,6 @@ If the Id is not a guid, the following error message is thrown.
 ```
 
 ***
+***
+
+## 4. Regex
