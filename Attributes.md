@@ -25,7 +25,12 @@ If the value is outside the specified range, it gives the following error messag
 | [OValidateDecimal]    | "s"|  Could not convert string to integer: s. Path 'level', line 1, position 117. |
 
 ## 2. String Validation
- Checks if the value is a string and is within the specified number of characters. 
+Checks if the value is a string and is within the specified number of characters. 
+
+```csharp
+[OValidateString(2000)]
+public string RemarksToMentor { get; set; }
+```
 
 ```csharp
 [OValidateString(10, 200)]
