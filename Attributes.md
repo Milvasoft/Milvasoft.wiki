@@ -194,3 +194,14 @@ public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 
 ## 3. Validation Filter
 Provides the attribute validation exclude opportunity.
+
+```csharp
+[OValidationFilter(DisabledProperties = "OrderedId")]
+public async Task<IActionResult> TakeBackCustomCustomerPayment(List<CustomCustomerPaymentDTO> customCustomerPaidList, int customCustomerId)
+```
+| Properties        | Description|
+| :-------------: |:-----:|
+| DisabledProperties | "Defines the features will be cancelled required." |
+| DisabledNestedProperties | "Defines the features will be cancelled required." |
+| AssemblyTypeForNestedProps | "Assembly type for disable nested type prop validations." |
+| DTOFolderAssemblyName| "Folder assembly name for disable nested type prop validations." |
