@@ -199,6 +199,12 @@ public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 | ------------- |:-----:|
 | [OValidateIdParameter(EntityName = "Mentor")] | "Please select a valid Mentor." |
 
+
+***
+| Properties        | Description|
+| :-------------: |:-----:|
+| EntityName| "Gets or sets error message content." |
+
 ***
 ***
 
