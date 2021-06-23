@@ -173,6 +173,16 @@ If the entered value is not within the specified ranges, the following error is 
 }
  ```
 
+***
+
+| Properties        | Description|
+| :-------------: |:-----:|
+| MemberNameLocalizerKey | "Gets or sets the error message spesific content." |
+| MaximumLength| "Gets the maximum acceptable length of the string." |
+| MinimumLength| "Gets or sets the minimum acceptable length of the string." |
+| ResourceType| "Dummy class type for resource location." |
+| MailContent| "If injection attack exist. Validation method will be send mail." |
+
 
 ***
 ***
