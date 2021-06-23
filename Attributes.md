@@ -31,6 +31,15 @@ If the value is outside the specified range, it gives the following error messag
 | [OValidateDecimal]    | "s"|  Could not convert string to integer: s. Path 'level', line 1, position 117. |
 
 ***
+| Properties        | Description|
+| :-------------: |:-----:|
+| LocalizerKey| "Gets or sets the error message spesific content." |
+| FullMessage| "Gets or sets the full error message spesific content." |
+| MinValue| "Minimum decimal value of requested validate scope." |
+| MaxValue| "Maximum decimal value of requested validate scope." |
+
+
+***
 ***
 
 
@@ -83,6 +92,16 @@ If the value is outside the specified range, it gives the following error messag
 ```
 
 ***
+| Properties        | Description|
+| :-------------: |:-----:|
+| MemberNameLocalizerKey| "Gets or sets the error message spesific content." |
+| MaximumLength| "Gets the maximum acceptable length of the string." |
+| MinimumLength| "Gets or sets the minimum acceptable length of the string." |
+| MailContent| "If injection attack exist. Validation method will be send mail. " |
+| ResourceType| "Dummy class type for resource location." |
+
+
+***
 
 ***
 
@@ -108,6 +127,14 @@ If the Id is not a guid, the following error message is thrown.
   "statusCode": 600
 }
 ```
+
+***
+| Properties        | Description|
+| :-------------: |:-----:|
+| MemberNameLocalizerKey| "Gets or sets member name localizer key." |
+| ErrorMessageLocalizerKey| "Gets or sets error message localizer key." |
+| DontCheckNullable| "If this is true, validation method won't check list is null." |
+
 
 ***
 ***
@@ -141,6 +168,13 @@ Also, the desired regex pattern can be applied by writing it into the attribute.
 [MilvaRegex("AnyPattern")]
 public string AnyProperties { get; set; }
 ```
+
+***
+| Properties        | Description|
+| :-------------: |:-----:|
+| MemberNameLocalizerKey| "Gets or sets the error message spesific content." |
+| ExampleFormatLocalizerKey| "Gets or sets localized examle regex format." |
+| IsRequired| "Gets or sets property is required." |
 
 
 ***
