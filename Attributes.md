@@ -255,3 +255,8 @@ public async Task<IActionResult> TakeBackCustomCustomerPayment(List<CustomCustom
 | DisabledNestedProperties | "Defines the features will be cancelled required." |
 | AssemblyTypeForNestedProps | "Assembly type for disable nested type prop validations." |
 | DTOFolderAssemblyName| "Folder assembly name for disable nested type prop validations." |
+
+***
+
+***
+
