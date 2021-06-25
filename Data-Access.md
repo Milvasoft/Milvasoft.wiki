@@ -55,7 +55,7 @@ Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name
 
 ### 3.4.Get First Or Default
 
-Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
+Returns first entity or default value which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 
 ```csharp
 public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
@@ -66,7 +66,7 @@ var assignment = await _assignmentRepository.GetFirstOrDefaultAsync(i => i.Level
 ```
 
 ***
- Returns all entities which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
+ Returns first entity or default value which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition. 
 ```csharp
 public virtual async Task<TEntity> GetFirstOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
  Expression<Func<TEntity, bool>> conditionExpression = null)
@@ -85,7 +85,7 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
 
 
 ### 3.5.Get Single Or Default
-Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
+Returns single entity or default value which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<TEntity> GetSingleOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
 ```
@@ -95,7 +95,7 @@ var assignment = await _assignmentRepository.GetSingleOrDefaultAsync(i => i.Leve
 ```
 
 ***
- Returns all entities which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
+ Returns single entity or default value which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<TEntity> GetSingleOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
  Expression<Func<TEntity, bool>> conditionExpression = null)
