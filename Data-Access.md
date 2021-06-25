@@ -25,3 +25,88 @@ Then we can access all the properties and all methods of ``BaseRepository`` via 
 
 
 ## Methods
+
+### Soft Delete State
+
+Determines whether soft deleted entities in the database are fetched from the database.
+
+
+***
+***
+
+
+
+### Reset Soft Delete State
+
+Determines whether the default value of the variable that determines the status of deleted data in the database is assigned to the default value after database operation.
+
+***
+***
+
+
+### Create Is Deleted False Expression
+
+Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name="TEntity"/>`` is assignable from ``<see cref="FullAuditableEntity{TKey}"/>``.
+
+***
+***
+
+
+
+### Get First Or Default
+
+Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
+
+```csharp
+public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+var assignment = await _assignmentRepository.GetFirstOrDefaultAsync(i => i.Level == level && i.ProfessionId == professionId).ConfigureAwait(false);
+```
+
+***
+ Returns all entities which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<TEntity> GetFirstOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
+ Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+Func<IIncludable<Mentor>, IIncludable> includes = i => i.Include(p => p.Students)
+                                                        .Include(p => p.Professions)
+                                                        .Include(p => p.PublishedAnnouncements);
+
+var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.AppUser.UserName == _loggedUser).ConfigureAwait(false);
+```
+
+***
+***
+
+
+### Get Single Or Default
+Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<TEntity> GetSingleOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+var assignment = await _assignmentRepository.GetSingleOrDefaultAsync(i => i.Level == level && i.ProfessionId == professionId).ConfigureAwait(false);
+```
+
+***
+ Returns all entities which IsDeleted condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<TEntity> GetSingleOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
+ Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+Func<IIncludable<Mentor>, IIncludable> includes = i => i.Include(p => p.Students)
+                                                        .Include(p => p.Professions)
+                                                        .Include(p => p.PublishedAnnouncements);
+
+var mentor = await _mentorRepository.GetSingleOrDefaultAsync(includes, p => p.AppUser.UserName == _loggedUser).ConfigureAwait(false);
+```
+***
+***
