@@ -1,8 +1,8 @@
 # EF Core
-## What is the Repository Design Pattern?
+##  1.What is the Repository Design Pattern?
 The repository pattern is intended to create an abstraction layer between the data access layer and the business logic layer of an application. It is a data access pattern that prompts a more loosely coupled approach to data access. We create the data access logic in a separate class, or set of classes, called a repository with the responsibility of persisting the application's business model. For more information https://www.c-sharpcorner.com/article/repository-pattern-in-asp-net-core/ .
 
-## Dependency Injection
+## 2.Dependency Injection
 
 ```csharp
 services.AddScoped<IContextRepository<EducationAppDbContext>, ContextRepository<EducationAppDbContext>>();
@@ -24,9 +24,9 @@ Then we can access all the properties and all methods of ``BaseRepository`` via 
 ***
 
 
-## Methods
+## 3.Methods
 
-### Soft Delete State
+### 3.1.Soft Delete State
 
 Determines whether soft deleted entities in the database are fetched from the database.
 
@@ -36,7 +36,7 @@ Determines whether soft deleted entities in the database are fetched from the da
 
 
 
-### Reset Soft Delete State
+### 3.2.Reset Soft Delete State
 
 Determines whether the default value of the variable that determines the status of deleted data in the database is assigned to the default value after database operation.
 
@@ -44,7 +44,7 @@ Determines whether the default value of the variable that determines the status 
 ***
 
 
-### Create Is Deleted False Expression
+### 3.3.Create Is Deleted False Expression
 
 Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name="TEntity"/>`` is assignable from ``<see cref="FullAuditableEntity{TKey}"/>``.
 
@@ -53,7 +53,7 @@ Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name
 
 
 
-### Get First Or Default
+### 3.4.Get First Or Default
 
 Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 
@@ -84,7 +84,7 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
 ***
 
 
-### Get Single Or Default
+### 3.5.Get Single Or Default
 Returns all entities which IsDeleted condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<TEntity> GetSingleOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
@@ -110,3 +110,4 @@ var mentor = await _mentorRepository.GetSingleOrDefaultAsync(includes, p => p.Ap
 ```
 ***
 ***
+ ### 3.6.Get All
