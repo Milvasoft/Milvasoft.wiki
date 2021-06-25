@@ -9,11 +9,19 @@ services.AddScoped<IContextRepository<EducationAppDbContext>, ContextRepository<
 services.AddScoped(typeof(IBaseRepository<,,>), typeof(EducationRepositoryBase<,,>));
 ```
 
+
+***
+
+
 To create object in service;
 
 ```csharp
 private readonly IBaseRepository<Assignment, Guid, EducationAppDbContext> _assignmentRepository;
 ```
 
-Then we can access all the properties and all methods of BaseRepository via _assignmentRepository.
+Then we can access all the properties and all methods of ``BaseRepository`` via ``_assignmentRepository``.
 
+***
+
+
+## Methods
