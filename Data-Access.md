@@ -85,7 +85,7 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
 
 
 
- ### 3.6. Get All
+ ### 3.5. Get All
 Returns all entities which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
@@ -113,7 +113,7 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAllAsync(incl
 
 ***
 
-### 3.7. Get as Paginated
+### 3.6. Get as Paginated
 
 Creates asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count and range. 
 If the condition is requested, it also provides that condition.
@@ -150,7 +150,7 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
 
 
 
-### 3.8. Get as Paginated And Ordered
+### 3.7. Get as Paginated And Ordered
 Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count and range.
 
 If the condition is requested, it also provides that condition.
@@ -198,7 +198,7 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
 
 
 
-### 3.9. Get as Ordered
+### 3.8. Get as Ordered
 Gets entities as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
@@ -259,5 +259,5 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
                                                                                   i => i.IsApproved).ConfigureAwait(false);
 ```
 
-### 3.24. Replace Olds With News
+### 3.9. Replace Olds With News
 
