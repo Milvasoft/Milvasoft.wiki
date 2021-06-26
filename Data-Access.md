@@ -176,7 +176,7 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
 
 
 ### 3.8. Get as Paginated And Ordered
-Creates and ordered asynchronously a shallow copy of a range of entity's which IsDeleted property is true, in the source List of TEntity with requested count and range.
+Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count and range.
 
 If the condition is requested, it also provides that condition.
 ```csharp
@@ -196,7 +196,7 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
 ```
 
 ***
-Creates and ordered asynchronously a shallow copy of a range of entity's which IsDeleted property is true, in the source List of TEntity with requested count,range and includes.
+Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count,range and includes.
 If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<(IEnumerable<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAndOrderedAsync(int requestedPageNumber,
@@ -216,13 +216,66 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
                                                condition).ConfigureAwait(false);
 ```
 
+**These methods have overloads that are not `orderByProperty`.**
+
+***
 ***
 
 
+
 ### 3.9. Get as Ordered
+Gets entities as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
+                                                                  bool orderByAscending,
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+await _studentAssignmentRepository.GetAsOrderedAsync(orderByPropertyName: _loggedUser,
+                                                     orderByAscending: default,
+                                                     i => i.IsApproved).ConfigureAwait(false);
+```
+
+***
+Gets entities with includes as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(Func<IIncludable<TEntity>, IIncludable> includes,
+                                                                  string orderByPropertyName,
+                                                                  bool orderByAscending,
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsync(includes,
+                                                                                  orderByPropertyName: _loggedUser,
+                                                                                  orderByAscending: true,
+                                                                                  i => i.IsApproved).ConfigureAwait(false);
+```
 
 ### 3.10. Get by Id
+Gets entities as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
+```csharp
+public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
+                                                                  bool orderByAscending,
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+```
+For example;
+```csharp
+await _studentAssignmentRepository.GetAsOrderedAsync(orderByPropertyName: _loggedUser,
+                                                     orderByAscending: default,
+                                                     i => i.IsApproved).ConfigureAwait(false);
+```
 
+***
+Gets entities with includes as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
+```csharp
+
+```
+For example;
+```csharp
+
+```
 ### 3.11. Get Required by Id
 
 ### 3.12. Add
