@@ -234,8 +234,20 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
 
 
 ### 3.9. Replace Olds With News
-
-
+Replaces existing entities(`<paramref name="oldEntities"/>`) with new entities(`<paramref name="newEntities"/>`).
+```csharp
+public virtual async Task ReplaceOldsWithNewsAsync(IEnumerable<TEntity> oldEntities, IEnumerable<TEntity> newEntities)
+```
+For example;
+```csharp
+await _canceledOrderInfoTypeLangRepository.ReplaceOldsWithNewsAsync(entity.CanceledOrderInfoTypeLangs, from cl in canceledOrderInfoTypeDTO.CanceledOrderInfoTypeLangs
+                                                                                                                       select new CanceledOrderInfoTypeLang
+                                                                                                                       {
+                                                                                                                           Name = cl.Name,
+                                                                                                                           SystemLanguageId = cl.SystemLanguageId
+                                                                                                                       });
+      
+```
 ***
 
 ***
