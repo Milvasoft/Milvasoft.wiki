@@ -84,32 +84,7 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
 ***
 
 
-### 3.5. Get Single Or Default
-Returns single entity or default value which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
-```csharp
-public virtual async Task<TEntity> GetSingleOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
-```
-For example;
-```csharp
-var assignment = await _assignmentRepository.GetSingleOrDefaultAsync(i => i.Level == level && i.ProfessionId == professionId).ConfigureAwait(false);
-```
 
-***
- Returns single entity or default value which `IsDeleted` condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition.
-```csharp
-public virtual async Task<TEntity> GetSingleOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
- Expression<Func<TEntity, bool>> conditionExpression = null)
-```
-For example;
-```csharp
-Func<IIncludable<Mentor>, IIncludable> includes = i => i.Include(p => p.Students)
-                                                        .Include(p => p.Professions)
-                                                        .Include(p => p.PublishedAnnouncements);
-
-var mentor = await _mentorRepository.GetSingleOrDefaultAsync(includes, p => p.AppUser.UserName == _loggedUser).ConfigureAwait(false);
-```
-***
-***
  ### 3.6. Get All
 Returns all entities which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
@@ -253,7 +228,8 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
                                                                                   i => i.IsApproved).ConfigureAwait(false);
 ```
 
-### 3.10. Get by Id
+***
+
 Gets entities as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
@@ -270,40 +246,18 @@ await _studentAssignmentRepository.GetAsOrderedAsync(orderByPropertyName: _logge
 ***
 Gets entities with includes as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
-
+public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(Func<IIncludable<TEntity>, IIncludable> includes,
+                                                                  string orderByPropertyName,
+                                                                  bool orderByAscending,
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
 ```
 For example;
 ```csharp
-
+var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsync(includes,
+                                                                                  orderByPropertyName: _loggedUser,
+                                                                                  orderByAscending: true,
+                                                                                  i => i.IsApproved).ConfigureAwait(false);
 ```
-### 3.11. Get Required by Id
-
-### 3.12. Add
-
-### 3.13. Add Range
-
-### 3.14. Update
-
-### 3.15. Delete
-
-### 3.16. Get Grouped and Count
-
-### 3.17. Get as Grouped
-
-### 3.18. Get as Grouped and Paginated and Ordered
-
-### 3.19. Get as Grouped and Ordered
-
-### 3.20. Get Max
-
-### 3.21. Get Max of Property
-
-### 3.22. Get Count
-
-### 3.23. Replace Olds With News In Seperate Database Process
 
 ### 3.24. Replace Olds With News
 
-### 3.25. Remove All
-
-### 3.26. Exists
