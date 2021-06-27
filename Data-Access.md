@@ -326,6 +326,8 @@ var catAttendCompetitions = await _competitionRepository.GetAllAsync(Builders<Co
 ```
 
 ***
+
+***
 ### 3.2.2 Get Max
 Returns the max value of the property selected with `<paramref name="propertySelector"/>`
 ```csharp
@@ -341,6 +343,10 @@ Expression<Func<AppVersion, AppVersion>> appVersionProjectExpression = ap => new
 
 var lastVersion = await _appVersionRepository.GetMaxAsync(Builders<AppVersion>.Filter.Empty, p => p.Version, appVersionProjectExpression).ConfigureAwait(false);
 ```
+
+***
+
+***
 
 ### 3.2.3 Get Count
 Returns entity count.
@@ -360,3 +366,57 @@ For example;
 ```csharp
 var obkUser = await _obkUserRepository.GetFirstOrDefaultAsync(filterDef, obkUserProjectExpression).ConfigureAwait(false);
 ```
+
+***
+
+***
+
+### 3.2.5 Get Nested Array by Entity Id Async
+We specify the nested list with `<paramref name="unwindExpression"/>`.
+You can send the filter value to the Nested list. See `<paramref name="filterExpressionForTEmbedded"/>`.
+You can get the specific properties. See `<paramref name="projectExpression"/>`.
+```csharp
+public async Task<List<TEmbedded>> GetNestedArrayByEntityIdAsync<TEmbedded>(ObjectId entityId,
+                                                                            Expression<Func<TEntity, object>> unwindExpression,
+                                                                            Expression<Func<TEmbedded, bool>> filterExpressionForTEmbedded = null,
+                                                                            List<Expression<Func<TEmbedded, object>>> projectExpression = null)
+```
+For example;
+```csharp
+var catFriendships = await _catRepository.GetNestedArrayByEntityIdAsync(obkUser.AppUser.CatReference.Id.AsObjectId,
+                                                                                        p => p.Friendships,
+                                                                                        p => p.Follower,
+                                                                                        catFriendshipProjectExpressions).ConfigureAwait(false);
+```
+***
+
+***
+### 3.2.6. Get as Paginated
+You can bring up the page number you want with the number of data count you want. 
+You can sort when listing data.
+You can send the filter value to the Nested list. See `<paramref name="filterDefinition"/>`.
+You can get the specific properties. See `<paramref name="projectExpression"/>`.
+```csharp
+public async Task<(List<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAsync(int pageIndex,
+                                                                                                   int requestedItemCount,
+                                                                                                   string orderByProperty,
+                                                                                                   bool orderByAscending,
+                                                                                                   FilterDefinition<TEntity> filterDefinition = null,
+                                                                                                   Expression<Func<TEntity, TEntity>> projectExpression = null)
+```
+For example;
+```csharp
+var filterDefinitionForMatchingUsers = Builders<Cat>.Filter.Contains(p => p.CatName, userName);
+var filterDefinitionForNotGetOwnCat = Builders<Cat>.Filter.Ne(p => p.Id, obkUser.Id);
+
+var cats = await _catRepository.GetAsPaginatedAsync(paginationParams.PageIndex,
+                                                    paginationParams.RequestedItemCount,
+                                                    paginationParams.OrderByProperty,
+                                                    paginationParams.OrderByAscending,
+                                                    Builders<Cat>.Filter.And(filterDefinitionForNotGetOwnCat, filterDefinitionForMatchingUsers),
+                                                    searchCatExpression).ConfigureAwait(false);
+```
+
+***
+
+***
