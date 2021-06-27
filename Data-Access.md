@@ -351,3 +351,12 @@ For example;
 ```csharp
 dashBoardDTO.TotalUserCount = await _obkUserRepository.GetCountAsync(p => p.AppUser != null).ConfigureAwait(false);
 ```
+### 3.2.4 Get First or Default
+Returns one entity by entity Id from database asynchronously.
+```csharp
+public async Task<TEntity> GetFirstOrDefaultAsync(FilterDefinition<TEntity> filter = null, Expression<Func<TEntity, TEntity>> projectExpression = null)
+```
+For example;
+```csharp
+var obkUser = await _obkUserRepository.GetFirstOrDefaultAsync(filterDef, obkUserProjectExpression).ConfigureAwait(false);
+```
