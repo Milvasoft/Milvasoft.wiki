@@ -292,3 +292,38 @@ Then we can access all the properties and all methods of `BaseRepository` via `_
 ***
 ***
 ## 3.2 Methods
+
+### 3.2.1 Get All
+Fetches all data filtered with `filterExpression` and `projectExpression`.
+
+```csharp
+public async Task<List<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> filterExpression = null, Expression<Func<TEntity, TEntity>> projectExpression = null)
+```
+For example;
+
+```csharp
+Expression<Func<ObkUser, ObkUser>> obkUserProjectExpression = o => new ObkUser
+            {
+                CreationDate = o.CreationDate,
+            };
+
+var lastRegisterUsers = await _obkUserRepository.GetAllAsync(p => p.CreationDate > DateTime.Now.AddDays(-7).Date && p.AppUser != null, obkUserProjectExpression).ConfigureAwait(false);
+```
+
+***
+Fetches all data filtered with `filterDefinition` and `projectExpression`.
+
+```csharp
+public async Task<List<TEntity>> GetAllAsync(FilterDefinition<TEntity> filterDefinition, Expression<Func<TEntity, TEntity>> projectExpression = null)
+```
+For example;
+
+```csharp
+var catMatchFilterDef = Builders<Competition>.Filter.In(p => p.Id, catAttendedCompetitionIds);
+var competitionComplateFilterDef = Builders<Competition>.Filter.Eq(p => p.Completed, false);
+
+var catAttendCompetitions = await _competitionRepository.GetAllAsync(Builders<Competition>.Filter.And(catMatchFilterDef, competitionComplateFilterDef)).ConfigureAwait(false);
+```
+
+***
+
