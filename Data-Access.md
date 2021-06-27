@@ -326,4 +326,28 @@ var catAttendCompetitions = await _competitionRepository.GetAllAsync(Builders<Co
 ```
 
 ***
+### 3.2.2 Get Max
+Returns the max value of the property selected with `<paramref name="propertySelector"/>`
+```csharp
+public async Task<TEntity> GetMaxAsync(FilterDefinition<TEntity> filterDefinition, Expression<Func<TEntity, object>> propertySelector, Expression<Func<TEntity, TEntity>> projectExpression = null)
+```
+```csharp
+For example;
+Expression<Func<AppVersion, AppVersion>> appVersionProjectExpression = ap => new AppVersion
+            {
+                Id = ap.Id,
+                Version = ap.Version
+            };
 
+var lastVersion = await _appVersionRepository.GetMaxAsync(Builders<AppVersion>.Filter.Empty, p => p.Version, appVersionProjectExpression).ConfigureAwait(false);
+```
+
+### 3.2.3 Get Count
+Returns entity count.
+```csharp
+public async Task<int> GetCountAsync(Expression<Func<TEntity, bool>> filterExpression = null)
+```
+For example;
+```csharp
+dashBoardDTO.TotalUserCount = await _obkUserRepository.GetCountAsync(p => p.AppUser != null).ConfigureAwait(false);
+```
