@@ -128,7 +128,9 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
                                                                                     requestedItemCount,
                                                                                     condition).ConfigureAwait(false);
 ```
+**Exceptions:**
 
+1. `"ArgumentOutOfRangeException"` Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
 ***
 
  Creates asynchronously a shallow copy of a range of entity's which IsDeleted property is true, in the source List of TEntity with requested count,range and includes.
@@ -146,6 +148,12 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
                                                                                     includes,
                                                                                     condition).ConfigureAwait(false)
 ```
+**Exceptions:**
+
+1. `"ArgumentOutOfRangeException"` Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
+***
+***
+
 
 
 
@@ -169,7 +177,10 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
                                                orderByAscending,
                                                condition).ConfigureAwait(false);
 ```
+**Exceptions:**
 
+1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain `'<paramref name="orderByPropertyName"/>'`.
+2. `"ArgumentOutOfRangeException" `Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
 ***
 Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count,range and includes.
 If the condition is requested, it also provides that condition.
@@ -190,6 +201,10 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
                                                orderByAscending,
                                                condition).ConfigureAwait(false);
 ```
+**Exceptions:**
+
+1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain `'<paramref name="orderByPropertyName"/>'`.
+2. `"ArgumentOutOfRangeException" `Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
 
 **These methods have overloads that are not `orderByProperty`.**
 
@@ -211,7 +226,9 @@ await _studentAssignmentRepository.GetAsOrderedAsync(orderByPropertyName: _logge
                                                      orderByAscending: default,
                                                      i => i.IsApproved).ConfigureAwait(false);
 ```
+**Exceptions:**
 
+1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain '`<paramref name="orderByPropertyName"/>`'.
 ***
 Gets entities with includes as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
@@ -227,7 +244,9 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
                                                                                   orderByAscending: true,
                                                                                   i => i.IsApproved).ConfigureAwait(false);
 ```
+**Exceptions:**
 
+1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain '`<paramref name="orderByPropertyName"/>`'.
 ***
 ***
 
