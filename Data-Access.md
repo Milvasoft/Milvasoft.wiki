@@ -270,3 +270,25 @@ await _canceledOrderInfoTypeLangRepository.ReplaceOldsWithNewsAsync(entity.Cance
 ***
 
 ***
+# 3.MongoDB
+
+## 3.1. Dependency Injection
+
+```csharp
+services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
+services.AddScoped<ICatRepository, CatRepository>();
+```
+
+***
+
+To create object in service;
+
+```csharp
+private readonly IBaseRepository<Cat> _catRepository;
+```
+
+Then we can access all the properties and all methods of `BaseRepository` via `_cateRepository`.
+
+***
+***
+## 3.2 Methods
