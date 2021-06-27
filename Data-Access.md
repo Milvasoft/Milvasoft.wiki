@@ -1,8 +1,8 @@
-# EF Core
 ##  1. What is the Repository Design Pattern?
 The repository pattern is intended to create an abstraction layer between the data access layer and the business logic layer of an application. It is a data access pattern that prompts a more loosely coupled approach to data access. We create the data access logic in a separate class, or set of classes, called a repository with the responsibility of persisting the application's business model. Milvasoft library applies this pattern with EF Core and MongoDb Driver. For more information https://www.c-sharpcorner.com/article/repository-pattern-in-asp-net-core/
 
-## 2. Dependency Injection
+# 2.EF Core
+## 2.1. Dependency Injection
 
 ```csharp
 services.AddScoped<IContextRepository<EducationAppDbContext>, ContextRepository<EducationAppDbContext>>();
@@ -24,9 +24,9 @@ Then we can access all the properties and all methods of `BaseRepository` via `_
 ***
 
 
-## 3. Methods
+## 2.2 Methods
 
-### 3.1. Soft Delete State
+### 2.2.1. Soft Delete State
 
 Determines whether soft deleted entities in the database are fetched from the database.
 
@@ -36,7 +36,7 @@ Determines whether soft deleted entities in the database are fetched from the da
 
 
 
-### 3.2. Reset Soft Delete State
+### 2.2.2. Reset Soft Delete State
 
 Determines whether the default value of the variable that determines the status of deleted data in the database is assigned to the default value after database operation.
 
@@ -44,7 +44,7 @@ Determines whether the default value of the variable that determines the status 
 ***
 
 
-### 3.3. Create Is Deleted False Expression
+### 2.2.3. Create Is Deleted False Expression
 
 Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name="TEntity"/>`` is assignable from ``<see cref="FullAuditableEntity{TKey}"/>``.
 
@@ -53,7 +53,7 @@ Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name
 
 
 
-### 3.4. Get First Or Default
+### 2.2.4. Get First Or Default
 
 Returns first entity or default value which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 
@@ -85,7 +85,7 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
 
 
 
- ### 3.5. Get All
+ ### 2.2.5. Get All
 Returns all entities which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
@@ -113,7 +113,7 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAllAsync(incl
 
 ***
 
-### 3.6. Get as Paginated
+### 2.2.6. Get as Paginated
 
 Creates asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count and range. 
 If the condition is requested, it also provides that condition.
@@ -158,7 +158,7 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
 
 
 
-### 3.7. Get as Paginated And Ordered
+### 2.2.7. Get as Paginated And Ordered
 Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count and range.
 
 If the condition is requested, it also provides that condition.
@@ -213,7 +213,7 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
 
 
 
-### 3.8. Get as Ordered
+### 2.2.8. Get as Ordered
 Gets entities as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
@@ -252,7 +252,7 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
 
 
 
-### 3.9. Replace Olds With News
+### 2.2.9. Replace Olds With News
 Replaces existing entities(`<paramref name="oldEntities"/>`) with new entities(`<paramref name="newEntities"/>`).
 ```csharp
 public virtual async Task ReplaceOldsWithNewsAsync(IEnumerable<TEntity> oldEntities, IEnumerable<TEntity> newEntities)
