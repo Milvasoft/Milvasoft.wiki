@@ -386,7 +386,7 @@ var obkUser = await _obkUserRepository.GetFirstOrDefaultAsync(filterDef, obkUser
 
 ***
 
-### 3.2.5 Get Nested Array by Entity Id Async
+### 3.2.5 Get Nested Array by Entity Id
 We specify the nested list with `<paramref name="unwindExpression"/>`.
 You can send the filter value to the Nested list. See `<paramref name="filterExpressionForTEmbedded"/>`.
 You can get the specific properties. See `<paramref name="projectExpression"/>`.
