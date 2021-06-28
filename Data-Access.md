@@ -282,8 +282,8 @@ Func<IIncludable<Announcement>, IIncludable> includes = i => i.Include(md => md.
 With ThenInclude we can also include the navigation properties of the Included data. For example;
 ```csharp
 Func<IIncludable<StudentAssigment>, IIncludable> includes = i => i.Include(p => p.Assigment)
-                                                                   .Include(s => s.Student)
-                                                                         .ThenInclude(m => m.Mentor);
+                                                                  .Include(s => s.Student)
+                                                                        .ThenInclude(m => m.Mentor);
 ```
 # 3.MongoDB
 
