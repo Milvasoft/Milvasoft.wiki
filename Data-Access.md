@@ -270,6 +270,21 @@ await _canceledOrderInfoTypeLangRepository.ReplaceOldsWithNewsAsync(entity.Cance
 ***
 
 ***
+## 2.3. Includes
+Allows loading of related data held in navigation properties. Also supports queryable Include/ThenInclude chaining operators.
+For more information; https://docs.microsoft.com/en-us/ef/core/querying/related-data/eager .
+
+For example;
+```csharp
+Func<IIncludable<Announcement>, IIncludable> includes = i => i.Include(md => md.PublisherMentor);
+```
+
+With ThenInclude we can also include the navigation properties of the Included data. For example;
+```csharp
+Func<IIncludable<StudentAssigment>, IIncludable> includes = i => i.Include(p => p.Assigment)
+                                                                   .Include(s => s.Student)
+                                                                         .ThenInclude(m => m.Mentor);
+```
 # 3.MongoDB
 
 ## 3.1. Dependency Injection
