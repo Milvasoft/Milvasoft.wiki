@@ -435,3 +435,29 @@ var cats = await _catRepository.GetAsPaginatedAsync(paginationParams.PageIndex,
 ***
 
 ***
+## 3.3 Utils
+### 3.3.1 Map Reference
+Pulls and mapped the `<paramref name="referencePropertySelector"/>` object inside the `<paramref name="entity"/>` object from the database.<br>
+`<param name="entity"> The document of collection. </param>`<br>
+`<param name="mongoDatabase"> The mongo database. </param>`<br>
+`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
+`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+```csharp
+public static async Task MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this TEntity entity,
+                                                                                      IMongoDatabase mongoDatabase,
+                                                                                      Expression<Func<TEntity, TReferenceProperty>> referencePropertySelector,
+                                                                                      Expression<Func<TEntity, TMapProperty>> toBeMappedPropertySelector,
+                                                                                      Expression<Func<TMapProperty, TMapProperty>> projectExpression = null,
+                                                                                      Expression<Func<TMapProperty, bool>> filterExpression = null)
+```
+For example;
+```csharp
+Expression<Func<Cat, Cat>> catProjectionExpression = c => new Cat
+            {
+                Id = c.Id,
+                CatName = c.CatName,
+                ProfilePhotoUrl = c.ProfilePhotoUrl
+            };
+
+await obkUser.AppUser.MapReferenceAsync(_mongoDatabase, p => p.CatReference, p => p.Cat, catProjectionExpression).ConfigureAwait(false);
+```
