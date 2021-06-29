@@ -461,3 +461,67 @@ Expression<Func<Cat, Cat>> catProjectionExpression = c => new Cat
 
 await obkUser.AppUser.MapReferenceAsync(_mongoDatabase, p => p.CatReference, p => p.Cat, catProjectionExpression).ConfigureAwait(false);
 ```
+
+***
+Pulls and mapped the `<paramref name="referencePropertySelector"/>` list inside the `<paramref name="entity"/>` object from the database.<br>
+`<param name="entity"> The document of collection. </param>`<br>
+`<param name="mongoDatabase"> The mongo database. </param>`<br>
+`<param name="referencePropertySelector"> The property list that contains the MongoDbRef object. </param>`<br>
+`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+```csharp
+public static async Task MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this TEntity entity,
+                                                                                      IMongoDatabase mongoDatabase,
+                                                                                      Expression<Func<TEntity, List<TReferenceProperty>>> referencePropertySelector,
+                                                                                      Expression<Func<TEntity, List<TMapProperty>>> toBeMappedPropertySelector,
+                                                                                      Expression<Func<TMapProperty, TMapProperty>> projectExpression = null,
+                                                                                      Expression<Func<TMapProperty, bool>> filterExpression = null)
+```
+For example;
+```csharp
+Expression<Func<Competition, Competition>> competitionProjectionExpression = c => new Competition
+            {
+                Id = c.Id,
+                TotalPawCount = c.TotalPawCount,
+                CompetitionPartipicantReference = c.CompetitionPartipicantReference
+            };
+
+await cat.MapReferenceAsync(_mongoDatabase, p => p.AttendedCompetitionReferences, p => p.AttendedCompetitions, competitionProjectionExpression, p => !p.Completed).ConfigureAwait(false);
+```
+
+***
+Pulls and mapped the `<paramref name="referencePropertySelector"/>` object inside the `<paramref name="entities"/>` list from the database.<br>
+`<param name="entity"> The document of collection. </param>`<br>
+`<param name="mongoDatabase"> The mongo database. </param>`<br>
+`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
+`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+```csharp
+public static async Task<List<TMapProperty>> MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this List<TEntity> entities,
+                                                                                                          IMongoDatabase mongoDatabase,
+                                                                                                          Expression<Func<TEntity, TReferenceProperty>> referencePropertySelector,
+                                                                                                          Expression<Func<TEntity, TMapProperty>> toBeMappedPropertySelector,
+                                                                                                          Expression<Func<TMapProperty, TMapProperty>> projectExpression = null,
+                                                                                                          Expression<Func<TMapProperty, bool>> filterExpression = null)
+```
+For example;
+```csharp
+var paginationFriendShip = await _catRepository.GetNestedPropertyAsPaginatedAsync(catId,
+                                                                                  paginationParams.PageIndex,
+                                                                                  paginationParams.RequestedItemCount,
+                                                                                  paginationParams.OrderByProperty,
+                                                                                  paginationParams.OrderByAscending,
+                                                                                  p => p.Friendships,
+                                                                                  friendshipProjects,
+                                                                                  followerExpressionForFriendship).ConfigureAwait(false);
+
+Expression<Func<Cat, Cat>> friendCatProjection = c => new Cat
+{
+      Id = c.Id,
+      CatName = c.CatName,
+      ProfilePhotoUrl = c.ProfilePhotoUrl,
+      PawCount = c.PawCount
+};
+
+await paginationFriendShip.entities.MapReferenceAsync(_mongoDatabase, p => p.CatReference, p => p.Cat, friendCatProjection).ConfigureAwait(false);
+```
+
+***
