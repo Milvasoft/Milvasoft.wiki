@@ -525,3 +525,19 @@ await paginationFriendShip.entities.MapReferenceAsync(_mongoDatabase, p => p.Cat
 ```
 
 ***
+Pulls and mapped the `<paramref name="referencePropertySelector"/>` list inside the `<paramref name="entities"/>` list from the database.<br>
+`<param name="entity"> The document of collection. </param>`<br>
+`<param name="mongoDatabase"> The mongo database. </param>`<br>
+`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
+`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+```csharp
+ public static async Task<List<TMapProperty>> MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this List<TEntity> entities,
+                                                                                                           IMongoDatabase mongoDatabase,
+                                                                                                           Expression<Func<TEntity, List<TReferenceProperty>>> referencePropertySelector,
+                                                                                                           Expression<Func<TEntity, List<TMapProperty>>> toBeMappedPropertySelector,
+                                                                                                           Expression<Func<TMapProperty, TMapProperty>> projectExpression = null)
+```
+
+***
+
+***
