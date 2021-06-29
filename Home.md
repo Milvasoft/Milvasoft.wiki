@@ -7,10 +7,11 @@
 <br>
 
 <h3 align="center">The library includes the following features:</h3>
-<a href="https://github.com/Milvasoft/Milvasoft/wiki/Attributes"> 
-     <h3 align="center">Attributes</h3>
-</a> 
-Attributes provide a powerful method of associating metadata, or declarative information, with code (assemblies, types, methods, properties, and so forth). After an attribute is associated with a program entity, the attribute can be queried at run time by using a technique called reflection. For more information, see <a href="https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection">Reflection</a> (C#). More information for attributes, visit <a href="https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/">here.</a>
+<h3 align="center">Attributes</h3>
+Attributes provide a powerful method of associating metadata, or declarative information, with code (assemblies, types, methods, properties, and so forth). After an attribute is associated with a program entity, the attribute can be queried at run time by using a technique called reflection. For more information, see <a href="https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection">Reflection</a> (C#). More information for attributes, visit <a href="https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/attributes/">here.</a> <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Attributes"><b>Visit the library's attributes page.<b></a><br>
+<h3 align="center">Data Access</h3>
+Every application that persists data, needs to store the data some place and retrieve it back. Usually, it is into some database through various CRUD operations.
+Often, there are complex operations performed on the data before sending it in a response. These operations include merging data from different sources, filtering, validating, etc. For more <a href="https://medium.com/@k.ramankishore/data-access-layer-dao-why-is-it-needed-how-to-structure-it-47d00d84f00c">here.</a>
 
 
 
