@@ -27,3 +27,9 @@ Often, there are complex operations performed on the data before sending it in a
 <h3 align="center">Common Helper</h3>
 
 Contains common helper methods. <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Common-helper"><b>Visit the library's common helper page.<b></a><br>
+
+
+***
+
+<h3 align="center">Response</h3>
+A useful class for returning the results of end-points in controllers. It returns information containing important data such as status code, message, status, and result.<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Response"><b>Visit the library's response helper page.<b></a><br>
