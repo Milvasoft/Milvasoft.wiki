@@ -82,7 +82,7 @@ For example;
 return await _accountService.SendChangePhoneNumberMailAsync(newPhoneNumber).ConfigureAwait(false).GetObjectResponseAsync<object>(successMessage).ConfigureAwait(false);
 ```
 
-**In addition to the above overload, there are two more overloads that take guid, object, int and sbyte parameters instead of generic parameters.**
+**In addition to the above overload, there are four more overloads that take guid, object, int and sbyte parameters instead of generic parameters.**
 
 ***
 
