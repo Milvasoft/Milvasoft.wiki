@@ -26,4 +26,4 @@ Often, there are complex operations performed on the data before sending it in a
 
 <h3 align="center">Common Helper</h3>
 
-Contains common helper methods. 
+Contains common helper methods. <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Common-helper"><b>Visit the library's common helper page.<b></a><br>
