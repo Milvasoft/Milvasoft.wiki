@@ -103,7 +103,8 @@ var response = await _httpClient.SendRequestDeserializeSingle<InstitutionAnnounc
 
 ***
 
-# 4. 
+# 4. Send Request Deserialize Multiple
+Sends request by `<paramref name="httpRequestMessage"/>`. Gets response as => `<see cref="ObjectResponse{IEnumerable}"/>`
 ```csharp
 public static async Task<object> SendRequestDeserializeMultiple<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
 ```
