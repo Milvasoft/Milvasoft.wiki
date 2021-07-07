@@ -33,3 +33,10 @@ Contains common helper methods. <br><a href="https://github.com/Milvasoft/Milvas
 
 <h3 align="center">Response</h3>
 A useful class for returning the results of end-points in controllers. It returns information containing important data such as status code, message, status, and result.<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Response"><b>Visit the library's response page.<b></a><br>
+
+
+***
+
+<h3 align="center">Request</h3>
+HTTP defines a set of request methods to indicate the desired action to be performed for a given resource. Although they can also be nouns, these request methods are sometimes referred to as HTTP verbs. Each of them implements a different semantic, but some common features are shared by a group of them: e.g. a request method can be safe, idempotent, or cacheable. <a href="https://github.com/Milvasoft/Milvasoft/wiki/Attributes"><b>For more.<b></a> 
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Request"><b>Visit the library's request page.<b></a><br>
