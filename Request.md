@@ -82,3 +82,38 @@ Request.CreateRequestUrl(GlobalConstants.CustomerApiInfo.Protocol,
                          GlobalConstants.CustomerApiInfo.Port,
                          string.Join('/', GlobalConstants.CustomerApiInfo.RoutePrefix, GlobalConstants.CustomerApiInfo.CurrentVersion, paths));
 ```
+
+***
+***
+
+
+# 3. Send Request Deserialize Single
+Sends request by `<paramref name="httpRequestMessage"/>`.
+```csharp
+public static async Task<object> SendRequestDeserializeSingle<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
+```
+For example;
+```csharp
+using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, content: content, headers);
+
+var response = await _httpClient.SendRequestDeserializeSingle<InstitutionAnnouncementDTO>(requestMessage);
+```
+
+***
+
+***
+
+# 4. 
+```csharp
+public static async Task<object> SendRequestDeserializeMultiple<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
+```
+For example;
+```csharp
+using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, headers: headers);
+
+return await _httpClient.SendRequestDeserializeMultiple<PurchasedPackageForTenantDTO>(requestMessage);
+```
+
+***
+
+***
