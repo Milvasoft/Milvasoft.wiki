@@ -46,7 +46,7 @@ Determines whether the default value of the variable that determines the status 
 
 ### 2.2.3. Create Is Deleted False Expression
 
-Gets ``entity => entity.IsDeleted == false`` expression, if ``<typeparamref name="TEntity"/>`` is assignable from ``<see cref="FullAuditableEntity{TKey}"/>``.
+Gets `entity => entity.IsDeleted == false` expression, if `TEntity` is assignable from `FullAuditableEntity{TKey}`.
 
 ***
 ***
@@ -203,8 +203,8 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
 ```
 **Exceptions:**
 
-1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain `'<paramref name="orderByPropertyName"/>'`.
-2. `"ArgumentOutOfRangeException" `Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
+1. `ArgumentException` Throwns when type of `TEntity`'s properties doesn't contain `orderByPropertyName`.
+2. `ArgumentOutOfRangeException` Throwns when `requestedPageNumber` more than actual page number.
 
 **These methods have overloads that are not `orderByProperty`.**
 
@@ -228,7 +228,7 @@ await _studentAssignmentRepository.GetAsOrderedAsync(orderByPropertyName: _logge
 ```
 **Exceptions:**
 
-1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain '`<paramref name="orderByPropertyName"/>`'.
+1. `ArgumentException` Throwns when type of `TEntity`'s properties doesn't contain `orderByPropertyName`.
 ***
 Gets entities with includes as ordered with `orderByPropertyName`. If the condition is requested, it also provides that condition.
 ```csharp
@@ -246,14 +246,14 @@ var unconfirmedAssignments = await _studentAssignmentRepository.GetAsOrderedAsyn
 ```
 **Exceptions:**
 
-1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain '`<paramref name="orderByPropertyName"/>`'.
+1. `ArgumentException` Throwns when type of `TEntity`'s properties doesn't contain `orderByPropertyName`.
 ***
 ***
 
 
 
 ### 2.2.9. Replace Olds With News
-Replaces existing entities(`<paramref name="oldEntities"/>`) with new entities(`<paramref name="newEntities"/>`).
+Replaces existing entities(`oldEntities`) with new entities(`newEntities`).
 ```csharp
 public virtual async Task ReplaceOldsWithNewsAsync(IEnumerable<TEntity> oldEntities, IEnumerable<TEntity> newEntities)
 ```
@@ -344,7 +344,7 @@ var catAttendCompetitions = await _competitionRepository.GetAllAsync(Builders<Co
 
 ***
 ### 3.2.2 Get Max
-Returns the max value of the property selected with `<paramref name="propertySelector"/>`
+Returns the max value of the property selected with `propertySelector`
 ```csharp
 public async Task<TEntity> GetMaxAsync(FilterDefinition<TEntity> filterDefinition, Expression<Func<TEntity, object>> propertySelector, Expression<Func<TEntity, TEntity>> projectExpression = null)
 ```
@@ -387,9 +387,9 @@ var obkUser = await _obkUserRepository.GetFirstOrDefaultAsync(filterDef, obkUser
 ***
 
 ### 3.2.5 Get Nested Array by Entity Id
-We specify the nested list with `<paramref name="unwindExpression"/>`.
-You can send the filter value to the Nested list. See `<paramref name="filterExpressionForTEmbedded"/>`.
-You can get the specific properties. See `<paramref name="projectExpression"/>`.
+We specify the nested list with `unwindExpression`.
+You can send the filter value to the Nested list. See `filterExpressionForTEmbedded`.
+You can get the specific properties. See `projectExpression`.
 ```csharp
 public async Task<List<TEmbedded>> GetNestedArrayByEntityIdAsync<TEmbedded>(ObjectId entityId,
                                                                             Expression<Func<TEntity, object>> unwindExpression,
@@ -409,8 +409,8 @@ var catFriendships = await _catRepository.GetNestedArrayByEntityIdAsync(obkUser.
 ### 3.2.6. Get as Paginated
 You can bring up the page number you want with the number of data count you want. 
 You can sort when listing data.
-You can send the filter value to the Nested list. See `<paramref name="filterDefinition"/>`.
-You can get the specific properties. See `<paramref name="projectExpression"/>`.
+You can send the filter value to the Nested list. See `filterDefinition`.
+You can get the specific properties. See `projectExpression`.
 ```csharp
 public async Task<(List<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAsync(int pageIndex,
                                                                                                    int requestedItemCount,
@@ -437,11 +437,11 @@ var cats = await _catRepository.GetAsPaginatedAsync(paginationParams.PageIndex,
 ***
 ## 3.3 Utils
 ### 3.3.1 Map Reference
-Pulls and mapped the `<paramref name="referencePropertySelector"/>` object inside the `<paramref name="entity"/>` object from the database.<br>
-`<param name="entity"> The document of collection. </param>`<br>
-`<param name="mongoDatabase"> The mongo database. </param>`<br>
-`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
-`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+Pulls and mapped the `referencePropertySelector` object inside the `entity` object from the database.<br>
+`entity` The document of collection.<br>
+`mongoDatabase` The mongo database. <br>
+`referencePropertySelector` The property that contains the MongoDbRef object.<br>
+`toBeMappedPropertySelector` To be mapped property.<br>
 ```csharp
 public static async Task MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this TEntity entity,
                                                                                       IMongoDatabase mongoDatabase,
@@ -463,11 +463,11 @@ await obkUser.AppUser.MapReferenceAsync(_mongoDatabase, p => p.CatReference, p =
 ```
 
 ***
-Pulls and mapped the `<paramref name="referencePropertySelector"/>` list inside the `<paramref name="entity"/>` object from the database.<br>
-`<param name="entity"> The document of collection. </param>`<br>
-`<param name="mongoDatabase"> The mongo database. </param>`<br>
-`<param name="referencePropertySelector"> The property list that contains the MongoDbRef object. </param>`<br>
-`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+Pulls and mapped the `referencePropertySelector` object inside the `entity` object from the database.<br>
+`entity` The document of collection.<br>
+`mongoDatabase` The mongo database. <br>
+`referencePropertySelector` The property that contains the MongoDbRef object.<br>
+`toBeMappedPropertySelector` To be mapped property.<br>
 ```csharp
 public static async Task MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this TEntity entity,
                                                                                       IMongoDatabase mongoDatabase,
@@ -489,11 +489,11 @@ await cat.MapReferenceAsync(_mongoDatabase, p => p.AttendedCompetitionReferences
 ```
 
 ***
-Pulls and mapped the `<paramref name="referencePropertySelector"/>` object inside the `<paramref name="entities"/>` list from the database.<br>
-`<param name="entity"> The document of collection. </param>`<br>
-`<param name="mongoDatabase"> The mongo database. </param>`<br>
-`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
-`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+Pulls and mapped the `referencePropertySelector` object inside the `entity` object from the database.<br>
+`entity` The document of collection.<br>
+`mongoDatabase` The mongo database. <br>
+`referencePropertySelector` The property that contains the MongoDbRef object.<br>
+`toBeMappedPropertySelector` To be mapped property.<br>
 ```csharp
 public static async Task<List<TMapProperty>> MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this List<TEntity> entities,
                                                                                                           IMongoDatabase mongoDatabase,
@@ -525,11 +525,11 @@ await paginationFriendShip.entities.MapReferenceAsync(_mongoDatabase, p => p.Cat
 ```
 
 ***
-Pulls and mapped the `<paramref name="referencePropertySelector"/>` list inside the `<paramref name="entities"/>` list from the database.<br>
-`<param name="entity"> The document of collection. </param>`<br>
-`<param name="mongoDatabase"> The mongo database. </param>`<br>
-`<param name="referencePropertySelector"> The property that contains the MongoDbRef object. </param>`<br>
-`<param name="toBeMappedPropertySelector"> To be mapped property. </param>`<br>
+Pulls and mapped the `referencePropertySelector` object inside the `entity` object from the database.<br>
+`entity` The document of collection.<br>
+`mongoDatabase` The mongo database. <br>
+`referencePropertySelector` The property that contains the MongoDbRef object.<br>
+`toBeMappedPropertySelector` To be mapped property.<br>
 ```csharp
  public static async Task<List<TMapProperty>> MapReferenceAsync<TEntity, TReferenceProperty, TMapProperty>(this List<TEntity> entities,
                                                                                                            IMongoDatabase mongoDatabase,
