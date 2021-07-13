@@ -17,7 +17,7 @@ Creates order by key selector by `orderByPropertyName`.
 ```csharp
 public static Expression<Func<T, object>> CreateOrderByKeySelector<T>(string orderByPropertyName)
 ```
-`<exception cref="MilvaDeveloperException">` Throwns when type of `<typeparamref name="T"/>`'s properties doesn't contain '`<paramref name="orderByPropertyName"/>`'.
+`MilvaDeveloperException` Throwns when type of `T`'s properties doesn't contain `orderByPropertyName`.
 ***
 
 
@@ -27,7 +27,7 @@ Create property selector predicate.(e.g. i => i.User).
 private static Expression<Func<T, TPropertyType>> CreatePropertySelector<T, TPropertyType>(string propertyName)
 ```
 
-If `<typeparamref name="T"/>` doesn't contains `<paramref name="propertyName"/>` throwns `<see cref="MilvaDeveloperException"/>`
+If `T` doesn't contains `propertyName` throwns `MilvaDeveloperException`
 
 ***
 
@@ -38,7 +38,7 @@ Create property selector predicate.(e.g. i => i.User).
 ```csharp
 private static Expression<Func<T, TPropertyType>> CreateRequiredPropertySelector<T, TPropertyType>(string propertyName)
 ```
-If `<typeparamref name="T"/>` doesn't contains `<paramref name="propertyName"/>` returns null.
+If `T` doesn't contains `propertyName` returns null.
 
 ***
 
