@@ -1,4 +1,4 @@
-HTTP defines a set of request methods to indicate the desired action to be performed for a given resource. Although they can also be nouns, these request methods are sometimes referred to as HTTP verbs. Each of them implements a different semantic, but some common features are shared by a group of them: e.g. a request method can be safe, idempotent, or cacheable. <a href="https://github.com/Milvasoft/Milvasoft/wiki/Attributes"><b>For more.<b></a> 
+HTTP defines a set of request methods to indicate the desired action to be performed for a given resource. Although they can also be nouns, these request methods are sometimes referred to as HTTP verbs. Each of them implements a different semantic, but some common features are shared by a group of them: e.g. a request method can be safe, idempotent, or cacheable. 
 # 1. Create Request Message
 Creates HTTP request message.
 ```csharp
@@ -88,7 +88,7 @@ Request.CreateRequestUrl(GlobalConstants.CustomerApiInfo.Protocol,
 
 
 # 3. Send Request Deserialize Single
-Sends request by `<paramref name="httpRequestMessage"/>`.
+Sends request by `httpRequestMessage`.
 ```csharp
 public static async Task<object> SendRequestDeserializeSingle<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
 ```
@@ -104,7 +104,7 @@ var response = await _httpClient.SendRequestDeserializeSingle<InstitutionAnnounc
 ***
 
 # 4. Send Request Deserialize Multiple
-Sends request by `<paramref name="httpRequestMessage"/>`. Gets response as => `<see cref="ObjectResponse{IEnumerable}"/>`
+Sends request by `httpRequestMessage`. Gets response as => `ObjectResponse{IEnumerable}`
 ```csharp
 public static async Task<object> SendRequestDeserializeMultiple<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
 ```
