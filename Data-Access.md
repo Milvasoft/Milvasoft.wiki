@@ -130,7 +130,7 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
 ```
 **Exceptions:**
 
-1. `"ArgumentOutOfRangeException"` Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
+1. `"ArgumentOutOfRangeException"` Throwns when `requestedPageNumber` more than actual page number.
 ***
 
  Creates asynchronously a shallow copy of a range of entity's which IsDeleted property is true, in the source List of TEntity with requested count,range and includes.
