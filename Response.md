@@ -13,8 +13,8 @@ var users = await _accountService.GetAllUsersAsync(paginationParams).ConfigureAw
 
 return users.GetPaginationResponse(_defaultSucccessMessage, errorMessage);
 ```
-If `<paramref name="paginationDTO"/>`. DTOList isn't null or empty, sets the `<see cref="ObjectResponse{T}"/>`. Message to `<paramref name="successMessage"/>`.<br>
-Otherwise if `<paramref name="errorMessage"/>` is null sets the `<see cref="ObjectResponse{T}"/>`.Message to `<see cref="LocalizerKeys.DefaultErrorMessage"/>`.<br>
+If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br>
+Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `<see cref="LocalizerKeys.DefaultErrorMessage"/>`.<br>
 Otherwise sets the `<see cref="ObjectResponse{T}"/>`. Message to `<paramref name="errorMessage"/>`.<br>
 Also in this conditions sets the `<see cref="ObjectResponse{T}"/>`. StatusCode to `<see cref="MilvaStatusCodes.Status204NoContent"/>` and `<see cref="ObjectResponse{T}"/>`. Success to true. Reason to be considered the `<see cref="ObjectResponse{T}"/>`. Success true is request was successful.<br>
 
