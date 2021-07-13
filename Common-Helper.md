@@ -2,7 +2,7 @@
 ###  This class contains common helper methods.
 
 ## 1. Property Exists
-Checks if there is a property named `<paramref name="propertyName"/>` in the properties of `typeof(<typeparamref name="T"/>)`.
+Checks if there is a property named `propertyName` in the properties of `typeof(T)`.
 ```csharp
  public static bool PropertyExists<T>(string propertyName);
 ```
@@ -13,7 +13,7 @@ var folderNameOfItem = CommonHelper.PropertyExists<TEntity>(propertyName)
 
 ***
 ## 2. Create Order by Key Selector
-Creates order by key selector by `<paramref name="orderByPropertyName"/>`.
+Creates order by key selector by `orderByPropertyName`.
 ```csharp
 public static Expression<Func<T, object>> CreateOrderByKeySelector<T>(string orderByPropertyName)
 ```
@@ -44,7 +44,7 @@ If `<typeparamref name="T"/>` doesn't contains `<paramref name="propertyName"/>`
 
 
 ## 5. Ensure Legal Length
-Checks that MinimumLength and MaximumLength have legal values.  Throws `<see cref="InvalidOperationException"/>` if not.
+Checks that MinimumLength and MaximumLength have legal values.  Throws `InvalidOperationException` if not.
 ```csharp
 public static void EnsureLegalLengths(int maxLength, int minLength, IStringLocalizer stringLocalizer = null)
 ```
@@ -59,7 +59,7 @@ public static Guid ToGuid(this int value)
 ***
 
 ## 7. JSON Converter
-Converts `<paramref name="value"/>` to `<typeparamref name="T"/>`.
+Converts `value` to `T`.
 ```csharp
 public static string ToJson(this object value)
 ```
@@ -71,7 +71,4 @@ public static ObjectResult CustomErrorResponse(ActionContext actionContext)
 ```
 
 ***
-
-
-
 ***
