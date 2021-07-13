@@ -13,9 +13,9 @@ var users = await _accountService.GetAllUsersAsync(paginationParams).ConfigureAw
 
 return users.GetPaginationResponse(_defaultSucccessMessage, errorMessage);
 ```
-If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br>
-Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br>
-Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br>
+If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br><br>
+Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br><br>
+Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br><br>
 Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
 
 ***
@@ -35,9 +35,9 @@ var assignment = await _assigmentService.GetUnconfirmedAssignmentsAsync().Config
 
 return assignment.GetObjectResponse("Success");
 ```
-If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br>
-Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br>
-Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br>
+If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br><br>
+Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br><br>
+Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br><br>
 Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
 
 
@@ -69,7 +69,7 @@ For example;
 ```csharp
 return await _announcementService.DeleteAnnouncementsAsync(ids).ConfigureAwait(false).GetObjectResponseAsync<AnnouncementDTO, Guid>(ids, "Success").ConfigureAwait(false);
 ```
-If `asyncTask` is success sets the `successMessage` to `ObjectResponse{T}` message.<br>
+If `asyncTask` is success sets the `successMessage` to `ObjectResponse{T}` message.<br><br>
 Otherwise you should throw exception and cut the request pipeline in `asyncTask`.
 
 ***
