@@ -14,16 +14,16 @@ var users = await _accountService.GetAllUsersAsync(paginationParams).ConfigureAw
 return users.GetPaginationResponse(_defaultSucccessMessage, errorMessage);
 ```
 If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br>
-Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `<see cref="LocalizerKeys.DefaultErrorMessage"/>`.<br>
-Otherwise sets the `<see cref="ObjectResponse{T}"/>`. Message to `<paramref name="errorMessage"/>`.<br>
-Also in this conditions sets the `<see cref="ObjectResponse{T}"/>`. StatusCode to `<see cref="MilvaStatusCodes.Status204NoContent"/>` and `<see cref="ObjectResponse{T}"/>`. Success to true. Reason to be considered the `<see cref="ObjectResponse{T}"/>`. Success true is request was successful.<br>
+Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br>
+Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br>
+Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
 
 ***
 ***
 
 
 ## 2. Get Object Response
-Return `<see cref="ObjectResponse{T}"/>` in `<see cref="ActionResult"/>`.
+Return `ObjectResponse{T}` in `ActionResult`.
 ```csharp
 public static IActionResult GetObjectResponse<T>(this List<T> contentList,
                                                  string successMessage,
@@ -35,10 +35,10 @@ var assignment = await _assigmentService.GetUnconfirmedAssignmentsAsync().Config
 
 return assignment.GetObjectResponse("Success");
 ```
-If `<paramref name="paginationDTO"/>`. DTOList isn't null or empty, sets the `<see cref="ObjectResponse{T}"/>`. Message to `<paramref name="successMessage"/>`.<br>
-Otherwise if `<paramref name="errorMessage"/>` is null sets the `<see cref="ObjectResponse{T}"/>`.Message to `<see cref="LocalizerKeys.DefaultErrorMessage"/>`.<br>
-Otherwise sets the `<see cref="ObjectResponse{T}"/>`. Message to `<paramref name="errorMessage"/>`.<br>
-Also in this conditions sets the `<see cref="ObjectResponse{T}"/>`. StatusCode to `<see cref="MilvaStatusCodes.Status204NoContent"/>` and `<see cref="ObjectResponse{T}"/>`. Success to true. Reason to be considered the `<see cref="ObjectResponse{T}"/>`. Success true is request was successful.<br>
+If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br>
+Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br>
+Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br>
+Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
 
 
 ***
@@ -58,7 +58,7 @@ return user.GetObjectResponse(_defaultSucccessMessage, errorMessage);
 ```
 ***
 
-Run the `<paramref name="asyncTask"/>` then return `<see cref="ObjectResponse{T}"/>`.
+Run the `asyncTask"` then return `ObjectResponse{T}`.
 ```csharp
 public static async Task<IActionResult> GetObjectResponseAsync<T, TKey>(this ConfiguredTaskAwaitable asyncTask,
                                                                         IEnumerable<TKey> idList,
@@ -69,8 +69,8 @@ For example;
 ```csharp
 return await _announcementService.DeleteAnnouncementsAsync(ids).ConfigureAwait(false).GetObjectResponseAsync<AnnouncementDTO, Guid>(ids, "Success").ConfigureAwait(false);
 ```
-If `<paramref name="asyncTask"/>` is success sets the `<paramref name="successMessage"/>` to `<see cref="ObjectResponse{T}"/>` message.<br>
-Otherwise you should throw exception and cut the request pipeline in `<paramref name="asyncTask"/>`.
+If `asyncTask` is success sets the `successMessage` to `ObjectResponse{T}` message.<br>
+Otherwise you should throw exception and cut the request pipeline in `asyncTask`.
 
 ***
 
