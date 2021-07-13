@@ -150,7 +150,7 @@ return string.IsNullOrEmpty(orderByProperty) ? await repository.GetAsPaginatedAs
 ```
 **Exceptions:**
 
-1. `"ArgumentOutOfRangeException"` Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
+1. `ArgumentOutOfRangeException` Throwns when `requestedPageNumber` more than actual page number.
 ***
 ***
 
@@ -179,8 +179,8 @@ await repository.GetAsPaginatedAndOrderedAsync(pageIndex,
 ```
 **Exceptions:**
 
-1. `"ArgumentException"` Throwns when type of `<typeparamref name="TEntity"/>`'s properties doesn't contain `'<paramref name="orderByPropertyName"/>'`.
-2. `"ArgumentOutOfRangeException" `Throwns when `<paramref name="requestedPageNumber"/>` more than actual page number.
+1. `ArgumentException` Throwns when type of `TEntity`'s properties doesn't contain `orderByPropertyName`.
+2. `ArgumentOutOfRangeException` Throwns when `requestedPageNumber` more than actual page number.
 ***
 Creates and ordered asynchronously a shallow copy of a range of entity's which `IsDeleted` property is true, in the source List of `TEntity` with requested count,range and includes.
 If the condition is requested, it also provides that condition.
