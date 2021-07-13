@@ -1,5 +1,5 @@
 ##  1. Get Pagination Response
-Return `<paramref name="paginationDTO"/>` in `<see cref="ObjectResponse{T}"/>`.<br>
+Return `paginationDTO` in `ObjectResponse{T}`.<br>
 ```csharp
  public static IActionResult GetPaginationResponse<T>(this PaginationDTO<T> paginationDTO,
                                                       string successMessage,
