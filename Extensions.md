@@ -65,3 +65,102 @@ var propName = expression.GetPropertyName();
 ***
 
 ***
+## 2. Generic Collections
+### 2.1. Is Null or Empty
+Checks whether or not collection is null or empty. Assumes collection can be safely enumerated multiple times.
+```csharp
+public static bool IsNullOrEmpty(this IEnumerable @this)
+```
+For example;
+```csharp
+if (baseUrl.IsNullOrEmpty())
+throw new MilvaTestException("Please enter the api base url information.");
+```
+***
+
+### 2.2 Propery Exists
+Checks whether property exists.
+```csharp
+public static bool PropertyExists<T>(this IQueryable<T> source, string propertyName)
+```
+For example;
+```csharp
+ CommonHelper.PropertyExists(response, "errorCodes");
+```
+***
+
+### 2.3 Order by Property
+Order `source` by `propertyName`
+```csharp
+public static IQueryable<T> OrderByProperty<T>(this IQueryable<T> source, string propertyName)
+```
+For example;
+```csharp
+CommonHelper.OrderByProperty(response, "errorCodes");
+```
+
+***
+
+***
+## 3. Strings
+### 3.1 To Upper First
+Uppercases the first letter of the word.
+```csharp
+public static string ToUpperFirst(this string str)
+```
+For example;
+```csharp
+str.ToUpperFirst();
+```
+***
+
+### 3.2 To Lower First
+Lowercases the first letter of the word.
+```csharp
+public static string ToLowerFirst(this string str)
+```
+For example;
+```csharp
+str.ToLowerFirst();
+```
+***
+### 3.3 Get BYTE Array
+Gets ``str`'s bytes.
+```csharp
+public static byte[] GetByteArray(this string str)
+```
+For example;
+```csharp
+str.GetByteArray();
+```
+***
+### 3.4 Get String
+Gets string from `array`.
+```csharp
+ public static string GetString(this byte[] array)
+```
+For example;
+```csharp
+str.GetByteArray()).GetString()
+```
+***
+### 3.5 Hash to BYTE Array
+Hashes `str` with `SHA256`.
+```csharp
+public static byte[] HashToByteArray(this string str)
+```
+For example;
+```csharp
+str.HashToByteArray();
+```
+***
+### 3.6 Hash to String
+Hashes `str` with `SHA256`.
+```csharp
+public static string HashToString(this string str)
+```
+For example;
+```csharp
+str.HashToString();
+```
+***
