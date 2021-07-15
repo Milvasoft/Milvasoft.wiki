@@ -80,6 +80,6 @@ Provides access network statistics.
 
 ***
 <h3 align="center">Encryption</h3>
-Encryption is a way of scrambling data so that only authorized parties can understand the information. In technical terms, it is the process of converting human-readable plaintext to incomprehensible text, also known as ciphertext. In simpler terms, encryption takes readable data and alters it so that it appears random. Encryption requires the use of a cryptographic key: a set of mathematical values that both the sender and the recipient of an encrypted message agree on.<a href="https://www.cloudflare.com/learning/ssl/what-is-encryption/"><b>For more.<b></a><br>
+Encryption is a way of scrambling data so that only authorized parties can understand the information. In technical terms, it is the process of converting human-readable plaintext to incomprehensible text, also known as ciphertext. In simpler terms, encryption takes readable data and alters it so that it appears random. Encryption requires the use of a cryptographic key: a set of mathematical values that both the sender and the recipient of an encrypted message agree on.<a href="https://www.cloudflare.com/learning/ssl/what-is-encryption/"><b> More information for encryption, visit here.<b></a><br>
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Encryption"><b>Visit the library's Encryption page.<b></a><br>
 
