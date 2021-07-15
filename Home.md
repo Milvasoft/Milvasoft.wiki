@@ -57,3 +57,8 @@ It contains custom exceptions.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Exceptions"><b>Visit the library's exceptions page.<b></a><br>
 
 ***
+<h3 align="center">Extensions</h3>
+Extension methods enable you to "add" methods to existing types without creating a new derived type, recompiling, or otherwise modifying the original type. Extension methods are static methods, but they're called as if they were instance methods on the extended type.
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Extensions"><b>Visit the library's extensions page.<b></a><br>
+
+***
