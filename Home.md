@@ -65,3 +65,7 @@ Extension methods enable you to "add" methods to existing types without creating
 <h3 align="center">Models</h3>
 A model is a class with .cs (for C#) as an extension having both properties and methods. Models are used to set or get the data. If your application does not have data, then there is no need for a model. If your application has data, then you need a model.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Models"><b>Visit the library's models page.<b></a><br>
+***
+<h3 align="center">Regex Matcher</h3>
+Regular expressions provide a powerful, flexible, and efficient method for processing text. 
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Regex-Matcher"><b>Visit the library's Regex Matcher page.<b></a><br>
