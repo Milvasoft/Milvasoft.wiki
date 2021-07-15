@@ -10,12 +10,11 @@ public static HttpRequestMessage CreateRequestMessage(this HttpMethod httpMethod
 ```
 For example;
 ```csharp
-string url = HelperExtensions.CreateManagementApiRequest("Institutions", "Institution", "Feedbacks");
+string url = "https://milvasoft.com/projects"
 
 var headers = new KeyValuePair<string, string>[]
 {
-     new KeyValuePair<string, string>("ApiKey",KeyHelper.GenerateApiKey()),
-     new KeyValuePair<string, string>("InstitutionId", _tenantAccessor.Tenant?.Id ?? throw new MilvaUserFriendlyException("CannotFindtenantId"))
+     new KeyValuePair<string, string>("Authorization", _token ?? throw new MilvaUserFriendlyException("CannotFindToken"))
 };
 
 using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, headers: headers);
@@ -31,7 +30,7 @@ public static HttpRequestMessage CreateRequestMessage(this HttpMethod httpMethod
 ```
 For example;
 ```csharp
-string url = HelperExtensions.CreateManagementApiRequest($"Institution", "Announcements", "Announcement", announcementId.ToString());
+string url = "https://milvasoft.com/announcements/announcement"
 
 var formVars = new Dictionary<string, string>
 {
@@ -42,7 +41,7 @@ var content = new FormUrlEncodedContent(formVars);
 
 var headers = new KeyValuePair<string, string>[]
 {
-   new KeyValuePair<string, string>("ApiKey",KeyHelper.GenerateApiKey())
+   new KeyValuePair<string, string>("Authorization", _token ?? throw new MilvaUserFriendlyException("CannotFindToken"))
 };
 
 using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, content: content, headers);
@@ -58,10 +57,10 @@ Makes reques url from requested params. For more detailed information of URL Sec
 Remarks:
 
 ```csharp
- https://www.milvasoft.com:444/api/v1/products/product?id=1
- _____   ________________  ___ _______________________  ____  
-   |             |          |              |              |   
- protocol        |          |           pathName        query 
+ https://www.milvasoft.com:444/api/v1/stuends/student?id=1
+ _____   ________________  ___ _____________________   ____  
+   |             |          |              |            |   
+ protocol        |          |           pathName       query 
              hostName       |                                 
                            port                               
 ```
@@ -77,10 +76,10 @@ public static string CreateRequestUrl(string protocol,
 ```
 For example;
 ```csharp
-Request.CreateRequestUrl(GlobalConstants.CustomerApiInfo.Protocol,
-                         GlobalConstants.CustomerApiInfo.Hostname,
-                         GlobalConstants.CustomerApiInfo.Port,
-                         string.Join('/', GlobalConstants.CustomerApiInfo.RoutePrefix, GlobalConstants.CustomerApiInfo.CurrentVersion, paths));
+Request.CreateRequestUrl(ApiInfo.Protocol,
+                         ApiInfo.Hostname,
+                         ApiInfo.Port,
+                         string.Join('/', ApiInfo.RoutePrefix, ApiInfo.CurrentVersion, paths));
 ```
 
 ***
@@ -96,7 +95,7 @@ For example;
 ```csharp
 using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, content: content, headers);
 
-var response = await _httpClient.SendRequestDeserializeSingle<InstitutionAnnouncementDTO>(requestMessage);
+var response = await _httpClient.SendRequestDeserializeSingle<StudentDTO>(requestMessage);
 ```
 
 ***
@@ -104,7 +103,7 @@ var response = await _httpClient.SendRequestDeserializeSingle<InstitutionAnnounc
 ***
 
 # 4. Send Request Deserialize Multiple
-Sends request by `httpRequestMessage`. Gets response as => `ObjectResponse{IEnumerable}`
+Sends request by `httpRequestMessage`. Gets response as => `ObjectResponse<IEnumerable>`
 ```csharp
 public static async Task<object> SendRequestDeserializeMultiple<T>(this HttpClient httpClient, HttpRequestMessage httpRequestMessage)
 ```
@@ -112,7 +111,7 @@ For example;
 ```csharp
 using var requestMessage = Request.CreateRequestMessage(HttpMethod.Get, Encoding.UTF8, _mediaType, url, headers: headers);
 
-return await _httpClient.SendRequestDeserializeMultiple<PurchasedPackageForTenantDTO>(requestMessage);
+return await _httpClient.SendRequestDeserializeMultiple<StudentDTO>(requestMessage);
 ```
 
 ***
