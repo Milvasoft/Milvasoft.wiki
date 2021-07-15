@@ -24,7 +24,7 @@ var regexMatchResult = guidParameter.ToString().MatchRegex("^[{]?[0-9a-fA-F]{8}"
 ***
 
 
-## 1. Get Match Result
+## 2. Get Match Result
 Checks if `input` matches `regex`.
 ```csharp
 public static Match GetMatchResult(this Regex regex, string input) 
