@@ -1,5 +1,5 @@
 
-###  This class contains common helper methods.
+This class contains common helper methods.
 
 ## 1. Property Exists
 Checks if there is a property named `propertyName` in the properties of `typeof(T)`.
