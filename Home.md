@@ -69,3 +69,8 @@ A model is a class with .cs (for C#) as an extension having both properties and 
 <h3 align="center">Regex Matcher</h3>
 Regular expressions provide a powerful, flexible, and efficient method for processing text. 
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Regex-Matcher"><b>Visit the library's Regex Matcher page.<b></a><br>
+
+***
+<h3 align="center">Network Util</h3>
+Regular expressions provide a powerful, flexible, and efficient method for processing text. 
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Network-Util"><b>Visit the library's Network Util page.<b></a><br>
