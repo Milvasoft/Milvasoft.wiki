@@ -30,3 +30,5 @@ await HasIPAddressAsync(IPAddress.Parse(ipAddress)).ConfigureAwait(false);
 ```
 This method returns TRUE if the IP address is registered, FALSE otherwise.
 `ipAddress` the IP Address to check.
+
+***
