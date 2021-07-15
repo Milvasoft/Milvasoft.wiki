@@ -54,3 +54,10 @@ Order by properties for multiple ordey by in database.
 | PropName| "Determines order by Property name of entity." |
 | Ascending| "Determines order by ascending or descending." |
 | Priority| "Priority of order operation. Ex. first order by creation date then order by updated date." |
+## 7. Pagination DTO
+Stores pagination information.
+| Properties        | Description| 
+| :-------------: |:-----:|
+| DTOList| "Items in page." |
+| PageCount| "Page count information." |
+| TotalDataCount| "Total data count of all pages." |
