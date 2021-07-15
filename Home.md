@@ -52,4 +52,8 @@ It contains helper methods for filtering operations.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Filter"><b>Visit the library's filter page.<b></a><br>
 
 ***
+<h3 align="center">Exceptions</h3>
+It contains custom exceptions.
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Exceptions"><b>Visit the library's exceptions page.<b></a><br>
 
+***
