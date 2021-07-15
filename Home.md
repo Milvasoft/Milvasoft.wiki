@@ -72,5 +72,5 @@ Regular expressions provide a powerful, flexible, and efficient method for proce
 
 ***
 <h3 align="center">Network Util</h3>
-Regular expressions provide a powerful, flexible, and efficient method for processing text. 
+Provides access network statistics.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Network-Util"><b>Visit the library's Network Util page.<b></a><br>
