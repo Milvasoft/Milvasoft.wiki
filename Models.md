@@ -1,3 +1,31 @@
 A model is a class with .cs (for C#) as an extension having both properties and methods. Models are used to set or get the data. If your application does not have data, then there is no need for a model. If your application has data, then you need a model. <a href="https://dotnettutorials.net/lesson/model-asp-net-core-mvc/"><b>For more.<b></a><br>
 ## 1.Repsonse
 ### 1.1 Base Response
+Base response model for API responses.
+| Properties        | Description| Default Value |
+| :-------------: |:-----:|:-----:|
+| Success| "Information of whether the request was successful." | `true` |
+| Message| "Message of response." | `"Process Succesful!"`|
+| StatusCode| "Http status code of response." |`MilvaStatusCodes.Status200OK`|
+
+If request is success: `Success = true`.
+If request is fail: `Success = false`. 
+
+### 1.2 Exception Response
+Model of Exception.
+| Properties        | Description| 
+| :-------------: |:-----:|
+| Result| "Result of request." |
+| ErrorCodes| "Error codes of request, if exists." |
+### 1.3 Object Response
+Response model for requests that return a object.
+| Properties        | Description| 
+| :-------------: |:-----:|
+| Result| "Result object." |
+## 2. Communication Model
+Standart communication model. <br>
+For example, it can be used when you have two APIs communicating in a project and these APIs often need the same key when communicating.
+| Properties        | Description| 
+| :-------------: |:-----:|
+| TransmittedModel| "Model transmitted during communication." |
+| TransmittedId| "Key that must always be transmitted during communication." |
