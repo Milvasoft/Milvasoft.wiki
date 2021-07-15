@@ -4,4 +4,4 @@ Regular expressions provide a powerful, flexible, and efficient method for proce
 * Validate text to ensure that it matches a predefined pattern (such as an email address).
 * Extract, edit, replace, or delete text substrings.
 * Add extracted strings to a collection in order to generate a report.<br>
-For many applications that deal with strings or that parse large blocks of text, regular expressions are an indispensable tool.
+For many applications that deal with strings or that parse large blocks of text, regular expressions are an indispensable tool. <a href="https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions"><b>For more.<b></a><br>
