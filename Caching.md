@@ -5,3 +5,8 @@ While creating an object in this service, we send the settings as parameters wit
 public RedisCacheService(RedisCacheServiceOptions cacheServiceOptions)
 ```
 RedisCacheServiceOptions includes;
+| Properties        | Description| Default Value |
+| :-------------: |:-----:|:-----:|
+| ServiceLifetime Lifetime | "Specifies the lifetime of a `IRedisCacheService`." | `ServiceLifetime.Scoped` |
+| bool ConnectWhenCreatingNewInstance| "Determines object creation option." | `true`|
+| ConfigurationOptions ConfigurationOptions| "Redis configurations." ||
