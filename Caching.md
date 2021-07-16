@@ -144,11 +144,29 @@ await _redisCacheService.PerformRedisActionAsync(async () =>
     {
        cachedTenant.Settings.SetSetting(setting.SettingType, value);
 
-       await _redisCacheService.SetAsync(cachedTenant.Id, cachedTenant);
+       await _redisCacheService.SetAsync(Authorization.Id, Authorization);
     }
 
 }, "GeneralError", _milvaLogger);
 ```
-
+Another overload;
+```csharp
+public async Task<T> PerformRedisActionAsync<T>(Func<Task<T>> action, string userFriendlyMessageLocalizerKey, IMilvaLogger milvaLogger = null)
+```
 ***
+## 2. Service Collection Extension
+Adds `IRedisCacheService` to `IServiceCollection` by `RedisCacheServiceOptions.Lifetime`.
+```csharp
+var cacheOptions = new RedisCacheServiceOptions("Connection String")
+{
+   Lifetime = ServiceLifetime.Scoped,
+   ConnectWhenCreatingNewInstance = false
+};
 
+cacheOptions.ConfigurationOptions.AbortOnConnectFail = false;
+cacheOptions.ConfigurationOptions.ConnectTimeout = 300;
+cacheOptions.ConfigurationOptions.SyncTimeout = 300;
+cacheOptions.ConfigurationOptions.ConnectRetry = 1;
+
+services.AddMilvaRedisCaching(cacheOptions);
+```
