@@ -7,6 +7,6 @@ public RedisCacheService(RedisCacheServiceOptions cacheServiceOptions)
 RedisCacheServiceOptions includes;
 | Properties        | Description| Default Value |
 | :-------------: |:-----:|:-----:|
-| ServiceLifetime Lifetime | "Specifies the lifetime of a `IRedisCacheService`." | `ServiceLifetime.Scoped` |
-| bool ConnectWhenCreatingNewInstance| "Determines object creation option." | `true`|
-| ConfigurationOptions ConfigurationOptions| "Redis configurations." ||
+| Lifetime | "Specifies the lifetime of a `IRedisCacheService`." | `ServiceLifetime.Scoped` |
+| ConnectWhenCreatingNewInstance| "Determines object creation option." | `true`|
+| ConfigurationOptions| "Redis configurations." ||
