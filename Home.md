@@ -82,6 +82,7 @@ Provides access network statistics.
 <h3 align="center">Encryption</h3>
 Encryption is a way of scrambling data so that only authorized parties can understand the information. In technical terms, it is the process of converting human-readable plaintext to incomprehensible text, also known as ciphertext. In simpler terms, encryption takes readable data and alters it so that it appears random. Encryption requires the use of a cryptographic key: a set of mathematical values that both the sender and the recipient of an encrypted message agree on. More information for encryption, visit <a href="https://www.cloudflare.com/learning/ssl/what-is-encryption/">here.</a>
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Encryption"><b>Visit the library's Encryption page.<b></a><br>
+
 ***
 <h3 align="center">Caching</h3>
 The structures that allow us to produce faster results by caching the relevant data at a certain interval, instead of obtaining the original data again, are called caches, rather than obtaining the rarely updated data from the data shown to the end user through the database at every request.
