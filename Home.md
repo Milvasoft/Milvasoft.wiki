@@ -87,3 +87,8 @@ Encryption is a way of scrambling data so that only authorized parties can under
 <h3 align="center">Caching</h3>
 The structures that allow us to produce faster results by caching the relevant data at a certain interval, instead of obtaining the original data again, are called caches, rather than obtaining the rarely updated data from the data shown to the end user through the database at every request.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Caching"><b>Visit the library's Caching page.<b></a><br>
+
+***
+<h3 align="center">Milva Mail Sender</h3>
+It allows you to send e-mail in the simplest way.
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Milva-Mail-Sender"><b>Visit the library's Milva Mail Sender page.<b></a><br>
