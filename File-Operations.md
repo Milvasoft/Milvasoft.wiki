@@ -1,5 +1,5 @@
 It is a helper class that contains operations such as file upload, file download, file verification. 
-## Save File to Path
+## 1. Save File to Path
 Saves uploaded IFormFile file to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
 Remarks;<br>
@@ -15,7 +15,9 @@ For example;
 ```csharp
 var path = await file.SaveFileToPathAsync(entity, basePath, imagesFolderNameCreator, propertyName).ConfigureAwait(false);
 ```
-## Save Files to Path
+***
+
+## 2. Save Files to Path
 Saves uploaded IFormFile files to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
 Remarks;<br>
@@ -46,3 +48,94 @@ public static async Task<List<TFileEntity>> SaveFilesToPathAsync<TEntity, TFileD
                                                                                                  FilesFolderNameCreator folderNameCreator,
                                                                                                  string propertyName)
 ```
+
+***
+
+## 3. Validate File
+Checks that the file compatible the upload rules. 
+File extension validation is not case sensitive.
+```csharp
+public static FileValidationResult ValidateFile(this IFormFile file, long maxFileSize, List<string> allowedFileExtensions, FileType fileType = FileType.Document)
+```
+For example;
+```csharp
+var validationResult = file.ValidateFile(maxFileSize, allowedFileExtensions, fileType);
+```
+**This method has multiple versions: `ValidateFiles`**
+***
+
+## 4. Get File Url Path Section From File Path
+Returns the path of the uploaded file.
+```csharp
+public static string GetFileUrlPathSectionFromFilePath(string originalFilePath, string requestPath)
+```
+For example;
+```csharp
+FormFileOperations.GetFileUrlPathSectionFromFilePath(originalImagePath, libraryType);
+```
+***
+
+## 5. Convert To Form File
+Converts data URI formatted base64 string to IFormFile.
+```csharp
+public static IFormFile ConvertToFormFile(string milvaBase64)
+```
+For example;
+```csharp
+Image = FormFileOperations.ConvertToFormFile(value);
+```
+***
+
+## 6. Remove Directory File Is In
+Removes the folder the file is in.
+```csharp
+public static void RemoveDirectoryFileIsIn(string filePath)
+```
+***
+
+## 7. Remove File by Path
+Removes file.
+```csharp
+public static void RemoveFileByPath(string filePath)
+```
+**This method has multiple versions: `RemoveFilesByPath`**
+***
+
+## 8. Remove Files in Folder
+Delete all files in directory on `folderPath`.
+```csharp
+public static void RemoveFileByPath(string filePath)
+```
+Another overload;<br>
+Delete matching files in directory on `folderPath`.
+```csharp
+public static void RemoveFilesInFolder(string folderPath, List<string> fileNames)
+```
+***
+
+## 9. Remove Directories in Folder
+Delete all directories in directory on `folderPath`.
+```csharp
+public static void RemoveDirectoriesInFolder(string folderPath)
+```
+Another overload;<br>
+Delete matching directories in directory on `folderPath`.
+```csharp
+public static void RemoveDirectoriesInFolder(string folderPath, List<string> directoryNames)
+```
+***
+
+## 10. Remove Directories and Folder
+Delete all files and directories in directory on `folderPath`.
+```csharp
+public static void RemoveDirectoriesAndFolder(string folderPath)
+```
+
+***
+
+## 11. Rename Folder and File Name
+It is used to change the folder and name information of the uploaded file.
+```csharp
+public static string RenameFolderAndFileName(string oldPath, Guid newId)
+```
+***
