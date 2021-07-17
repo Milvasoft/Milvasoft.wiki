@@ -20,7 +20,7 @@ For example;
 ```csharp
 await _milvaMailSender.MilvaSendMailAsync(user.Email, "MailSubject", "MailBody", isBodyHtml);
 ```
-Another overloads;
+Another overload;
 ```csharp
 public async Task MilvaSendMailAsync(string to,
                                      MailSubject subject,
@@ -52,6 +52,7 @@ public async Task MilvaSendMailAsync(string to,
                                      string attachmentName,
                                      bool isBodyHtml = false)
 ```
+```csharp
 public async Task MilvaSendMailAsync(string to,
                                      MailSubject subject,
                                      string body,
