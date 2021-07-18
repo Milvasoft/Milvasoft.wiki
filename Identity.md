@@ -4,7 +4,7 @@ To use it, you must first inherit as follows;
 ```csharp
  public class AccountService : IdentityOperations<UserManager, DbContext, Localizer, User, Role, Guid, LoginDTO >
 ```
-### 1.1 Login
+### 1.1. Login
 Login for incoming user. Returns a token if login informations are valid or the user is not lockedout. Otherwise returns the error list.
 ```csharp
  public virtual async Task<TLoginResultDTO> LoginAsync(ILoginDTO loginDTO,
