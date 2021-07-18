@@ -103,3 +103,39 @@ await base.ValidateUserAsync(loginDTO, user).ConfigureAwait(false);
 
 ***
 ### 1.9. Generate Token with Role
+Roll is added according to user type and token is produced.
+```csharp
+public virtual async Task<IToken> GenerateTokenWithRoleAsync(TUser user, DateTime tokenExpiredDate)
+```
+For example;
+```csharp
+await GenerateTokenWithRoleAsync(user: user, TokenExpiredDate).ConfigureAwait(false);
+```
+
+***
+### 1.10. Generate Token
+If Authentication is successful, JWT tokens are generated.
+```csharp
+public virtual IToken GenerateToken(string username, IList<string> roles, DateTime tokenExpiredDate)
+```
+For example;
+```csharp
+var newToken = GenerateToken(username: user.UserName, roles: roles, tokenExpiredDate);
+```
+
+***
+### 1.11. Validate Token Get Expired Time
+Decode process of token returns the time inside by decoding the token.
+```csharp
+public virtual DateTime? ValidateTokenGetExpiredTime(string token)
+```
+
+***
+
+### 1.12. Get Principal For Access Token
+Returns claims in token for token decode.
+```csharp
+public virtual ClaimsPrincipal GetPrincipalForAccessToken(string token)
+```
+
+***
