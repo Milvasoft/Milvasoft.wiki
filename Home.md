@@ -92,3 +92,8 @@ The structures that allow us to produce faster results by caching the relevant d
 <h3 align="center">Milva Mail Sender</h3>
 It allows you to send e-mail in the simplest way.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Milva-Mail-Sender"><b>Visit the library's Milva Mail Sender page.<b></a><br>
+
+***
+<h3 align="center">File Operations</h3>
+It is a helper class that contains operations such as file upload, file download, file verification.
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/File-Operations"><b>Visit the library's File Operations page.<b></a><br>
