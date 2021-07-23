@@ -37,6 +37,73 @@ milvaAssert.CheckAnyItems(entity,predicate);
 
 ***
 ### 1.1.4. Check All Items
-Performs a check for all members in the entity.
-Here you can send properties that need to be checked. See `expressions`.
-Here you can send the rule to be made during the check. See `customAssertEnum`.
+Performs a check for all members in the entity.<br>
+Here you can send properties that need to be checked. See `expressions`.<br>
+Here you can send the rule to be made during the check. See `customAssertEnum`.<br>
+```csharp
+ public static void CheckAllItems<T>(IEnumerable<T> collection, CheckPropertyEnum customAssertEnum, List<Expression<Func<T, object>>> expressions = null)
+```
+Another overload;
+```csharp
+public static void CheckAllItems<T>(T entity, CheckPropertyEnum customAssertEnum, List<Expression<Func<T, object>>> expressions = null)
+```
+For example;
+```csharp
+var entities = await _anyService.GetAnyInformationAsync().ConfigureAwait(false);
+
+List<Expression<Func<AnyDTO, object>>> expressions = new List<Expression<Func<AnyDTO, object>>>
+{
+    p => p.Id,
+};
+
+var expectedId = 1.ToObjectId();
+var expectedCount = 1;
+
+MilvaAssert.CheckAllItems(cat, CheckPropertyEnum.NotDefault, expressions);
+```
+Another overload;<br>
+Checks whether all members of the collection comply with the predicates.<br>
+If one member is incompatible, it throws an error.
+```csharp
+public static void CheckAllItems<T>(List<Predicate<T>> predicates, params T[] entities)
+```
+For example;
+```csharp
+var anyPosts= await _mongoCollection.GetAllAsync(anySpec, anyMethodEnum).ConfigureAwait(false);
+
+MilvaAssert.CheckAllItems(new List<Predicate<AnyEntity>>
+            {
+                p => p.Description == "Any Description"
+            }, anyPosts.ToArray());
+```
+Another overload;
+```csharp
+public static void CheckAllItems<T>(IEnumerable<T> collection, Predicate<T> predicate)
+```
+For example;
+```csharp
+MilvaAssert.CheckAllItems(posts.DTOList, p => p.Properties);
+```
+
+***
+### 1.1.5. Check Exception
+This method used `Assert.ThrowsAsync(Type, Func{Task})`.
+```csharp
+public static async Task CheckExceptionAsync(Func<Task> func, string expectedExceptionMessage, Type exceptionType)
+```
+For example;
+```csharp
+await MilvaAssert.CheckExceptionAsync(func, "CannotGetSignedInUserInfo", typeof(MilvaUserFriendlyException)).ConfigureAwait(false);
+```
+### 1.1.6. Check Not Equal Any Item
+Checks whether there is the same element in both lists.
+If there is at least one same element, it throws an exception.
+```csharp
+public static void CheckNotEqualAnyItem<T>(IEnumerable<T> firstCollection, IEnumerable<T> secondCollection)
+```
+For example;
+```csharp
+MilvaAssert.CheckNotEqualAnyItem(posts.DTOList, postsSecond.DTOList);
+```
+
+***
