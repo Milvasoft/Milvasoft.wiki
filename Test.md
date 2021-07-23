@@ -95,6 +95,8 @@ For example;
 ```csharp
 await MilvaAssert.CheckExceptionAsync(func, "CannotGetSignedInUserInfo", typeof(MilvaUserFriendlyException)).ConfigureAwait(false);
 ```
+***
+
 ### 1.1.6. Check Not Equal Any Item
 Checks whether there is the same element in both lists.
 If there is at least one same element, it throws an exception.
