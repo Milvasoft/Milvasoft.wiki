@@ -16,3 +16,8 @@ The application might be configured differently depending on which tenant contex
 
 ### Per-tenant data isolation
 A tenant will need to be able to access their data, and their data alone. This could be achieved by partitioning data within a single datastore or by using a datastore per-tenant. Whatever pattern we use we should make it difficult for a developer to expose data in cross tenant scenarios to avoid coding errors.
+
+## Tenant Resolution
+With any multi-tenant application we need to be able to identify which tenant a request is running under, but before we get too excited we need to decide what data we require to be able to look up a tenant. We really just need one piece of information at this stage, the tenant identifier.
+### Milva Tenant
+Represents a Tenant of the application.
