@@ -1,6 +1,18 @@
-### What is Multi Tenancy?
+# What is Multi Tenancy?
 It’s a single codebase that responds differently depending on which “tenant” is accessing it, there’s a few different patterns you can use like
 
 Application level isolation: Spin up a new website and associated dependencies for each tenant
 Multi-tenant app each with their own database: Tenants use the same website, but have their own database
 Multi-tenant app with multi-tenant database: Tenants use the same website and the same database. 
+
+## What’s required in a multi-tenat app?
+There’s a few core requirements a multi-teant app will need to meet.
+
+### Tenant resolution
+From the HTTP Request we will need to be able to decide which tenant context to run the request under. This impacts things like which database to access, or what configuration to use.
+
+### Per-tenant app configuration
+The application might be configured differently depending on which tenant context is loaded, e.g. Authentication keys for OAuth providers, connection strings etc.
+
+### Per-tenant data isolation
+A tenant will need to be able to access their data, and their data alone. This could be achieved by partitioning data within a single datastore or by using a datastore per-tenant. Whatever pattern we use we should make it difficult for a developer to expose data in cross tenant scenarios to avoid coding errors.
