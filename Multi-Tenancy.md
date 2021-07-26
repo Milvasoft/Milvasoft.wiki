@@ -21,3 +21,10 @@ A tenant will need to be able to access their data, and their data alone. This c
 With any multi-tenant application we need to be able to identify which tenant a request is running under, but before we get too excited we need to decide what data we require to be able to look up a tenant. We really just need one piece of information at this stage, the tenant identifier.
 ### Milva Tenant
 Represents a Tenant of the application.
+| Properties | Description| 
+| ------------- |:-------------:| 
+| Id | Id of tenant. | 
+|  TenancyName    |  Tenancy name of tenant. | 
+|  BranchNo    |  Display name of the Tenant. |
+|  SubscriptionExpireDate  |  Represents Tenant's subscription expire date. |  
+
