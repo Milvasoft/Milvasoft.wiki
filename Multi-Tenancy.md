@@ -111,3 +111,39 @@ public async Task<TTenant> GetTenantAsync(TKey identifier)
 ```csharp
 public async Task<bool> SetTenantAsync(TKey identifier, TTenant tenant)
 ```
+<br>
+
+## Here are the steps you need to do to add multi tenancy to your project;<br>
+
+### 1. You must add the necessary adjustments to Program.cs<br>
+
+```csharp
+public static IHostBuilder CreateWebHostBuilder(string[] args) =>
+                  Host.CreateDefaultBuilder(args)
+                  .ConfigureWebHostDefaults(webBuilder =>
+                  {
+                      webBuilder.UseUrls(/*"https://0.0.0.0:5001",*/"http://0.0.0.0:5000")
+                                .UseWebRoot("wwwroot")
+                                .UseStartup<Startup>();
+
+                  }).UseServiceProviderFactory(new MultiTenantServiceProviderFactory<CachedTenant, TenantId>(Startup.ConfigureMultitenantContainer));
+```
+
+### 2. You should inject the necessary services into ConfigureService in Startup.
+
+```csharp
+services.AddMultiTenancy();
+```
+
+### 3. You should add ConfigureMultitenantContainer to Startup.
+```csharp
+public static void ConfigureMultitenantContainer(CachedTenant tenant, ContainerBuilder containerBuilder)
+        {
+            containerBuilder.Register(container =>
+            {
+                var optionsBuilder = new DbContextOptionsBuilder<YourDbContext>();
+                optionsBuilder.UseNpgsql(tenant.ConnectionString, b => b.MigrationsAssembly("Your.API").EnableRetryOnFailure()).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+                return new YourDbContext(optionsBuilder.Options, container.Resolve<IHttpContextAccessor>(), container.Resolve<IAuditConfiguration>());
+            }).SingleInstance();
+        }
+```
