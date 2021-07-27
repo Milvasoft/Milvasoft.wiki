@@ -41,3 +41,31 @@ The tenant could be inferred based on the route, e.g. `https://example.com/host1
 
 ### Header value
 The tenant could be inferred based on a header value e.g. x-tenant: host1, this might be useful if all the tenants are accessable on a core api like `https://api.example.com` and the client can specify the tenant to use with a specific header.
+
+## Tenant Accessor
+Tenant accessor for easy access.<br>
+
+You can use it in your services by defining it as follows;
+```csharp
+private readonly ITenantAccessor<CachedTenant, TenantId> _tenantAccessor;
+```
+For example;
+```csharp
+_tenantAccessor.GetTenantId();
+```
+## Cached Tenant
+Cached tenant model for distributed redis server.<br>## 
+Example cached tenant;
+| Properties | Description| Type| 
+| ------------- |:-------------:| :-------------:| 
+| Id | Id of tenant. |TenantId | 
+|  TenancyName    |  Tenancy name of tenant. | string| 
+|  BranchNo|  Name of tenant. | int | 
+|  Name|  Branch number of tenant. |  string| 
+|  TenancyName|  Display name of tenant. | string | 
+|  ConnectionString|  Database connection string of tenant. |  string| 
+|  TableCount|  Database connection string of tenant. |  int | 
+|  SubscriptionExpireDate|  Subscription expiration date of tenant. | DateTime | 
+|  IsActive|  Determines tenant is active or not. |  bool| 
+|  Modules|  Purchased modules of tenant. | List<string> | 
+|  Settings|  Application general settings for cached tenant. | GeneralSettingsDTO | 
