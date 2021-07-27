@@ -99,3 +99,15 @@ Indicates whether the values of `a`.BranchNo are bigger or equal than `b`.
 Increases `tenantId` branchNo.
 ### --
 Descreases `tenantId` branchNo.
+
+## Cached Tenant Store
+Cached tenant store. Sample store for `ITenantStore{TTenant, TKey}`.
+### Get Tenant
+Returns a tenant according to `identifier`.
+```csharp
+public async Task<TTenant> GetTenantAsync(TKey identifier)
+```
+### Set Tenant
+```csharp
+public async Task<bool> SetTenantAsync(TKey identifier, TTenant tenant)
+```
