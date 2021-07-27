@@ -141,9 +141,9 @@ public static void ConfigureMultitenantContainer(CachedTenant tenant, ContainerB
         {
             containerBuilder.Register(container =>
             {
-                var optionsBuilder = new DbContextOptionsBuilder<YourDbContext>();
+                var optionsBuilder = new DbContextOptionsBuilder<"YourDbContext">();
                 optionsBuilder.UseNpgsql(tenant.ConnectionString, b => b.MigrationsAssembly("Your.API").EnableRetryOnFailure()).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-                return new YourDbContext(optionsBuilder.Options, container.Resolve<IHttpContextAccessor>(), container.Resolve<IAuditConfiguration>());
+                return new "Your"DbContext(optionsBuilder.Options, container.Resolve<IHttpContextAccessor>(), container.Resolve<IAuditConfiguration>());
             }).SingleInstance();
         }
 ```
