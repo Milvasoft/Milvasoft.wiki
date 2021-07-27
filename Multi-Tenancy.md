@@ -73,7 +73,7 @@ Example cached tenant;
 This class inherits from IMilvaTenantBase.
 
 ## Tenant Id
-TenantId consists of TenancyName and BranchNo.
+TenantId consists of TenancyName and BranchNo.<br>
 Remarks:
 
 ```csharp
