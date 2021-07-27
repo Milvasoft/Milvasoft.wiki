@@ -97,3 +97,8 @@ It allows you to send e-mail in the simplest way.
 <h3 align="center">File Operations</h3>
 It is a helper class that contains operations such as file upload, file download, file verification.
 <br><a href="https://github.com/Milvasoft/Milvasoft/wiki/File-Operations"><b>Visit the library's File Operations page.<b></a><br>
+
+***
+<h3 align="center">Identity</h3>
+Manages users, passwords, profile data, roles, claims, tokens, email confirmation, and more.
+<br><a href="https://github.com/Milvasoft/Milvasoft/wiki/Identity"><b>Visit the library's Identity page.<b></a><br>
