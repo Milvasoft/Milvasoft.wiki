@@ -147,3 +147,7 @@ public static void ConfigureMultitenantContainer(CachedTenant tenant, ContainerB
             }).SingleInstance();
         }
 ```
+### You should use the necessary UseMultiTenancy into Configure in Startup.
+```csharp
+services.AddMultiTenancy();
+```
