@@ -82,3 +82,20 @@ Remarks:
      |             |       
 TenancyName     BranchNo                                
 ```
+This class has different operators.
+### ==
+Indicates whether the values of two specified `TenantId` objects are equal.
+### !=
+Indicates whether the values of two specified `TenantId` objects are not equal.
+### <
+Indicates whether the values of `a`.BranchNo are smaller than `b`.
+### >
+Indicates whether the values of `a`.BranchNo are bigger than `b`.
+### <=
+Indicates whether the values of `a`.BranchNo are smaller or equal than `b`.
+### >=
+Indicates whether the values of `a`.BranchNo are bigger or equal than `b`.
+### ++
+Increases `tenantId` branchNo.
+### --
+Descreases `tenantId` branchNo.
