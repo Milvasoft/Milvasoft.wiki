@@ -69,3 +69,7 @@ Example cached tenant;
 |  IsActive|  Determines tenant is active or not. |  bool| 
 |  Modules|  Purchased modules of tenant. | List<string> | 
 |  Settings|  Application general settings for cached tenant. | GeneralSettingsDTO | 
+
+This class inherits from IMilvaTenantBase.
+
+## Tenant Id
