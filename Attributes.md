@@ -5,7 +5,7 @@
 It checks if the value is decimal and within certain ranges. 
 
 ```csharp
-[OValidateDecimal(20)]
+[ValidateDecimal(20)]
 public int Level { get; set; }
 ```
 
@@ -16,7 +16,7 @@ If the value is outside the specified range, it gives the following error messag
   "result": {},
   "errorCodes": [],
   "success": false,
-  "message": "Please enter a valid Localized MaxDeliveryDay.",
+  "message": "Please enter a valid MaxDeliveryDay.",
   "statusCode": 600
 }
 ```
@@ -27,8 +27,7 @@ If the value is outside the specified range, it gives the following error messag
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateDecimal(20)] | 15 | Please enter a valid Localized MaxDeliveryDay. |
-| [OValidateDecimal]    | "s"|  Could not convert string to integer: s. Path 'level', line 1, position 117. |
+| [ValidateDecimal(20)] | 15 | Please enter a valid MaxDeliveryDay. |
 
 ***
 | Properties        | Description|
@@ -53,7 +52,7 @@ public string Descripton{ get; set; }
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateString(20)] | "Assignment Description!!!!!!" | "Description must have a character length in the range 0 to 20." |
+| [ValidateString(20)] | "Assignment Description!!!" | "Description must have a character length in the range 0 to 20." |
 
 Throws the following error if the given value is more than 20 characters. 
 
@@ -71,13 +70,13 @@ Throws the following error if the given value is more than 20 characters.
 
 
 ```csharp
-[OValidateString(10, 200)]
+[ValidateString(10, 200)]
 public string Title { get; set; }
 ```
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateString(10, 200)] | "Assignmen" | "Title must have a character length in the range 10 to 200." |
+| [ValidateString(10, 200)] | "Assignmen" | "Title must have a character length in the range 10 to 200." |
 
 If the value is outside the specified range, it gives the following error message.
 
@@ -108,13 +107,13 @@ If the value is outside the specified range, it gives the following error messag
 ## 3. Id Validation
 It provides control of the Id value. 
 ```csharp
-[OValidateId]
+[ValidateId]
 public Guid MentorId { get; set; }
 ```
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateId] | "3" | "Error converting value \"3\" to type 'System.Guid'. Path 'MentorId', line 1, position 168." |
+| [ValidateId] | "3" | "Please select a valid Mentor." |
 
 If the Id is not a guid, the following error message is thrown. 
 
@@ -123,7 +122,7 @@ If the Id is not a guid, the following error message is thrown.
   "result": {},
   "errorCodes": [],
   "success": false,
-  "message": "Error converting value \"3\" to type 'System.Guid'. Path 'MentorId', line 1, position 168.",
+  "message": "Please select a valid Mentor.",
   "statusCode": 600
 }
 ```
@@ -187,13 +186,13 @@ It provides control of string parameters to be taken in a method.
 
 ```csharp
 [HttpGet("Activity/Send/Mail/ForgotPassword/{email}")]
-[OValidateStringParameter(3, 30)]
+[ValidateStringParameter(3, 30)]
 public async Task<IActionResult> SendForgotPasswordMailAsync(string email)
 ```
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [OValidateStringParameter(3, 30)] | "el" | "Email must have a character length in the range 3 to 30." |
+| [ValidateStringParameter(3, 30)] | "el" | "Email must have a character length in the range 3 to 30." |
 
 If the entered value is not within the specified ranges, the following error is thrown. 
 
@@ -226,12 +225,12 @@ Specifies that the class or method that this attribute is applied to requires th
 
 ```csharp
 [HttpPatch("Mentor/{id}")]
-[OValidateIdParameter(EntityName = "Mentor")]
+[ValidateIdParameter(EntityName = "Mentor")]
 public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 ```
 | Attribute        | Exception |
 | ------------- |:-----:|
-| [OValidateIdParameter(EntityName = "Mentor")] | "Please select a valid Mentor." |
+| [ValidateIdParameter(EntityName = "Mentor")] | "Please select a valid Mentor." |
 
 
 ***
@@ -246,7 +245,7 @@ public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 Provides the attribute validation exclude opportunity.
 
 ```csharp
-[OValidationFilter(DisabledProperties = "OrderedId")]
+[ValidationFilter(DisabledProperties = "OrderedId")]
 public async Task<IActionResult> TakeBackCustomCustomerPayment(List<CustomCustomerPaymentDTO> customCustomerPaidList, int customCustomerId)
 ```
 | Properties        | Description|
