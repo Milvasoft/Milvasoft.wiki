@@ -8,7 +8,7 @@ public MilvaEncryptionProvider(string key, CipherMode mode = CipherMode.CBC, Pad
 ```
 For example;
 ```csharp
-var provider = new MilvaEncryptionProvider(GlobalConstants.MilvaSampleApiKey);
+var provider = new MilvaEncryptionProvider(Constants.MilvaSampleApiKey);
 ```
 
 ***
