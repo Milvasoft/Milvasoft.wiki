@@ -1,4 +1,6 @@
-Custom exceptions required to be thrown in error situations. Exception classes inherit from the MilvaBaseException class.
+With the server-side checks, you can throw custom exceptions and catch them with a custom middleware. In this way, you can both check for errors without breaking your application and forward your user-friendly messages to the user by rewriting the response.
+
+All exception classes in below inherit from the MilvaBaseException class.
 
 ## 1. Milva Developer Exception
 The exception that is thrown when attempt to add an entity with Id the repository contains an entity with the same Id.<br>
@@ -12,14 +14,15 @@ While there is no need to send parameters in one of these overloads, an inner ex
 ***
 ## 2. Milva User Friendly Exception
 The exception that is thrown when attempt to add an entity with Id the repository contains an entity with the same Id.
-This error message has 12 overloads.<br>
+This error message has 12 overloads. What you send to the `messageOrLocalizerKey` parameter is up to you. Depending on your method of catching the exception, you can send a localizer key or a full message.<br>
+
 For example;
 ```csharp
 throw new MilvaUserFriendlyException();
 ```
 For example;
 ```csharp
-throw new MilvaUserFriendlyException("RedisError");
+throw new MilvaUserFriendlyException("An error occured when connection to server. Please try again later.");
 ```
 For example;
 ```csharp
