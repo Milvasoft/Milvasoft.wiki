@@ -43,7 +43,7 @@ public async Task EncryptFileAsync(string filePath)
 ```
 For example;
 ```csharp
-await provider.EncryptFileAsync(Path.Combine(GlobalConstants.RootPath, "StaticFiles", "JSON", "stringblacklist.json"));
+await provider.EncryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"));
 ```
 Other overload;
 ```csharp
@@ -51,7 +51,7 @@ public async Task EncryptFileAsync(string filePath, Encoding encoding)
 ```
 For example;
 ```csharp
-await provider.EncryptFileAsync(Path.Combine(GlobalConstants.RootPath, "StaticFiles", "JSON", "stringblacklist.json"),Encoding.UTF8);
+await provider.EncryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"),Encoding.UTF8);
 ```
 ## 5. Decrypt File
 Decrypt file in `filePath` with AES Algorithm and key.
@@ -60,7 +60,7 @@ public async Task DecryptFileAsync(string filePath)
 ```
 For example;
 ```csharp
-await provider.DecryptFileAsync(Path.Combine(GlobalConstants.RootPath, "StaticFiles", "JSON", "stringblacklist.json"));
+await provider.DecryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"));
 ```
 Other overload;
 ```csharp
@@ -68,5 +68,5 @@ public async Task DecryptFileAsync(string filePath, Encoding encoding)
 ```
 For example;
 ```csharp
-await provider.DecryptFileAsync(Path.Combine(GlobalConstants.RootPath, "StaticFiles", "JSON", "stringblacklist.json"),Encoding.UTF8);
+await provider.DecryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"),Encoding.UTF8);
 ```
