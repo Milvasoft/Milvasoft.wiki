@@ -54,21 +54,20 @@ For example;
 _tenantAccessor.GetTenantId();
 ```
 ## Cached Tenant
-Cached tenant model for distributed redis server.<br>## 
+Cached tenant model for distributed redis server.<br> 
 Example cached tenant;
 | Properties | Description| Type| 
 | ------------- |:-------------:| :-------------:| 
 | Id | Id of tenant. |TenantId | 
 |  TenancyName    |  Tenancy name of tenant. | string| 
-|  BranchNo|  Name of tenant. | int | 
-|  Name|  Branch number of tenant. |  string| 
+|  BranchNo|  Branch number of tenant. | int | 
+|  Name|  Name of tenant. |  string| 
 |  TenancyName|  Display name of tenant. | string | 
-|  ConnectionString|  Database connection string of tenant. |  string| 
-|  TableCount|  Database connection string of tenant. |  int | 
+|  ConnectionString|  Database connection string of tenant. |  string|
 |  SubscriptionExpireDate|  Subscription expiration date of tenant. | DateTime | 
 |  IsActive|  Determines tenant is active or not. |  bool| 
 |  Modules|  Purchased modules of tenant. | List<string> | 
-|  Settings|  Application general settings for cached tenant. | GeneralSettingsDTO | 
+|  Settings|  Application general settings for cached tenant. | SettingsDTO | 
 
 This class inherits from IMilvaTenantBase.
 
@@ -122,7 +121,7 @@ public static IHostBuilder CreateWebHostBuilder(string[] args) =>
                   Host.CreateDefaultBuilder(args)
                   .ConfigureWebHostDefaults(webBuilder =>
                   {
-                      webBuilder.UseUrls(/*"https://0.0.0.0:5001",*/"http://0.0.0.0:5000")
+                      webBuilder.UseUrls("https://*:5001","http://*:5000")
                                 .UseWebRoot("wwwroot")
                                 .UseStartup<Startup>();
 
@@ -141,13 +140,15 @@ public static void ConfigureMultitenantContainer(CachedTenant tenant, ContainerB
         {
             containerBuilder.Register(container =>
             {
-                var optionsBuilder = new DbContextOptionsBuilder<"YourDbContext">();
+                var optionsBuilder = new DbContextOptionsBuilder<YourDbContext>();
+
                 optionsBuilder.UseNpgsql(tenant.ConnectionString, b => b.MigrationsAssembly("Your.API").EnableRetryOnFailure()).UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-                return new "Your"DbContext(optionsBuilder.Options, container.Resolve<IHttpContextAccessor>(), container.Resolve<IAuditConfiguration>());
-            }).SingleInstance();
+
+                return new YourDbContext(optionsBuilder.Options, container.Resolve<IHttpContextAccessor>(), container.Resolve<IAuditConfiguration>());
+            }).InstancePerLifetimeScope();
         }
 ```
 ### You should use the necessary UseMultiTenancy into Configure in Startup.
 ```csharp
-services.AddMultiTenancy();
+app.UseMultiTenancy();
 ```
