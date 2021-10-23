@@ -59,7 +59,7 @@ public static Guid ToGuid(this int value)
 ***
 
 ## 7. JSON Converter
-Converts `value` to `T`.
+Converts `value` to json string.
 ```csharp
 public static string ToJson(this object value)
 ```
