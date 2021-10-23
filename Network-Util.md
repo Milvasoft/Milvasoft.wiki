@@ -1,4 +1,4 @@
-Provides access network statistics.
+Provides access host machine's network statistics.
 ## 1. Get IP Addresses
 Gets all the IP addresses of the server machine hosting the application.
 ```csharp
