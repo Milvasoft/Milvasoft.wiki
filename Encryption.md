@@ -2,7 +2,7 @@ Encryption is a way of scrambling data so that only authorized parties can under
 ### Milvasoft Corporation is not responsible of possible data loss.
 ## 1. Milva Encyrption Provider
 Creates a new `MilvaEncryptionProvider` instance.
-We set the key when creating this object. 
+We set the key when creating this object. Your key must be 128 bit. Example key : "2r5u8x/A?D(G-KaP"
 ```csharp
 public MilvaEncryptionProvider(string key, CipherMode mode = CipherMode.CBC, PaddingMode padding = PaddingMode.PKCS7)
 ```
