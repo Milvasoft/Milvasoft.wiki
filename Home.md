@@ -26,7 +26,7 @@ It’s a single codebase that responds differently depending on which “tenant�
 <h3 align="center">Data Access</h3>
 Every application that persists data, needs to store the data some place and retrieve it back. Usually, it is into some database through various CRUD operations.
 Often, there are complex operations performed on the data before sending it in a response. These operations include merging data from different sources, filtering, validating, etc.<a href="https://medium.com/@k.ramankishore/data-access-layer-dao-why-is-it-needed-how-to-structure-it-47d00d84f00c"> For more.</a><br>
-<a href="https://github.com/Milvasoft/Milvasoft/wiki/DataAccess"><b>Visit the library's data access page.<b></a><br>
+<a href="https://github.com/Milvasoft/Milvasoft/wiki/Data-Access"><b>Visit the library's data access page.<b></a><br>
 
 
 ***
