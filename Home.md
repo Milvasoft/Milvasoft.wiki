@@ -2,8 +2,8 @@
 
 ![](https://i.hizliresim.com/12q7jh2.gif)
 
-<h2 align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</h2>
-<h2 align="center">It makes your work easier with the helpful methods in it.</h2>
+<h3 align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</h3>
+<h3 align="center">It makes your work easier with the helpful methods in it.</h3>
 <!--- ##  <div align="center">The library includes the following features:</div> -->
 
 ***
