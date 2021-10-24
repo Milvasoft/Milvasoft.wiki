@@ -1,16 +1,14 @@
-<h2 align="center">Welcome to Milvasoft Wiki!</h2>
+#  <div align="center"> Welcome to Milvasoft Wiki!</div>
 
 ![](https://i.hizliresim.com/12q7jh2.gif)
 
-<h3 align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</h3>
-<h3 align="center">It makes your work easier with the helpful methods in it.</h3>
-<br>
+
+### <div align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</div>
+### <div align="center">It makes your work easier with the helpful methods in it.</div>
+<!--- ##  <div align="center">The library includes the following features:</div> -->
 
 ***
 
-<h3 align="center">The library includes the following features:</h3>
-
-***
 <h3 align="center">Multi Tenancy</h3>
 It’s a single codebase that responds differently depending on which “tenant” is accessing it, there’s a few different patterns you can use like.<br>
 
@@ -25,7 +23,7 @@ It’s a single codebase that responds differently depending on which “tenant�
 
 <h3 align="center">Data Access</h3>
 Every application that persists data, needs to store the data some place and retrieve it back. Usually, it is into some database through various CRUD operations.
-Often, there are complex operations performed on the data before sending it in a response. These operations include merging data from different sources, filtering, validating, etc.<a href="https://medium.com/@k.ramankishore/data-access-layer-dao-why-is-it-needed-how-to-structure-it-47d00d84f00c"> For more.</a><br>
+Often, there are complex operations performed on the data before sending it in a response. These operations include merging data from different sources, filtering, validating, etc. More information for data access, visit<a href="https://medium.com/@k.ramankishore/data-access-layer-dao-why-is-it-needed-how-to-structure-it-47d00d84f00c"> here.</a><br>
 <a href="https://github.com/Milvasoft/Milvasoft/wiki/Data-Access"><b>Visit the library's data access page.<b></a><br>
 
 
