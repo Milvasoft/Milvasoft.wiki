@@ -9,6 +9,10 @@ It checks if the value is decimal and within certain ranges.
 public int Level { get; set; }
 ```
 
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [ValidateDecimal(20)] | 15 | Please enter a valid MaxDeliveryDay. |
+
 If the value is outside the specified range, it gives the following error message.
 
 ```json
@@ -20,14 +24,6 @@ If the value is outside the specified range, it gives the following error messag
   "statusCode": 600
 }
 ```
-
-
-***
-
-
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateDecimal(20)] | 15 | Please enter a valid MaxDeliveryDay. |
 
 ***
 | Properties        | Description|
@@ -228,12 +224,24 @@ Specifies that the class or method that this attribute is applied to requires th
 [ValidateIdParameter(EntityName = "Mentor")]
 public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
 ```
-| Attribute        | Exception |
-| ------------- |:-----:|
-| [ValidateIdParameter(EntityName = "Mentor")] | "Please select a valid Mentor." |
+| Attribute        | Value| Exception |
+| ------------- |:-------------:| :-----:|
+| [ValidateIdParameter(EntityName = "Mentor")] | 4 | "Please select a valid Mentor." |
 
+If the entered value is not valid, the following error is thrown. 
+
+```json
+{
+  "result": {},
+  "errorCodes": [],
+  "success": false,
+  "message": "Please select a valid Mentor.",
+  "statusCode": 400
+}
+ ```
 
 ***
+
 | Properties        | Description|
 | :-------------: |:-----:|
 | EntityName| "Gets or sets error message content." |
