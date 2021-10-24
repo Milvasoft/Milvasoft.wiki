@@ -1,10 +1,9 @@
-<div align="center"> Welcome to Milvasoft Wiki!</div>
+<h1 align="center"> Welcome to Milvasoft Wiki!</h1>
 
 ![](https://i.hizliresim.com/12q7jh2.gif)
 
-
-<div align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</div>
-<div align="center">It makes your work easier with the helpful methods in it.</div>
+<h2 align="center">Milvasoft library helps you to create your .Net projects in the simplest way.</h2>
+<h2 align="center">It makes your work easier with the helpful methods in it.</h2>
 <!--- ##  <div align="center">The library includes the following features:</div> -->
 
 ***
