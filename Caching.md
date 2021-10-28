@@ -2,7 +2,7 @@ The structures that allow us to produce faster results by caching the relevant d
 ## 1. Redis Cache Service
 While creating an object in this service, we send the settings as parameters with the constructor method. 
 ```csharp
-public RedisCacheService(RedisCacheServiceOptions cacheServiceOptions)
+public RedisCacheService(RedisCacheServiceOptions cacheServiceOptions, IConnectionMultiplexer connectionMultiplexer)
 ```
 RedisCacheServiceOptions includes;
 | Properties        | Description| Default Value |
@@ -21,7 +21,7 @@ public bool IsConnected()
 ### 1.2. Connect
  Connects redis database if there is no connection. Otherwise this method does nothing.
 ```csharp
-public async Task<bool> ConnectAsync()
+public async ValueTask<bool> ConnectAsync()
 ```
 For example;
 ```csharp
@@ -36,7 +36,7 @@ Close all connections.<br>
 If connection exists, closes the connection.<br>
 If connection not exists, disposes client object.<br>
 ```csharp
-public async Task DisconnectAsync()
+public async ValueTask DisconnectAsync()
 ```
 
 ***
