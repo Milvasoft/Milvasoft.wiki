@@ -1,5 +1,6 @@
 It is a helper class that contains operations such as file upload, file download, file verification. 
-## 1. Save File to Path
+# 1. Public Methods
+## 1.1. Save File to Path
 Saves uploaded IFormFile file to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
 Remarks;<br>
@@ -17,7 +18,7 @@ var path = await file.SaveFileToPathAsync(entity, basePath, imagesFolderNameCrea
 ```
 ***
 
-## 2. Save Files to Path
+## 1.2. Save Files to Path
 Saves uploaded IFormFile files to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.This method have two other overloads.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
 Remarks;<br>
@@ -52,7 +53,7 @@ public static async Task<List<TFileEntity>> SaveFilesToPathAsync<TEntity, TFileD
 
 ***
 
-## 3. Validate File
+## 1.3. Validate File
 Checks that the file compatible the upload rules. 
 File extension validation is not case sensitive.
 ```csharp
@@ -65,7 +66,7 @@ var validationResult = file.ValidateFile(maxFileSize, allowedFileExtensions, fil
 **This method has multiple versions: `ValidateFiles`**
 ***
 
-## 4. Get File Url Path Section From File Path
+## 1.4. Get File Url Path Section From File Path
 Returns the path of the uploaded file.
 ```csharp
 public static string GetFileUrlPathSectionFromFilePath(string originalFilePath, string requestPath)
@@ -76,7 +77,7 @@ FormFileOperations.GetFileUrlPathSectionFromFilePath(originalImagePath, libraryT
 ```
 ***
 
-## 5. Convert To Form File
+## 1.5. Convert To Form File
 Converts data URI formatted base64 string to IFormFile.
 ```csharp
 public static IFormFile ConvertToFormFile(string milvaBase64)
@@ -87,14 +88,14 @@ Image = FormFileOperations.ConvertToFormFile(value);
 ```
 ***
 
-## 6. Remove Directory File Is In
+## 1.6. Remove Directory File Is In
 Removes the folder the file is in.
 ```csharp
 public static void RemoveDirectoryFileIsIn(string filePath)
 ```
 ***
 
-## 7. Remove File by Path
+## 1.7. Remove File by Path
 Removes file.
 ```csharp
 public static void RemoveFileByPath(string filePath)
@@ -102,7 +103,7 @@ public static void RemoveFileByPath(string filePath)
 **This method has multiple versions: `RemoveFilesByPath`**
 ***
 
-## 8. Remove Files in Folder
+## 1.8. Remove Files in Folder
 Delete all files in directory on `folderPath`.
 ```csharp
 public static void RemoveFileByPath(string filePath)
@@ -114,7 +115,7 @@ public static void RemoveFilesInFolder(string folderPath, List<string> fileNames
 ```
 ***
 
-## 9. Remove Directories in Folder
+## 1.9. Remove Directories in Folder
 Delete all directories in directory on `folderPath`.
 ```csharp
 public static void RemoveDirectoriesInFolder(string folderPath)
@@ -126,7 +127,7 @@ public static void RemoveDirectoriesInFolder(string folderPath, List<string> dir
 ```
 ***
 
-## 10. Remove Directories and Folder
+## 1.10. Remove Directories and Folder
 Delete all files and directories in directory on `folderPath`.
 ```csharp
 public static void RemoveDirectoriesAndFolder(string folderPath)
@@ -134,10 +135,63 @@ public static void RemoveDirectoriesAndFolder(string folderPath)
 
 ***
 
-## 11. Rename Folder and File Name
+## 1.11. Rename Folder and File Name
 It is used to change the folder and name information of the uploaded file.
 ```csharp
 public static string RenameFolderAndFileName(string oldPath, Guid newId)
 ```
+
+***
+
+# 2. Private Methods
+
+## 2.1. Get Content Type
+Allows learning of the file type.
+```csharp
+private static string GetContentType(string path)
+```
+
+***
+
+## 2.2. Get Extension
+Checks if `input` matches `regexString`.
+```csharp
+private static string GetExtension(string input, string regexString)
+```
+
+***
+
+## 2.3. Get Mime Types
+File types to be accepted.
+```csharp
+private static string GetMimeTypes(string extension)
+```
+
+***
+
+## 2.4. Get Default File Extensions
+Gets default defined file extensions by `fileType`
+```csharp
+private static List<string> GetDefaultFileExtensions(FileType fileType)
+```
+
+***
+
+## 2.5. Combine
+Basically a Path.Combine for URLs. Ensures exactly one '/' separates each segment,and exactly on **&amp**; separates each query parameter.<br>
+URL-encodes illegal characters but not reserved characters.
+```csharp
+private static string Combine(params string[] parts)
+```
+
+***
+
+## 2.6. Encode Illegal Characters
+URL-encodes characters in a string that are neither reserved nor unreserved.<br>
+Avoids encoding reserved characters such as '/' and '?'. Avoids encoding '%' if it begins a %-hex-hex sequence (i.e. avoids double-encoding).
+```csharp
+private static string EncodeIllegalCharacters(string s, bool encodeSpaceAsPlus = false)
+```
+
 ***
 ***
