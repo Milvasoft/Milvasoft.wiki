@@ -3,6 +3,12 @@ Encryption is a way of scrambling data so that only authorized parties can under
 ## 1. Milva Encyrption Provider
 Creates a new `MilvaEncryptionProvider` instance.
 We set the key when creating this object. Your key must be 128 bit. Example key : "2r5u8x/A?D(G-KaP"
+
+| Properties        | Description |
+| :-------------: |:-----:|
+| const AesBlockSize | "AES block size constant. Value = 128" |
+| const InitializationVectorSize | "Initialization vector size constant.(IV). Value = 16" |
+
 ```csharp
 public MilvaEncryptionProvider(string key, CipherMode mode = CipherMode.CBC, PaddingMode padding = PaddingMode.PKCS7)
 ```
@@ -23,6 +29,7 @@ For example;
 ```csharp
 var encryptedContent = await EncryptAsync(inputValue).ConfigureAwait(false);
 ```
+
 ***
 
 ## 3. Decrypt
@@ -36,6 +43,7 @@ var decryptedContent = await DecryptAsync(inputValue).ConfigureAwait(false);
 ```
 
 ***
+
 ## 4. Encrypt File
 Encrypt file in `filePath` with AES Algorithm and key.
 ```csharp
@@ -53,6 +61,8 @@ For example;
 ```csharp
 await provider.EncryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"),Encoding.UTF8);
 ```
+***
+
 ## 5. Decrypt File
 Decrypt file in `filePath` with AES Algorithm and key.
 ```csharp
@@ -70,3 +80,5 @@ For example;
 ```csharp
 await provider.DecryptFileAsync(Path.Combine(Constants.JsonPath, "stringblacklist.json"),Encoding.UTF8);
 ```
+***
+***
