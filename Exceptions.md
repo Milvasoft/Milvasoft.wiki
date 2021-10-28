@@ -52,3 +52,15 @@ if (minLength < 0) throw new MilvaValidationException(stringLocalizer != null
                                                                       : "Please enter a valid value for the minimum character length.");
 ```
 While there is no need to send parameters in one of these overloads, an inner exception can be sent in the other. 
+
+***
+
+## 4. Milva Test Exception
+An error class that we usually use when testing the application, the text of which we can throw in any situation we specify ourselves.<br>
+For example;
+```csharp
+throw new MilvaTestException("Test failed.");
+```
+
+***
+***
