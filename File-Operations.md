@@ -18,7 +18,7 @@ var path = await file.SaveFileToPathAsync(entity, basePath, imagesFolderNameCrea
 ***
 
 ## 2. Save Files to Path
-Saves uploaded IFormFile files to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.<br>
+Saves uploaded IFormFile files to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.This method have two other overloads.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
 Remarks;<br>
 Don't forget validate file with `ValidateFile(IFormFile, long, List{string}, FileType)`, before use this method.
@@ -33,7 +33,7 @@ For example;
 ```csharp
 var path = await file.SaveFileToPathAsync(entities, basePath, imagesFolderNameCreator, propertyName).ConfigureAwait(false);
 ```
-This method have two other overloads;
+For example;
 ```csharp
 public static async Task<List<string>> SaveFilesToPathAsync<TEntity>(this IFormFileCollection files,
                                                                      TEntity entity,
@@ -41,6 +41,7 @@ public static async Task<List<string>> SaveFilesToPathAsync<TEntity>(this IFormF
                                                                      FilesFolderNameCreator folderNameCreator,
                                                                      string propertyName)
 ```
+For example;
 ```csharp
 public static async Task<List<TFileEntity>> SaveFilesToPathAsync<TEntity, TFileDTO, TFileEntity>(this List<TFileDTO> fileDTOList,
                                                                                                  TEntity entity,
@@ -138,4 +139,5 @@ It is used to change the folder and name information of the uploaded file.
 ```csharp
 public static string RenameFolderAndFileName(string oldPath, Guid newId)
 ```
+***
 ***
