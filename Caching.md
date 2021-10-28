@@ -169,3 +169,5 @@ cacheOptions.ConfigurationOptions.ConnectRetry = 1;
 
 services.AddMilvaRedisCaching(cacheOptions);
 ```
+***
+***
