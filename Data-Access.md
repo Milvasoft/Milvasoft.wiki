@@ -30,6 +30,12 @@ Then we can access all the properties and all methods of `BaseRepository` via `_
 
 Determines whether soft deleted entities in the database are fetched from the database.
 
+ISoftDeletable includes;
+| Properties        | Description| 
+| :-------------: |:-----:|
+| DeletionDate | "Deletion date of entity." 
+| IsDeleted | "Gets or sets a value indicating whether IsDeleted." 
+
 
 ***
 ***
@@ -58,7 +64,7 @@ Gets `entity => entity.IsDeleted == false` expression, if `TEntity` is assignabl
 Returns first entity or default value which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 
 ```csharp
-public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
+public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> filter, Expression<Func<TEntity, TEntity>> projectExpression = null);
 ```
 For example;
 ```csharp
