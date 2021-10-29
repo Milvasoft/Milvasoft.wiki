@@ -8,6 +8,14 @@ services.AddSingleton<IMilvaMailSender>(new MilvaMailSender("example@gmail.com",
                                                              "smtphost"));
 ```
 ## 2. Methods
+MilvaMailSende includes;
+| Properties        | Description| 
+| :-------------: |:-----:|
+| From| "Gets or sets mail sender." |
+| NetworkCredential  | "Gets or sets mail sender credentials." |
+| SmtpPort | "Gets or sets Port of mail sender." |
+| SmtpHost | "Gets or sets Host of mail sender." |
+
 ### 2.1. Milva Send Mail
 Provides send mail.
 ```csharp
@@ -60,3 +68,5 @@ public async Task MilvaSendMailAsync(string to,
                                      ContentType contentType,
                                      bool isBodyHtml = false)
 ```
+***
+***
