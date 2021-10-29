@@ -39,6 +39,10 @@ Delete user by `userId`.
 ```csharp
 public async Task DeleteUserAsync(Guid userId)
 ```
+For example;
+```csharp
+await base.DeleteUserAsync(userId).ConfigureAwait(false);
+```
 
 ***
 
@@ -47,6 +51,10 @@ Resetes current user's password.
 ```csharp
 public async Task ResetPasswordAsync(string newPassword)
 ```
+For example;
+```csharp
+await base.ResetPasswordAsync("123123").ConfigureAwait(false);
+```
 
 ***
 
@@ -54,6 +62,10 @@ public async Task ResetPasswordAsync(string newPassword)
 Change current user's password.
 ```csharp
 public async Task<IdentityResult> ChangeCurrentUserPasswordAsync(string oldPassword, string newPassword)
+```
+For example;
+```csharp
+await base.ChangeCurrentUserPasswordAsync(passDTO.OldPassword, passDTO.NewPassword);
 ```
 
 ***
@@ -129,6 +141,10 @@ Decode process of token returns the time inside by decoding the token.
 ```csharp
 public virtual DateTime? ValidateTokenGetExpiredTime(string token)
 ```
+For example;
+```csharp
+var tokenExpiredDate = ValidateTokenGetExpiredTime("token");
+```
 
 ***
 
@@ -137,5 +153,10 @@ Returns claims in token for token decode.
 ```csharp
 public virtual ClaimsPrincipal GetPrincipalForAccessToken(string token)
 ```
+For example;
+```csharp
+var principalAccessToken = GetPrincipalForAccessToken("token");
+```
 
+***
 ***
