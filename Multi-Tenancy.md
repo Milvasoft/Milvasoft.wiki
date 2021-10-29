@@ -81,23 +81,23 @@ Remarks:
      |             |       
 TenancyName     BranchNo                                
 ```
-This class has different operators.
-### ==
-Indicates whether the values of two specified `TenantId` objects are equal.
-### !=
-Indicates whether the values of two specified `TenantId` objects are not equal.
-### <
-Indicates whether the values of `a`.BranchNo are smaller than `b`.
-### >
-Indicates whether the values of `a`.BranchNo are bigger than `b`.
-### <=
-Indicates whether the values of `a`.BranchNo are smaller or equal than `b`.
-### >=
-Indicates whether the values of `a`.BranchNo are bigger or equal than `b`.
-### ++
-Increases `tenantId` branchNo.
-### --
-Descreases `tenantId` branchNo.
+This class has different operators.<br><br>
+**==**<br><br>
+Indicates whether the values of two specified `TenantId` objects are equal.<br><br>
+**!=**<br><br>
+Indicates whether the values of two specified `TenantId` objects are not equal.<br><br>
+**<**<br><br>
+Indicates whether the values of `a`.BranchNo are smaller than `b`.<br><br>
+**>**<br><br>
+Indicates whether the values of `a`.BranchNo are bigger than `b`.<br><br>
+**<=**<br><br>
+Indicates whether the values of `a`.BranchNo are smaller or equal than `b`.<br><br>
+**>=**<br><br>
+Indicates whether the values of `a`.BranchNo are bigger or equal than `b`.<br><br>
+**++**<br><br>
+Increases `tenantId` branchNo.<br><br>
+**--**<br><br>
+Descreases `tenantId` branchNo.<br><br>
 
 ## Cached Tenant Store
 Cached tenant store. Sample store for `ITenantStore{TTenant, TKey}`.
