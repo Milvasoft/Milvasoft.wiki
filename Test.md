@@ -109,3 +109,16 @@ MilvaAssert.CheckNotEqualAnyItem(posts.DTOList, postsSecond.DTOList);
 ```
 
 ***
+
+### 1.1.7. Zero
+Checks whether the incoming value is zero.
+If it's not zero, it throws an exception.
+```csharp
+public static void Zero(int value)
+```
+For example;
+```csharp
+MilvaAssert.Zero(1)
+```
+***
+***
