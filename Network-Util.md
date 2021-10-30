@@ -29,6 +29,17 @@ For example;
 await HasIPAddressAsync(IPAddress.Parse(ipAddress)).ConfigureAwait(false);
 ```
 This method returns TRUE if the IP address is registered, FALSE otherwise.
-`ipAddress` the IP Address to check.
+`ipAddress` the IP Address to check.<br><br>
+Other overload;
+```csharp
+public static async Task<bool> HasIPAddressAsync(string ipAddress)
+```
+For example;
+```csharp
+await HasIPAddressAsync(ipAddress).ConfigureAwait(false);
+```
+This method returns TRUE if the IP address is registered, FALSE otherwise.
+`ipAddress` the IP Address to check.<br>
 
+***
 ***
