@@ -23,6 +23,7 @@ Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatus
 
 
 ## 2. Get Object Response
+This get method has **16** overloads.
 Return `ObjectResponse{T}` in `ActionResult`.
 ```csharp
 public static IActionResult GetObjectResponse<T>(this List<T> contentList,
