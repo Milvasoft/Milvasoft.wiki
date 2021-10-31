@@ -57,6 +57,22 @@ For example;
 ```csharp
 var verificationCodeInCache = await _redisCacheService.GetAsync("Key").ConfigureAwait(false);
 ```
+Another overload;
+```csharp
+public async Task<IEnumerable<T>> GetAsync<T>(IEnumerable<string> keys)
+```
+For example;
+```csharp
+var verificationCodesInCache = await _redisCacheService.GetAsync(keys).ConfigureAwait(false);
+```
+Another overload;
+```csharp
+public async Task<RedisValue[]> GetAsync(IEnumerable<string> keys)
+```
+For example;
+```csharp
+var verificationCodesInCache = await _redisCacheService.GetAsync(keys).ConfigureAwait(false);
+```
 
 ***
 ### 1.5. Set
