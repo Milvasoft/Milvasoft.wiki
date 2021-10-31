@@ -11,7 +11,7 @@ public int Level { get; set; }
 
 | Attribute        | Value| Exception |
 | ------------- |:-------------:| :-----:|
-| [ValidateDecimal(20)] | 15 | Please enter a valid MaxDeliveryDay. |
+| [ValidateDecimal(20)] | 15 | "Please enter a valid MaxDeliveryDay." |
 
 If the value is outside the specified range, it gives the following error message.
 
@@ -134,7 +134,43 @@ If the Id is not a guid, the following error message is thrown.
 ***
 ***
 
-## 4. Regex
+
+## 4.  List Count Validation
+It checks the count is outside the specified range.
+
+```csharp
+[ValidateListCount(10)]
+public List <int> Numbers { get; set; }
+```
+
+| Attribute        | Count | Exception |
+| ------------- |:-------------:| :-----:|
+| [ValidateDecimal(10)] | 9 | "Please select at least 10." |
+
+If the count is outside the specified range, it gives the following error message.
+
+```json
+{
+  "result": {},
+  "errorCodes": [],
+  "success": false,
+  "message": "Please select at least 10.",
+  "statusCode": 600
+}
+```
+
+***
+| Properties        | Description|
+| :-------------: |:-----:|
+| LocalizerKey| "Gets or sets the error message spesific content." |
+| FullMessage| "Gets or sets the full error message spesific content." |
+| MinValue| "Minimum decimal value of requested validate scope." |
+| MaxValue| "Maximum decimal value of requested validate scope." |
+
+
+***
+***
+## 5. Regex
 Regular expressions are specially encoded text strings used as patterns for matching sets of strings.
 ```csharp
 [MilvaRegex(typeof(SharedResource), IsRequired = false)]
