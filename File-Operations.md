@@ -1,5 +1,5 @@
 It is a helper class that contains operations such as file upload, file download, file verification. 
-# 1. Public Methods
+# 1. File Operations
 ## 1.1. Save File to Path
 Saves uploaded IFormFile file to physical file path. If `file`. Lenght is lower or equal than 0 then returns empty string.<br>
 Target Path will be : "`basePath`/`folderNameCreator`()/`entity`.`propertyName`"<br>
@@ -93,12 +93,20 @@ Removes the folder the file is in.
 ```csharp
 public static void RemoveDirectoryFileIsIn(string filePath)
 ```
+For example;
+```csharp
+FormFileOperations.RemoveDirectoryFileIsIn(filePath);
+```
 ***
 
 ## 1.7. Remove File by Path
 Removes file.
 ```csharp
 public static void RemoveFileByPath(string filePath)
+```
+For example;
+```csharp
+FormFileOperations.RemoveFileByPath(filePath);
 ```
 **This method has multiple versions: `RemoveFilesByPath`**
 ***
@@ -108,10 +116,18 @@ Delete all files in directory on `folderPath`.
 ```csharp
 public static void RemoveFileByPath(string filePath)
 ```
+For example;
+```csharp
+FormFileOperations.RemoveFileByPath(folderPath);
+```
 Another overload;<br>
 Delete matching files in directory on `folderPath`.
 ```csharp
 public static void RemoveFilesInFolder(string folderPath, List<string> fileNames)
+```
+For example;
+```csharp
+FormFileOperations.RemoveFileByPath(folderPath, fileNames);
 ```
 ***
 
@@ -120,10 +136,18 @@ Delete all directories in directory on `folderPath`.
 ```csharp
 public static void RemoveDirectoriesInFolder(string folderPath)
 ```
+For example;
+```csharp
+FormFileOperations.RemoveDirectoriesInFolder(folderPath);
+```
 Another overload;<br>
 Delete matching directories in directory on `folderPath`.
 ```csharp
 public static void RemoveDirectoriesInFolder(string folderPath, List<string> directoryNames)
+```
+For example;
+```csharp
+FormFileOperations.RemoveDirectoriesInFolder(folderPath, directoryNames);
 ```
 ***
 
@@ -132,17 +156,14 @@ Delete all files and directories in directory on `folderPath`.
 ```csharp
 public static void RemoveDirectoriesAndFolder(string folderPath)
 ```
-
-***
-
-## 1.11. Rename Folder and File Name
-It is used to change the folder and name information of the uploaded file.
+For example;
 ```csharp
-public static string RenameFolderAndFileName(string oldPath, Guid newId)
+FormFileOperations.RemoveDirectoriesAndFolder(folderPath);
 ```
 
 ***
-
+***
+# 2. Json Operations
 
 ***
 ***
