@@ -12,56 +12,37 @@ Schedule config for scheduling jobs.<br>
 
 # Cron Job Services
 
-## 1. Start
-Starts the job.
-
-```csharp
-public virtual async Task StartAsync(CancellationToken cancellationToken)
-```
-***
-
-## 2. Schedule Job
-Schedules the job.
-
-```csharp
-protected virtual async Task ScheduleJob(CancellationToken cancellationToken)
-```
-
-***
-
-## 3. Execute
+## 1. Execute
 Executes the job.
 
 ```csharp
  public virtual async Task ExecuteAsync(CancellationToken cancellationToken)
 ```
-
-***
-
-## 4. Stop
-Stops the job.
-
+For Example;
 ```csharp
-public virtual async Task StopAsync(CancellationToken cancellationToken)
-```
+if (!cancellationToken.IsCancellationRequested){
+    await ExecuteAsync(cancellationToken);
+}
 
-***
-
-## 5. Disposes Timer
-Disposes the timer.
-
-```csharp
-public virtual void Dispose()
 ```
 
 ***
 ***
 # Service Collection Extensions
 
-## 1. Add Milva Cron Job
+## 1. Add Cron Job
 Adds scheduled cron job to application.
 ```csharp
 public static IServiceCollection AddMilvaCronJob<TJob>(this IServiceCollection services, Action<IScheduleConfig<TJob>> options) where TJob : MilvaCronJobService
+```
+
+For Example;
+```csharp
+services.AddMilvaCronJob<MyCronJob>(c =>
+     {
+         c.TimeZoneInfo = TimeZoneInfo.Local;
+         c.CronExpression = @"*/5 * * * *";
+     });
 ```
 ***
 ***
