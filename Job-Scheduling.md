@@ -29,7 +29,7 @@ protected virtual async Task ScheduleJob(CancellationToken cancellationToken)
 
 ***
 
-## 3. Schedule Job
+## 3. Execute
 Executes the job.
 
 ```csharp
