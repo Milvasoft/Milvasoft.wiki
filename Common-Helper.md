@@ -34,6 +34,14 @@ Creates order by key selector by `orderByPropertyName`.
 public static Expression<Func<T, object>> CreateOrderByKeySelector<T>(string orderByPropertyName)
 ```
 `MilvaDeveloperException` Throwns when type of `T`'s properties doesn't contain `orderByPropertyName`.
+
+For example;
+
+```csharp
+Expression<Func<Material, object>> orderByKeySelector = null;
+
+orderByKeySelector = CommonHelper.CreateOrderByKeySelector<Material>(paginationParams.OrderByProperty);
+```
 ***
 
 
@@ -42,8 +50,13 @@ Create property selector predicate.(e.g. i => i.User).
 ```csharp
 private static Expression<Func<T, TPropertyType>> CreatePropertySelector<T, TPropertyType>(string propertyName)
 ```
-
 If `T` doesn't contains `propertyName` throwns `MilvaDeveloperException`
+```csharp
+Expression<Func<Material, TPropertyType>> propertySelector = null;
+
+propertySelector = CommonHelper.CreatePropertySelector<Material, TPropertyType>(paginationParams.propertyName);
+```
+
 
 ***
 
@@ -78,6 +91,23 @@ public static Guid ToGuid(this int value)
 Converts `value` to json string.
 ```csharp
 public static string ToJson(this object value)
+```
+For example;
+
+```csharp
+public class Human
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+}
+
+var human = new Human{
+    FirstName = "Mark",
+    LastName = "Smith",
+}
+
+var jsonString = human.ToJson();
+//jsonString is {"FirstName":"Mark","LastName":"Smith"}
 ```
 
 ***
