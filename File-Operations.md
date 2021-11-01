@@ -143,55 +143,6 @@ public static string RenameFolderAndFileName(string oldPath, Guid newId)
 
 ***
 
-# 2. Private Methods
-
-## 2.1. Get Content Type
-Allows learning of the file type.
-```csharp
-private static string GetContentType(string path)
-```
-
-***
-
-## 2.2. Get Extension
-Checks if `input` matches `regexString`.
-```csharp
-private static string GetExtension(string input, string regexString)
-```
-
-***
-
-## 2.3. Get Mime Types
-File types to be accepted.
-```csharp
-private static string GetMimeTypes(string extension)
-```
-
-***
-
-## 2.4. Get Default File Extensions
-Gets default defined file extensions by `fileType`
-```csharp
-private static List<string> GetDefaultFileExtensions(FileType fileType)
-```
-
-***
-
-## 2.5. Combine
-Basically a Path.Combine for URLs. Ensures exactly one '/' separates each segment,and exactly on **&amp**; separates each query parameter.<br>
-URL-encodes illegal characters but not reserved characters.
-```csharp
-private static string Combine(params string[] parts)
-```
-
-***
-
-## 2.6. Encode Illegal Characters
-URL-encodes characters in a string that are neither reserved nor unreserved.<br>
-Avoids encoding reserved characters such as '/' and '?'. Avoids encoding '%' if it begins a %-hex-hex sequence (i.e. avoids double-encoding).
-```csharp
-private static string EncodeIllegalCharacters(string s, bool encodeSpaceAsPlus = false)
-```
 
 ***
 ***
