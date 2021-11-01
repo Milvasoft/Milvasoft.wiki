@@ -7,6 +7,9 @@ Schedule config for scheduling jobs.<br>
 | TimeZoneInfo | "Time zone information of job." |
 | CronFormat | "If seconds requested in cron expression send this property." |
 
+***
+***
+
 # Cron Job Services
 
 ## 1. Start
@@ -51,5 +54,14 @@ Disposes the timer.
 public virtual void Dispose()
 ```
 
+***
+***
+# Service Collection Extensions
+
+## 1. Add Milva Cron Job
+Adds scheduled cron job to application.
+```csharp
+public static IServiceCollection AddMilvaCronJob<TJob>(this IServiceCollection services, Action<IScheduleConfig<TJob>> options) where TJob : MilvaCronJobService
+```
 ***
 ***
