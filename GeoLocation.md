@@ -20,9 +20,9 @@ public static double CalculateDistance(this GeoPoint point1, GeoPoint point2)
 ```
 For Example;
 ```csharp
-GeoPoint point1(11,11);
-GeoPoint point1(12,12);
-var Distance=point1.CalculateDistance(point2);
+GeoPoint firstPoint = new GeoPoint(11,11);
+GeoPoint secondPoint = new GeoPoint(12,12);
+var Distance=firstPoint.CalculateDistance(secondPoint);
 // Distance= 156km
 ```
 ***
