@@ -8,7 +8,7 @@ services.AddSingleton<IMilvaMailSender>(new MilvaMailSender("example@gmail.com",
                                                              "smtphost"));
 ```
 ## 2. Methods
-MilvaMailSende includes;
+MilvaMailSender includes;
 | Properties        | Description| 
 | :-------------: |:-----:|
 | From| "Gets or sets mail sender." |
