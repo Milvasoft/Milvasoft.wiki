@@ -64,18 +64,22 @@ Gets `entity => entity.IsDeleted == false` expression, if `TEntity` is assignabl
 Returns first entity or default value which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 
 ```csharp
-public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> filter, Expression<Func<TEntity, TEntity>> projectExpression = null);
+public virtual async Task<TEntity> GetFirstOrDefaultAsync(Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                          Expression<Func<TEntity, TEntity>> projectionExpression = null,
+                                                          bool tracking = false)
 ```
 For example;
 ```csharp
-var assignment = await _assignmentRepository.GetFirstOrDefaultAsync(i => i.Level == level && i.ProfessionId == professionId).ConfigureAwait(false);
+var person = await PersonRepository.Value.GetFirstOrDefaultAsync(includes, p => p.User.UserName == _userName, projectionExpression);
 ```
 
 ***
  Returns first entity or default value which `IsDeleted` condition is true with includes from database asynchronously. If the condition is requested, it also provides that condition. 
 ```csharp
 public virtual async Task<TEntity> GetFirstOrDefaultAsync(Func<IIncludable<TEntity>, IIncludable> includes,
- Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                          Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                          Expression<Func<TEntity, TEntity>> projectionExpression = null,
+                                                          bool tracking = false)
 ```
 For example;
 ```csharp
@@ -94,7 +98,9 @@ var mentor = await _mentorRepository.GetFirstOrDefaultAsync(includes, p => p.App
  ### 2.2.5. Get All
 Returns all entities which `IsDeleted` condition is true from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
-public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> conditionExpression = null)
+public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                            Expression<Func<TEntity, TEntity>> projectionExpression = null,
+                                                            bool tracking = false)
 ```
 For example;
 ```csharp
@@ -103,8 +109,10 @@ var assignments = await _assignmentRepository.GetAllAsync(i => assignmentIds.Sel
 ***
 Returns all entities which `IsDeleted` condition is true with specified includes from database asynchronously. If the condition is requested, it also provides that condition.
 ```csharp
- public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Func<IIncludable<TEntity>, IIncludable> includes,
- Expression<Func<TEntity, bool>> conditionExpression = null)
+public virtual async Task<IEnumerable<TEntity>> GetAllAsync(Func<IIncludable<TEntity>, IIncludable> includes,
+                                                            Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                            Expression<Func<TEntity, TEntity>> projectionExpression = null,
+                                                            bool tracking = false)
 ```
 For example;
 ```csharp
@@ -126,7 +134,8 @@ If the condition is requested, it also provides that condition.
 ```csharp
 public virtual async Task<(IEnumerable<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAsync(int requestedPageNumber,
                                                                                                                   int countOfRequestedRecordsInPage,
-                                                                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                                                                  Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                                                                  bool tracking = false)
 ```
 For example;
 ```csharp
@@ -145,7 +154,8 @@ If the condition is requested, it also provides that condition.
 public virtual async Task<(IEnumerable<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAsync(int requestedPageNumber,
                                                                                                                   int countOfRequestedRecordsInPage,
                                                                                                                   Func<IIncludable<TEntity>, IIncludable> includes,
-                                                                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                                                                  Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                                                                  bool tracking = false)
 ```
 For example;
 ```csharp
@@ -173,7 +183,8 @@ public virtual async Task<(IEnumerable<TEntity> entities, int pageCount, int tot
                                                                                                                             int countOfRequestedRecordsInPage,
                                                                                                                             string orderByPropertyName,
                                                                                                                             bool orderByAscending,
-                                                                                                                            Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                                                                            Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                                                                            bool tracking = false)
 ```
 For example;
 ```csharp
@@ -196,7 +207,8 @@ public virtual async Task<(IEnumerable<TEntity> entities, int pageCount, int tot
                                                                                                                             Func<IIncludable<TEntity>, IIncludable> includes,
                                                                                                                             string orderByPropertyName,
                                                                                                                             bool orderByAscending,
-                                                                                                                            Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                                                                            Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                                                                            bool tracking = false)
 ```
 For example;
 ```csharp
@@ -224,7 +236,8 @@ Gets entities as ordered with `orderByPropertyName`. If the condition is request
 ```csharp
 public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(string orderByPropertyName,
                                                                   bool orderByAscending,
-                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                  bool tracking = false)
 ```
 For example;
 ```csharp
@@ -241,7 +254,8 @@ Gets entities with includes as ordered with `orderByPropertyName`. If the condit
 public virtual async Task<IEnumerable<TEntity>> GetAsOrderedAsync(Func<IIncludable<TEntity>, IIncludable> includes,
                                                                   string orderByPropertyName,
                                                                   bool orderByAscending,
-                                                                  Expression<Func<TEntity, bool>> conditionExpression = null)
+                                                                  Expression<Func<TEntity, bool>> conditionExpression = null,
+                                                                  bool tracking = false)
 ```
 For example;
 ```csharp
