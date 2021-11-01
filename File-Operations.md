@@ -114,11 +114,11 @@ FormFileOperations.RemoveFileByPath(filePath);
 ## 1.8. Remove Files in Folder
 Delete all files in directory on `folderPath`.
 ```csharp
-public static void RemoveFileByPath(string filePath)
+public static void RemoveFilesInFolder(string folderPath)
 ```
 For example;
 ```csharp
-FormFileOperations.RemoveFileByPath(folderPath);
+FormFileOperations.RemoveFilesInFolder(folderPath);
 ```
 Another overload;<br>
 Delete matching files in directory on `folderPath`.
