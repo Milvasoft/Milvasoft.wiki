@@ -79,17 +79,102 @@ Converts `value` to json string.
 ```csharp
 public static string ToJson(this object value)
 ```
+
 ***
+
 ## 8. Custom Error Response
 Prepares custom validation model for response.
 ```csharp
 public static ObjectResult CustomErrorResponse(ActionContext actionContext)
 ```
+
+***
+
 ## 9. Get Property Value
 Provides get nested property value. e.g. Product.Stock.Amount
 ```csharp
 public static object GetPropertyValue(object obj, string propertyName)
 ```
 
+***
+
+## 10. Get Enum Description
+Gets enum description.
+```csharp
+public static string GetEnumDesciption<T>(this T enumValue) where T : struct, IConvertible
+```
+
+***
+
+## 11. To Object Id
+Converts `value`'s type to `ObjectId`
+```csharp
+public static ObjectId ToObjectId(this int value)
+```
+
+***
+
+## 12. To Object
+Converts `value` to `T`.
+```csharp
+public static T ToObject<T>(this string value) where T : class
+```
+
+***
+
+## 13. Custom Error Response
+Prepares custom validation model for response.
+```csharp
+public static ObjectResult CustomErrorResponse(ActionContext actionContext)
+```
+
+***
+
+## 14. Is Between
+Compares `date` for whether between `startTime` and `endTime`.<br>
+This is a time comparison not a date comparison.
+```csharp
+public static bool IsBetween(this DateTime date, TimeSpan startTime, TimeSpan endTime)
+```
+Another overload;
+```csharp
+public static bool IsBetween(this DateTime date, TimeSpan compareTime, TimeSpan startTime, TimeSpan endTime)
+```
+Another overload;
+```csharp
+public static bool IsBetween(this DateTime date, DateTime startDate, DateTime endDate)
+```
+Another overload;
+```csharp
+ public static bool IsBetween(this DateTime date, TimeSpan time, DateTime startDate, DateTime endDate)
+```
+
+***
+
+## 15. Localizer
+Creates localizer instance if IStringLocalizerFactory registered to service collection.
+```csharp
+public static IStringLocalizer GetRequiredLocalizerInstance<TSource>(this IServiceProvider serviceProvider)
+```
+Another overload;
+```csharp
+public static IStringLocalizer GetLocalizerInstance<TSource>(this IServiceProvider serviceProvider)
+```
+Another overload;
+```csharp
+public static IStringLocalizer GetRequiredLocalizerInstance<TSource>(this HttpContext context)
+```
+Another overload;
+```csharp
+public static IStringLocalizer GetLocalizerInstance<TSource>(this HttpContext context)
+```
+Another overload;
+```csharp
+public static IStringLocalizer GetRequiredLocalizerInstance(this IServiceProvider serviceProvider, Type resourceType)
+```
+Another overload;
+```csharp
+public static IStringLocalizer GetLocalizerInstance(this IServiceProvider serviceProvider, Type resourceType)
+```
 ***
 ***
