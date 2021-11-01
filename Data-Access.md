@@ -434,8 +434,7 @@ You can get the specific properties. See `projectExpression`.
 ```csharp
 public async Task<(List<TEntity> entities, int pageCount, int totalDataCount)> GetAsPaginatedAsync(int pageIndex,
                                                                                                    int requestedItemCount,
-                                                                                                   string orderByProperty,
-                                                                                                   bool orderByAscending,
+                                                                                                   List<OrderByProp> orderByProps,
                                                                                                    FilterDefinition<TEntity> filterDefinition = null,
                                                                                                    Expression<Func<TEntity, TEntity>> projectExpression = null)
 ```
@@ -446,8 +445,7 @@ var filterDefinitionForNotGetOwnCat = Builders<Cat>.Filter.Ne(p => p.Id, obkUser
 
 var cats = await _catRepository.GetAsPaginatedAsync(paginationParams.PageIndex,
                                                     paginationParams.RequestedItemCount,
-                                                    paginationParams.OrderByProperty,
-                                                    paginationParams.OrderByAscending,
+                                                    paginationParams.OrderByProps,
                                                     Builders<Cat>.Filter.And(filterDefinitionForNotGetOwnCat, filterDefinitionForMatchingUsers),
                                                     searchCatExpression).ConfigureAwait(false);
 ```
