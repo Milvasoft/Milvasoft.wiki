@@ -10,6 +10,22 @@ For example;
 ```csharp
 var folderNameOfItem = CommonHelper.PropertyExists<TEntity>(propertyName)
 ```
+Another overload;
+```csharp
+public static bool PropertyExists(object content, string propertyName)
+```
+For example;
+```csharp
+var folderNameOfItem = CommonHelper.PropertyExists(content, propertyName);
+```
+Another overload;
+```csharp
+public static bool PropertyExists(Type type, string propertyName)
+```
+For example;
+```csharp
+var folderNameOfItem = CommonHelper.PropertyExists(type, propertyName);
+```
 
 ***
 ## 2. Create Order by Key Selector
@@ -68,6 +84,11 @@ public static string ToJson(this object value)
 Prepares custom validation model for response.
 ```csharp
 public static ObjectResult CustomErrorResponse(ActionContext actionContext)
+```
+## 9. Get Property Value
+Provides get nested property value. e.g. Product.Stock.Amount
+```csharp
+public static object GetPropertyValue(object obj, string propertyName)
 ```
 
 ***
