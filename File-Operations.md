@@ -164,6 +164,7 @@ FormFileOperations.RemoveDirectoriesAndFolder(folderPath);
 ***
 ***
 # 2. Json Operations
+**There are also synchronous and encrypted uses of the methods here.**
 ## 2.1. Get Content
 Gets all content from json file in `filePath`. <br>
 Returns them as the requested type.
@@ -227,6 +228,34 @@ humanList.Add(human);
  await JsonOperations.AddContentsAsync(humanList, filePath);
 ```
 ***
-
+## 2.4. Update Content
+Updates `content` to json file in `filePath`.
+```csharp
+public async Task UpdateContentAsync<T>(T content, string filePath, Expression<Func<T, dynamic>> mappingProperty)
+```
+## 2.5. Delete Content
+Deletes record from requested json file.
+```csharp
+public async Task DeleteContentAsync<T>(List<dynamic> mappingValue, string filePath, Expression<Func<T, dynamic>> mappingProperty)
+```
+## 2.6. Replace Old Content With New
+Removes all file data and writes new one.
+```csharp
+public async Task ReplaceOldContentWithNewAsync<T>(T content, string filePath)
+```
+For Example;
+```csharp
+await JsonOperations.ReplaceOldContentWithNewAsync(anyString, filePath);
+```
+## 2.6. Clear
+Clears json file in `filePath`.
+```csharp
+public async Task ClearJSONFileAsync(string filePath)
+```
+For Example;
+```csharp
+await JsonOperations.ClearJSONFileAsync(filePath).ConfigureAwait(false);
+;
+```
 ***
 ***
