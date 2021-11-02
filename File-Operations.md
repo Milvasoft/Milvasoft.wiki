@@ -172,8 +172,59 @@ public async Task<T> GetContentAsync<T>(string filePath)
 ```
 For example;
 ```csharp
-var jsonContent = await GetContentAsync<string>(filepath);
+var jsonContent = await JsonOperations.GetContentAsync<string>(filepath);
 ```
+
+***
+
+## 2.2. Add Content
+Adds `content` to json file in `filePath`.<br>
+`contentsHasId` Determines whether the contents are added in auto increment by "Id" property.
+```csharp
+public async Task AddContentAsync<T>(T content, string filePath, bool contentsHasId = false)
+```
+For example;
+```csharp
+public class Human
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+}
+
+var human = new Human{
+    FirstName = "Mark",
+    LastName = "Smith",
+}
+await JsonOperations.AddContentAsync(human, filePath);
+```
+***
+
+## 2.3. Add Content
+Adds `contents` to json file in `filePath`.<br>
+`contentsHasId` Determines whether the contents are added in auto increment by "Id" property.
+```csharp
+public async Task AddContentsAsync<T>(List<T> contents, string filePath, bool contentsHasId = false)
+```
+For example;
+```csharp
+public class Human
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+}
+
+List<Human> humanList = new List<Human>();
+
+var human = new Human{
+    FirstName = "Mark",
+    LastName = "Smith",
+}
+
+humanList.Add(human);
+
+humanList.Add(human);
+
+await JsonOperations.AddContentsAsync(humanList, filePath);
 
 ***
 ***
