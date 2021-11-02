@@ -164,6 +164,16 @@ FormFileOperations.RemoveDirectoriesAndFolder(folderPath);
 ***
 ***
 # 2. Json Operations
+## 2.1. Get Content
+Gets all content from json file in `filePath`. <br>
+Returns them as the requested type.
+```csharp
+public async Task<T> GetContentAsync<T>(string filePath)
+```
+For example;
+```csharp
+var jsonContent = await GetContentAsync<string>(filepath);
+```
 
 ***
 ***
