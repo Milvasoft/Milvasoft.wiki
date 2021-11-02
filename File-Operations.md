@@ -172,7 +172,7 @@ public async Task<T> GetContentAsync<T>(string filePath)
 ```
 For example;
 ```csharp
-var jsonContent = await JsonOperations.GetContentAsync<string>(filepath);
+var jsonContent = await JsonOperations.GetContentAsync<string>(filepath).ConfigureAwait(false);
 ```
 
 ***
@@ -199,7 +199,7 @@ await JsonOperations.AddContentAsync(human, filePath);
 ```
 ***
 
-## 2.3. Add Content
+## 2.3. Add Contents
 Adds `contents` to json file in `filePath`.<br>
 `contentsHasId` Determines whether the contents are added in auto increment by "Id" property.
 ```csharp
@@ -224,7 +224,9 @@ humanList.Add(human);
 
 humanList.Add(human);
 
-await JsonOperations.AddContentsAsync(humanList, filePath);
+ await JsonOperations.AddContentsAsync(humanList, filePath);
+```
+***
 
 ***
 ***
