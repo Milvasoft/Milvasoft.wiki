@@ -180,4 +180,34 @@ Returns `SafetyTestInject` instance.
 ```csharp
 public static SafetyTestInject GetSafetyTestInject(string url, HttpMethod httpMethod, IStringLocalizer stringLocalizer, string language, TestExpectected testExpectected, bool isAccepted, string token)
 ```
+***
+## 2.4 Test Expectected
+Test result class for safety testing.
+| Properties        | Description|
+| :-------------: |:-----:|
+| StatusCode | "Status code of expected." |
+| MessageKey | "Successful of expected." |
+| Successful | "Message key of expected." |
+
+
+Returns `TestExpectected` instance.
+```csharp
+public static TestExpectected GetTestExpectectedInstance(int? statusCode, bool? isSuccesful, string messageKey)
+```
+***
+## 2.5 Test Inject
+Test result class for safety testing.
+| Properties        | Description|
+| :-------------: |:-----:|
+| Url | "The url to which the request will be sent." |
+| HttpMethod | "Method type of request." |
+| Language | "The language in which the request will be sent." |
+| StringLocalizer | "Localizer instance for response equals." |
+| SpecificObject | "Special object for test methods." |
+
+Returns `TestExpectected` instance.
+```csharp
+public static TestInject GetTestInject(string url, HttpMethod httpMethod, IStringLocalizer stringLocalizer, string language, object specificObject = null)
+```
+***
 
