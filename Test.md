@@ -150,3 +150,34 @@ public MilvaTestClient(List<string> acceptedLanguageIsoCodes,
                        Type userManager,
                        Func<object, Task<string>> getTokenAsync)
 ```
+***
+## 2.2 Response Object
+Response object model for test.
+| Properties        | Description|
+| :-------------: |:-----:|
+| StatusCode | "Status code of expected." |
+| Successful | "Successful of expected." |
+| Message | "Message key of expected." |
+
+Returns `TestExpectected` instance.
+```csharp
+public static ResponseObject GetTestExpectectedInstance(int? statusCode, bool? isSuccesful, string message)
+```
+***
+## 2.3 Safety Test Inject
+Helper record for safety tests.
+| Properties        | Description|
+| :-------------: |:-----:|
+| Url | "The url to which the request will be sent." |
+| HttpMethod | "Method type of request." |
+| Language | "The language in which the request will be sent. " |
+| StringLocalizer | "Localizer instance for response equals." |
+| TestExpectected | "Test excepted record." |
+| IsAcceptedRole | "Whether the role value being tested is accepted" |
+| Token | "The token to be added when sending the request." |
+
+Returns `SafetyTestInject` instance.
+```csharp
+public static SafetyTestInject GetSafetyTestInject(string url, HttpMethod httpMethod, IStringLocalizer stringLocalizer, string language, TestExpectected testExpectected, bool isAccepted, string token)
+```
+
