@@ -33,6 +33,22 @@ var name = await _accountingService.GetNameByIdAsync(Id);
 
 return name.GetObjectResponseByEntity(HttpContext, Entities.Name);
 ```
+Another Overload;
+If `idList` is null or empty sets error message to `LocalizerKeys.PleaseEnterAValid`.<br>
+If operation success sets success message with nameof(`T`).<br>
+If `setDefaultSuccessMessageKey` is true it sets `LocalizerKeys.SuccessfullyOperationMessage` to success message.<br>
+```csharp
+public static async Task<IActionResult> GetObjectResponseByEntityAsync<T, TKey>(this ConfiguredTaskAwaitable asyncTask,
+                                                                                HttpContext httpContext,
+                                                                                IEnumerable<TKey> idList,
+                                                                                string successMessageKey = null,
+                                                                                bool setDefaultSuccessMessageKey = true)
+```
+For Example;
+```csharp
+await _accountingService.DeleteAsync(IdList).GetObjectResponseByEntityAsync<object, Guid>(HttpContext, IdList);
+```
+
 
 ***
 ***
