@@ -141,12 +141,12 @@ Constructor of `MilvaTestClient{TStartup}`.
 
 ```csharp
 public MilvaTestClient(List<string> acceptedLanguageIsoCodes,
-                               List<string> acceptedRoles,
-                               Type localizerResourceSource,
-                               string testApiBaseUrl,
-                               string loginUrl,
-                               string testEnvironment,
-                               (object, string) loginDtoAndUserName,
-                               Type userManager,
-                               Func<object, Task<string>> getTokenAsync)
+                       List<string> acceptedRoles,
+                       Type localizerResourceSource,
+                       string testApiBaseUrl,
+                       string loginUrl,
+                       string testEnvironment,
+                       (object, string) loginDtoAndUserName,
+                       Type userManager,
+                       Func<object, Task<string>> getTokenAsync)
 ```
