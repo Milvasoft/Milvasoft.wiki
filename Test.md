@@ -124,7 +124,24 @@ MilvaAssert.Zero(1)
 ***
 # 2. Integration
 
-## 2.1 Milva Test Client
+## 2.1 Milva Assert
+Includes custom control methods for the Assert class.
+### Check Response For Security
+Checks the result of safety tests.
+```csharp
+public static void CheckResponseForSecurity(TestExpectected testExpectected, ResponseObject responseObject, bool isAccepted, IStringLocalizer stringLocalizer)
+```
+Another Overload;
+```csharp
+public static void CheckResponseForSecurity(TestExpectected testExpectected, ObjectResponse<object> objectResponse, bool isAccepted, IStringLocalizer stringLocalizer)
+```
+***
+### Check Message
+Checks messages returned from test results.
+```csharp
+public static void CheckMessage(string messageKey, string responseMessage, IStringLocalizer stringLocalizer)
+```
+### 2.1.1 Milva Test Client
 Fake client for integration test.
 | Properties        | Description|
 | :-------------: |:-----:|
@@ -151,7 +168,7 @@ public MilvaTestClient(List<string> acceptedLanguageIsoCodes,
                        Func<object, Task<string>> getTokenAsync)
 ```
 ***
-## 2.2 Response Object
+### 2.1.2 Response Object
 Response object model for test.
 | Properties        | Description|
 | :-------------: |:-----:|
@@ -164,7 +181,7 @@ Returns `TestExpectected` instance.
 public static ResponseObject GetTestExpectectedInstance(int? statusCode, bool? isSuccesful, string message)
 ```
 ***
-## 2.3 Safety Test Inject
+### 2.1.3 Safety Test Inject
 Helper record for safety tests.
 | Properties        | Description|
 | :-------------: |:-----:|
@@ -181,7 +198,7 @@ Returns `SafetyTestInject` instance.
 public static SafetyTestInject GetSafetyTestInject(string url, HttpMethod httpMethod, IStringLocalizer stringLocalizer, string language, TestExpectected testExpectected, bool isAccepted, string token)
 ```
 ***
-## 2.4 Test Expectected
+### 2.1.4 Test Expectected
 Test result class for safety testing.
 | Properties        | Description|
 | :-------------: |:-----:|
@@ -195,7 +212,7 @@ Returns `TestExpectected` instance.
 public static TestExpectected GetTestExpectectedInstance(int? statusCode, bool? isSuccesful, string messageKey)
 ```
 ***
-## 2.5 Test Inject
+### 2.1.5 Test Inject
 Test result class for safety testing.
 | Properties        | Description|
 | :-------------: |:-----:|
