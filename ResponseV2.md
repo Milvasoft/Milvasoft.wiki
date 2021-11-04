@@ -18,3 +18,21 @@ var isFiltering = paginationParams.Spec != null;
 
 return feedbacks.GetPaginationResponseByEntities(HttpContext, Entities.Feedback, isFiltering);
 ```
+***
+## 2 Get Object Response By Entities
+Runs `asyncTask` and if operation success sets success message with `Response.GetSuccessMessage(IStringLocalizer, string, CrudOperation, int?)` with nameof(`T`).
+```csharp
+public static async Task<IActionResult> GetObjectResponseByEntityAsync<T>(this ConfiguredTaskAwaitable asyncTask,
+                                                                          HttpContext httpContext,
+                                                                          string successMessageKey = null,
+                                                                          bool setDefaultSuccessMessageKey = true)
+```
+For Example;
+```csharp
+var name = await _accountingService.GetNameByIdAsync(Id);
+
+return name.GetObjectResponseByEntity(HttpContext, Entities.Name);
+```
+
+***
+***
