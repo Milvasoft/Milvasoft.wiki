@@ -123,9 +123,9 @@ MilvaAssert.Zero(1)
 ***
 ***
 # 2. Integration
-
+Integration tests determine if independently developed units of software work correctly when they are connected to each other. 
 ## 2.1 Milva Assert
-Includes custom control methods for the Assert class.
+Includes custom control methods for the Assert class.<br>
 ### 2.1.1 Check Response For Security
 Checks the result of safety tests.
 ```csharp
