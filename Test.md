@@ -137,8 +137,8 @@ Fake client for integration test.
 | LoginDtoAndUserName  | "User input data required for security tests." |
 | UserManager  | "`Microsoft.AspNetCore.Identity.UserManager{TUser}` instance" |
 | GetTokenAsync | "Function that returns token for security tests." |
-Constructor of `MilvaTestClient{TStartup}`.
 
+Constructor of `MilvaTestClient{TStartup}`.
 ```csharp
 public MilvaTestClient(List<string> acceptedLanguageIsoCodes,
                        List<string> acceptedRoles,
