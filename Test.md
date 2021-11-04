@@ -122,3 +122,31 @@ MilvaAssert.Zero(1)
 ```
 ***
 ***
+# 2. Integration
+
+## 2.1 Milva Test Client
+Fake client for integration test.
+| Properties        | Description|
+| :-------------: |:-----:|
+| AcceptedLanguageIsoCodes | "Supported languages for the project." |
+| AcceptedRoles | "Supported roles for the project." |
+| LocalizerResourceSource | "Localizer resource." |
+| TestApiBaseUrl | "Integration test base url." |
+| LoginUrl  | "Url defined for user input" |
+| HttpClient  | "Http client instance." |
+| LoginDtoAndUserName  | "User input data required for security tests." |
+| UserManager  | "`Microsoft.AspNetCore.Identity.UserManager{TUser}` instance" |
+| GetTokenAsync | "Function that returns token for security tests." |
+Constructor of `MilvaTestClient{TStartup}`.
+
+```csharp
+public MilvaTestClient(List<string> acceptedLanguageIsoCodes,
+                               List<string> acceptedRoles,
+                               Type localizerResourceSource,
+                               string testApiBaseUrl,
+                               string loginUrl,
+                               string testEnvironment,
+                               (object, string) loginDtoAndUserName,
+                               Type userManager,
+                               Func<object, Task<string>> getTokenAsync)
+```
