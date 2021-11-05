@@ -20,7 +20,8 @@ return feedbacks.GetPaginationResponseByEntities(HttpContext, Entities.Feedback,
 ```
 ***
 ## 2 Get Object Response By Entities
-Runs `asyncTask` and if operation success sets success message with `Response.GetSuccessMessage(IStringLocalizer, string, CrudOperation, int?)` with nameof(`T`).
+Runs `asyncTask` and if operation success sets success message with `Response.GetSuccessMessage(IStringLocalizer, string, CrudOperation, int?)` with nameof(`T`).<br>
+This get method has 16 overloads.
 ```csharp
 public static async Task<IActionResult> GetObjectResponseByEntityAsync<T>(this ConfiguredTaskAwaitable asyncTask,
                                                                           HttpContext httpContext,
@@ -51,7 +52,6 @@ await _accountingService.DeleteAsync(IdList).GetObjectResponseByEntityAsync<obje
 
 ***
 Another Overload;<br>
-Runs `asyncTask` and if operation success sets success message with `Response.GetSuccessMessage(IStringLocalizer, string, CrudOperation, int?)` with nameof(`T`).
 ```csharp
 public static async Task<IActionResult> GetObjectResponseByEntityAsync<T>(this Task<T> asyncTask,
                                                                           HttpContext httpContext,
