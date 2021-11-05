@@ -49,6 +49,18 @@ For Example;
 await _accountingService.DeleteAsync(IdList).GetObjectResponseByEntityAsync<object, Guid>(HttpContext, IdList);
 ```
 
-
+***
+Another Overload;<br>
+Runs `asyncTask` and if operation success sets success message with `Response.GetSuccessMessage(IStringLocalizer, string, CrudOperation, int?)` with nameof(`T`).
+```csharp
+public static async Task<IActionResult> GetObjectResponseByEntityAsync<T>(this Task<T> asyncTask,
+                                                                          HttpContext httpContext,
+                                                                          string successMessageKey = null,
+                                                                          bool setDefaultSuccessMessageKey = true)
+```
+For Example;
+```csharp
+await _anyService.AnyAsync(anyDTO).GetObjectResponseByEntityAsync(HttpContext);
+```
 ***
 ***
