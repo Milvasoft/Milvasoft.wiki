@@ -1,44 +1,72 @@
-# Validation
+You can use built-in .Net Localization Structure with milva attributes. For this, all milva attributes have constructor with ``Type resourceType`` parameter or they have ``Type ResourceType`` property. Also, all attributes generate error messages with specific Localizer Key in case of unsuccessful validation. These keys are provided in the following relevant sections of the document and [LocalizerKeys](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Utils/LocalizerKeys.cs) class. If you are going to use the built-in .Net Localization structure, you can abstract by creating dummy validation attributes in your projects and avoid typing the type repeatedly while using the attribute. Examples are given in [ValidateDecimal](#ValidateDecimal).
 
 
-## 1.  Decimal Validation
-It checks if the value is decimal and within certain ranges. 
+# Validation Attributes
+
+Validation attributes control some conditions. Returns [ValidationResult](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationresult?view=net-6.0) if validation is successful or unsuccessful. You can override the .Net model validation for custom response with [CommonHelper.CustomErrorResponse](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/CommonHelper.cs) method.
+
+
+## ValidateDecimal
+
+It checks if the value is decimal and within certain ranges. If you assign the `LocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property. If you return custom error message you can set ``FullMessage`` property to ``true``.
+ 
+### Usage
+
+Dummy attribute sample;
 
 ```csharp
-[ValidateDecimal(20)]
-public int Level { get; set; }
+
+[AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
+public class MValidateDecimalAttribute : ValidateDecimalAttribute
+{
+    public MValidateDecimalAttribute() : base(typeof(SharedResource)) { }
+    public MValidateDecimalAttribute(int minValue) : base(minValue, typeof(SharedResource)) { }
+}
+
 ```
 
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateDecimal(20)] | 15 | "Please enter a valid MaxDeliveryDay." |
+```csharp
 
-If the value is outside the specified range, it gives the following error message.
+//This property must be greater than or equal to 0.
+[MValidateDecimal] 
+public int Quantity { get; set; }
+
+//This property must be greater than or equal to 20.
+[MValidateDecimal(20)]
+public decimal Price { get; set; }
+
+//This property must be greater than or equal to 0 and must be less than or equal to 18.
+[MValidateDecimal(0, 18, LocalizerKey = "TaxRate")]
+public decimal Tax { get; set; }
+
+//This property must be greater than or equal to 1 and must be less than or equal to 100.
+[MValidateDecimal(1, 100, LocalizerKey = "InvalidSoldCount", FullMessage = true)]
+public int SoldCount { get; set; }
+
+```
+
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"MinDecimalValueException"`` | Please enter a valid {0}. |
+
+
+For example, if the ``Price`` property is outside the specified range, it gives the following error message in different languages.
 
 ```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Please enter a valid MaxDeliveryDay.",
-  "statusCode": 600
-}
+ TR : "Lütfen geçerli bir fiyat seçiniz."
+ EN : "Please enter a valid Price."
 ```
 
-***
-| Properties        | Description|
-| :-------------: |:-----:|
-| LocalizerKey| "Gets or sets the error message spesific content." |
-| FullMessage| "Gets or sets the full error message spesific content." |
-| MinValue| "Minimum decimal value of requested validate scope." |
-| MaxValue| "Maximum decimal value of requested validate scope." |
+| Attribute Properties| 
+| :-------------: |
+| (string) LocalizerKey | 
+| (bool) FullMessage | 
+| (decimal) MinValue | 
+| (decimal) MaxValue | 
 
 
-***
-***
 
-
-## 2. String Validation
+## ValidateString
 Checks if the value is a string and is within the specified number of characters. 
 
 ```csharp
