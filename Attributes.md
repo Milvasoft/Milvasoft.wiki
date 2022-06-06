@@ -338,8 +338,3 @@ public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO)
 | DisabledNestedProperties | "If we want nested properties to be disabled." |
 | AssemblyTypeForNestedProps | "Assembly type for disable nested type property validations." |
 | DTOFolderAssemblyName| "Folder assembly name for disable nested type property validations." |
-
-***
-
-***
-
