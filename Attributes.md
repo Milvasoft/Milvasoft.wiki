@@ -287,91 +287,57 @@ There are 2 types of action filters, async and sync. Both are available in the l
 
 ## ValidateStringParameter
 
-It provides control of string parameters to be taken in a method. 
+It does the same checks as the [ValidateString](#ValidateString) attribute. The only difference here is that it does this for method parameters.
 
+### Usage
 
 ```csharp
-[HttpGet("Activity/Send/Mail/ForgotPassword/{email}")]
+
+[HttpGet("Users/User/{username}")]
 [ValidateStringParameter(3, 30)]
-public async Task<IActionResult> SendForgotPasswordMailAsync(string email)
+public async Task<IActionResult> GetUserByUsernameAsync(string username)
+
 ```
 
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateStringParameter(3, 30)] | "el" | "Email must have a character length in the range 3 to 30." |
+Attribute parameters and localizer keys are same as the [ValidateString](#ValidateString) attribute.
 
-If the entered value is not within the specified ranges, the following error is thrown. 
+## ValidateIdParameter
 
-```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Email must have a character length in the range 3 to 30.",
-  "statusCode": 400
-}
- ```
+It does the same checks as the [ValidateIdProperty](#ValidateIdProperty) attribute. The only difference here is that it does this for method parameters.
 
-***
-
-| Properties        | Description|
-| :-------------: |:-----:|
-| MemberNameLocalizerKey | "Gets or sets the error message spesific content." |
-| MaximumLength| "Gets the maximum acceptable length of the string." |
-| MinimumLength| "Gets or sets the minimum acceptable length of the string." |
-| ResourceType| "Dummy class type for resource location." |
-| MailContent| "If injection attack exist. Validation method will be send mail." |
-
-
-***
-***
-
-## 2. Id Parameters Validation
-Specifies that the class or method that this attribute is applied to requires the specified the valid id.
+### Usage
 
 ```csharp
-[HttpPatch("Mentor/{id}")]
-[ValidateIdParameter(EntityName = "Mentor")]
-public async Task<IActionResult> GetAnnouncementForMentorbyId(Guid id)
+
+[HttpGet("Users/User/{userId}")]
+[ValidateIdParameter(3, 30)]
+public async Task<IActionResult> GetUserByIdAsync(string userId)
+
 ```
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateIdParameter(EntityName = "Mentor")] | 4 | "Please select a valid Mentor." |
 
-If the entered value is not valid, the following error is thrown. 
+Attribute parameters and localizer keys are same as the [ValidateIdProperty](#ValidateIdProperty) attribute.
 
-```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Please select a valid Mentor.",
-  "statusCode": 400
-}
- ```
+## Validation Filter
 
-***
+Provides the attribute validation exclude opportunity. You may need this attribute in update operations. For example, suppose we use the same DTO for user Add and Update endpoints. Suppose we apply a validation on behalf of the user while adding the user, but we do not want this validation to be performed because the username cannot be updated during the update process.
 
-| Properties        | Description|
-| :-------------: |:-----:|
-| EntityName| "Gets or sets error message content." |
-
-***
-***
-
-## 3. Validation Filter
-Provides the attribute validation exclude opportunity.
+### Usage
 
 ```csharp
-[ValidationFilter(DisabledProperties = "OrderedId")]
-public async Task<IActionResult> TakeBackCustomCustomerPayment(List<CustomCustomerPaymentDTO> customCustomerPaidList, int customCustomerId)
+
+[ValidationFilter(DisabledProperties = "Username")]
+public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO)
+
+[ValidationFilter(DisabledProperties = "Username,Password")]
+public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO)
+
 ```
 | Properties        | Description|
 | :-------------: |:-----:|
-| DisabledProperties | "Defines the features will be cancelled required." |
-| DisabledNestedProperties | "Defines the features will be cancelled required." |
-| AssemblyTypeForNestedProps | "Assembly type for disable nested type prop validations." |
-| DTOFolderAssemblyName| "Folder assembly name for disable nested type prop validations." |
+| DisabledProperties | "Names of properties to be canceled." |
+| DisabledNestedProperties | "If we want nested properties to be disabled." |
+| AssemblyTypeForNestedProps | "Assembly type for disable nested type property validations." |
+| DTOFolderAssemblyName| "Folder assembly name for disable nested type property validations." |
 
 ***
 
