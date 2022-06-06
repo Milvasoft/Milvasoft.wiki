@@ -8,7 +8,7 @@ Validation attributes control some conditions. Returns [ValidationResult](https:
 
 ## ValidateDecimal
 
-It checks if the value is decimal and within certain ranges. If you assign the `LocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property. If you return custom error message you can set ``FullMessage`` property to ``true``.
+Checks if the value is decimal and within certain ranges. If you assign the `LocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property. Also, if you return custom error message you can set ``FullMessage`` property to ``true``.
  
 ### Usage
 
@@ -53,8 +53,8 @@ public int SoldCount { get; set; }
 For example, if the ``Price`` property is outside the specified range, it gives the following error message in different languages.
 
 ```json
- TR : "Lütfen geçerli bir fiyat seçiniz."
  EN : "Please enter a valid Price."
+ TR : "Lütfen geçerli bir fiyat seçiniz."
 ```
 
 | Attribute Properties| 
@@ -62,185 +62,231 @@ For example, if the ``Price`` property is outside the specified range, it gives 
 | (string) LocalizerKey | 
 | (bool) FullMessage | 
 | (decimal) MinValue | 
-| (decimal) MaxValue | 
+| (decimal?) MaxValue | 
 
 
 
 ## ValidateString
-Checks if the value is a string and is within the specified number of characters. 
+
+Checks if the value is within the specified number of characters and contains prohibited words. If you assign the `MemberNameLocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property.
+
+You can use prohibited word check;
 
 ```csharp
-[OValidateString(20)]
-public string Descripton{ get; set; }
+var blackList = await jsonOperations.GetCryptedContentAsync<List<InvalidString>>("blacklist.json");
+
+serviceCollection.AddSingleton(blackList);
+
 ```
+Attribute will do equality check this black list if is registered with ``List<InvalidString>`` type. If value contains prohibited word attribute return unsuccessfull validation result and sends mail if ``MailContent`` property is not null.
 
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateString(20)] | "Assignment Description!!!" | "Description must have a character length in the range 0 to 20." |
-
-Throws the following error if the given value is more than 20 characters. 
-
-```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Description must have a character length in the range 0 to 20.",
-  "statusCode": 600
-}
-```
-
-***
-
+### Usage
 
 ```csharp
+
+//This property length must be less than 100.
+[ValidateString(100)]
+public string Name { get; set; }
+
+//This property length must be between 10 and 200.
 [ValidateString(10, 200)]
-public string Title { get; set; }
+public string Descripton { get; set; }
+
+//This property items length must be between 5 and 10.
+[ValidateString(5, 10)]
+public List<string> Tags { get; set; }
+
 ```
 
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateString(10, 200)] | "Assignmen" | "Title must have a character length in the range 10 to 200." |
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"PreventStringInjectionLengthResultNotTrue"`` | {0} must have a character length in the range {1} to {2}. |
+| ``"{0} contains invalid words."`` | {0} must have a character length in the range {1} to {2}. |
+| ``"PreventStringInjectionBellowMin"`` | {0} is below the minimum character limit. Please enter at least {1} characters. |
+| ``"PreventStringInjectionContainsForbiddenWordError"`` | {0} contains invalid words. |
 
-If the value is outside the specified range, it gives the following error message.
+For example, if the ``Name`` property length is outside the specified range, it gives the following error message in different languages.
 
 ```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Title must have a character length in the range 10 to 200.",
-  "statusCode": 600
-}
+ EN : "Name is below the minimum character limit. Please enter at least 100 characters."
+ TR : "Ad, minimum karakter sınırının altında. Lütfen en az 100 karakter girin."
 ```
 
-***
-| Properties        | Description|
-| :-------------: |:-----:|
-| MemberNameLocalizerKey| "Gets or sets the error message spesific content." |
-| MaximumLength| "Gets the maximum acceptable length of the string." |
-| MinimumLength| "Gets or sets the minimum acceptable length of the string." |
-| MailContent| "If injection attack exist. Validation method will be send mail. " |
-| ResourceType| "Dummy class type for resource location." |
-
-
-***
-
-***
-
-## 3. Id Validation
-It provides control of the Id value. 
-```csharp
-[ValidateId]
-public Guid MentorId { get; set; }
-```
-
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateId] | "3" | "Please select a valid Mentor." |
-
-If the Id is not a guid, the following error message is thrown. 
+Another example, if the ``Description`` property length is outside the specified range, it gives the following error message in different languages.
 
 ```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Please select a valid Mentor.",
-  "statusCode": 600
-}
+ EN : "Description must have a character length in the range 10 to 20."
+ TR : "Açıklama, 10 ile 20 aralığında bir karakter uzunluğuna sahip olmalıdır."
 ```
 
-***
-| Properties        | Description|
-| :-------------: |:-----:|
-| MemberNameLocalizerKey| "Gets or sets member name localizer key." |
-| ErrorMessageLocalizerKey| "Gets or sets error message localizer key." |
-| DontCheckNullable| "If this is true, validation method won't check list is null." |
+| Attribute Properties| 
+| :-------------: |
+| (string) MemberNameLocalizerKey | 
+| (int) MaximumLength | 
+| (int) MinimumLength | 
+| (string) MailContent | 
+| (Type) ResourceType | 
 
 
-***
-***
+## ValidateIdProperty
 
+It provides validation of the Id values. If you assign the `MemberNameLocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "LocalizedEntityName" prefix with the property's name missing 2 characters from the end.
 
-## 4.  List Count Validation
-It checks the count is outside the specified range.
+This attributes validates the following conditions;
+- For ``Guid`` and ``List<Guid>`` types;
+    - Checks whether value is equal to the ``Guid.Empty``
+    - Checks whether value is compatible with ``"^[{]?[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}[}]?$"`` regex
+- For ``int`` and ``List<int>`` types;
+    - Checks whether value is greater than 0
+
+### Usage
 
 ```csharp
-[ValidateListCount(10)]
-public List <int> Numbers { get; set; }
+
+[ValidateIdProperty]
+public Guid ProductId { get; set; }
+
+[ValidateIdProperty]
+public int? UserId { get; set; }
+
+[ValidateIdProperty(MemberNameLocalizerKey = "Attachment", DontCheckNullable = true)]
+public List<Guid> AttachmentIdList { get; set; }
+
 ```
 
-| Attribute        | Count | Exception |
-| ------------- |:-------------:| :-----:|
-| [ValidateDecimal(10)] | 9 | "Please select at least 10." |
 
-If the count is outside the specified range, it gives the following error message.
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"ValidationIdPropertyError"`` | Please select a valid {0}. |
+
+For example, if the ``ProductId`` property length is outside the specified range, it gives the following error message in different languages.
 
 ```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Please select at least 10.",
-  "statusCode": 600
-}
+ EN : "Please select a valid Product."
+ TR : "Lütfen geçerli bir Ürün seçiniz."
 ```
 
-***
-| Properties        | Description|
-| :-------------: |:-----:|
-| LocalizerKey| "Gets or sets the error message spesific content." |
-| FullMessage| "Gets or sets the full error message spesific content." |
-| MinValue| "Minimum decimal value of requested validate scope." |
-| MaxValue| "Maximum decimal value of requested validate scope." |
+Another example, if the ``AttachmentIdList`` property item count is 0, it doesn't give any error message according to DontCheckNullable property.
+
+| Attribute Properties| 
+| :-------------: |
+| (string) MemberNameLocalizerKey | 
+| (bool) DontCheckNullable | 
 
 
-***
-***
-## 5. Regex
-Regular expressions are specially encoded text strings used as patterns for matching sets of strings.
+
+## ValidateListCount
+
+Checks if the number of elements in the list is outside the specified range. If you assign the `LocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property.
+
+### Usage
+
 ```csharp
-[MilvaRegex(typeof(SharedResource), IsRequired = false)]
+
+//This property item count must be greater than 10.
+[ValidateListCount(10, LocalizerKey = "Product" )]
+public List<Product> ProductList { get; set; }
+
+```
+
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"ListCountBelowMin"`` | Please select/send at least {0} {1}. |
+| ``"ListCountMustBe"`` | The number of {0} must be {1}. |
+| ``"ListCountNotValid"`` | The number of {0} must be minimum {1} and maximum {2}. |
+
+For example, if the ``ProductList`` property item count is outside the specified range, it gives the following error message in different languages.
+
+```json
+ EN : "Please select/send at least 10 Product."
+ TR : "Lütfen en az 10 Ürün seçiniz/gönderiniz."
+```
+
+| Attribute Properties| 
+| :-------------: |
+| (string) LocalizerKey | 
+| (int) MinCount | 
+| (int?) MaxCount | 
+
+## MilvaRegex
+
+Regular expressions are specially encoded text strings used as patterns for matching sets of strings. Checks if the value matches the specified regex. If you assign the `MemberNameLocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property.
+
+You can use this attribute with 2 option;
+- You can define regex to the attribute constructor
+- You can define regex to the ``.resx`` file
+
+In the example below, the ``RegexPatternEmail`` key is searched in the ``.resx`` file for the ``Email`` property.
+
+### Usage
+
+```csharp
+
+[MilvaRegex("^(0 (\d{3}) (\d{3}) (\d{2}) (\d{2}))$")]
+public string PhoneNumber { get; set; }
+
+
+[MilvaRegex(IsRequired = false)]
 public string Email { get; set; }
+
 ```
 
-| Attribute        | Value| Exception |
-| ------------- |:-------------:| :-----:|
-| [MilvaRegex(typeof(SharedResource), IsRequired = false)] | "email" | "Email is not in the correct format. Please enter in this format: sample@milvasoft.com" |
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"RegexErrorMessage"`` | {0} is not in the correct format. Please enter in this format: {1} |
 
-If the entered values do not match the specified regex, the following error is thrown. 
+For example, if the ``Email`` property item count is outside the specified range, it gives the following error message in different languages.
 
 ```json
-{
-  "result": {},
-  "errorCodes": [],
-  "success": false,
-  "message": "Email is not in the correct format. Please enter in this format: sample@milvasoft.com",
-  "statusCode": 600
-}
- ```
-
-Also, the desired regex pattern can be applied by writing it into the attribute. 
-
-```csharp
-[MilvaRegex("AnyPattern")]
-public string AnyProperties { get; set; }
+ EN : "Email is not in the correct format. Please enter in this format: milvasoft@milvasoft.com"
+ TR : "Email, düzgün formatta değil. Lütfen şu formatta girin: milvasoft@milvasoft.com"
 ```
 
-***
-| Properties        | Description|
-| :-------------: |:-----:|
-| MemberNameLocalizerKey| "Gets or sets the error message spesific content." |
-| ExampleFormatLocalizerKey| "Gets or sets localized examle regex format." |
-| IsRequired| "Gets or sets property is required." |
+| Attribute Properties| 
+| :-------------: |
+| (string) MemberNameLocalizerKey | 
+| (string) ExampleFormatLocalizerKey | 
+| (bool) IsRequired | 
+
+
+## ValidateEnum
+
+Checks whether the value sent for enum properties is in the enum. If you assign the `LocalizerKey` property, the value you assign is added to the localizer arguments. If you do not assign this property, the default behavior will be to combine the "Localized" prefix with the name of the property. Also, if you return custom error message you can set ``FullMessage`` property to ``true``.
+
+### Usage
+
+```csharp
+
+[ValidateEnum]
+public AttachmentType Type { get; set; }
+
+```
+
+| Default Localizer Key | Sample |
+| ------------- |:-----:|
+| ``"PleaseSelectAValid"`` | Please select a valid {0}. |
+
+For example, if the ``Type`` property value is not among the values defined in the ``AttachmentType`` enum, it gives the following error message in different languages.
+
+```json
+ EN : "Please select a valid Attachment Type."
+ TR : "Lütfen geçerli bir Dosya Tipi seçiniz."
+```
+
+| Attribute Properties| 
+| :-------------: |
+| (string) LocalizerKey | 
+| (bool) FullMessage | 
 
 
 ***
-***
 
-# Action Filter
-## 1. String Parameters Validation
+# Action Filters
+
+There are 2 types of action filters, async and sync. Both are available in the library. In this documentation we will only consider the sync one.
+
+## ValidateStringParameter
+
 It provides control of string parameters to be taken in a method. 
 
 
