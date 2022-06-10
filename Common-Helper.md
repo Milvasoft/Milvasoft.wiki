@@ -152,6 +152,7 @@ Prepares custom validation model for response.
 
 Performs a "between comparision" for dates or times.
 
+### Usage 
 ```csharp
 var date = new DateTime(2022, 5, 5, 5, 5, 5);
 
