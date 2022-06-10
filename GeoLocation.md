@@ -34,4 +34,4 @@ var distance = firstPoint.CalculateDistance(secondPoint);
 
 ```
 
-You can confirm this values from [here](https://www.movable-type.co.uk/scripts/latlong.html)
+You can confirm this values from [here.](https://www.movable-type.co.uk/scripts/latlong.html)
