@@ -1,72 +1,24 @@
-Helper class that makes sending emails in the most convenient way. 
-## 1. Dependency Injection
-The method to inject this class is as follows;
-```csharp
-services.AddSingleton<IMilvaMailSender>(new MilvaMailSender("example@gmail.com",
-                                                             new NetworkCredential("example@gmail.com", "password"),
-                                                             SMTPPORT,
-                                                             "smtphost"));
-```
-## 2. Methods
-MilvaMailSender includes;
-| Properties        | Description| 
-| :-------------: |:-----:|
-| From| "Gets or sets mail sender." |
-| NetworkCredential  | "Gets or sets mail sender credentials." |
-| SmtpPort | "Gets or sets Port of mail sender." |
-| SmtpHost | "Gets or sets Host of mail sender." |
+It sends email via SMTP. You can create an object from the ``MilvaMailSender`` class. In order to benefit from mail send operation with dependency injection, you must register the ``IMilvaMailSender`` type in the service collection.
 
-### 2.1. Milva Send Mail
-Provides send mail.
+### Usage
+
+To register this class to service collection;
+
 ```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     string subject,
-                                     string body,
-                                     bool isBodyHtml = false)
+
+string sender = "example@milvasoft.com";
+
+services.AddSingleton<IMilvaMailSender>(new MilvaMailSender(sender ,
+                                                             new NetworkCredential(sender, "yourpassword"),
+                                                             SmtpPort,
+                                                             "smtphost"));
+
 ```
-For example;
+
 ```csharp
-await _milvaMailSender.MilvaSendMailAsync(user.Email, "MailSubject", "MailBody", isBodyHtml);
+
+await _milvaMailSender.MilvaSendMailAsync("reciever@milvasoft.com", "MailSubject", "MailBody", isBodyHtml : false);
+
 ```
-Another overload;
-```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     MailSubject subject,
-                                     string body,
-                                     bool isBodyHtml = false)
-```
-Send with attachment;
-```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     string subject,
-                                     string body,
-                                     string filePath,
-                                     ContentType contentType,
-                                     bool isBodyHtml = false)
-```
-Another overloads;
-```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     string subject,
-                                     string body,
-                                     List<Attachment> attachments,
-                                     bool isBodyHtml = false)
-```
-```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     string subject,
-                                     string body,
-                                     string base64String,
-                                     string attachmentName,
-                                     bool isBodyHtml = false)
-```
-```csharp
-public async Task MilvaSendMailAsync(string to,
-                                     MailSubject subject,
-                                     string body,
-                                     string filePath,
-                                     ContentType contentType,
-                                     bool isBodyHtml = false)
-```
-***
-***
+
+You can also send files. [For more](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Mail/IMilvaMailSender.cs)
