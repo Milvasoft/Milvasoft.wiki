@@ -61,7 +61,6 @@ The model used to control the blacklist with dependency injection of the attribu
 | Name| Name of invalid string. |
 | Values| Invalid values. |
 
-***
 
 ## OrderByProp
 
