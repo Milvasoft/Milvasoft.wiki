@@ -2,16 +2,6 @@ With the server-side checks, you can throw custom exceptions and catch them with
 
 All exception classes in below inherit from the MilvaBaseException class.
 
-## MilvaDeveloperException
-
-It can be used to distinguish developer-related errors.
-
-## MilvaUserFriendlyException
-
-It can be used to distinguish errors made by the users your application serves.
-
-### Usage
-
 Example middleware for usage example;
 
 ```csharp
@@ -102,6 +92,16 @@ public class ExceptionHandlerMiddleware
 
 ```
 
+## MilvaDeveloperException
+
+It can be used to distinguish developer-related errors.
+
+## MilvaUserFriendlyException
+
+It can be used to distinguish errors made by the users your application serves.
+
+### Usage
+
 ```csharp
 
 ... 
@@ -114,6 +114,8 @@ if(products.IsNullOrEmpty())
 ...
 
 ```
+
+The above middleware catches the error and rewrites the response.
 
 Response;
 
