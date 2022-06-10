@@ -4,7 +4,7 @@ Encryption is a way of scrambling data so that only authorized parties can under
 
 **Milvasoft is not responsible of possible data loss.**
 
-To take advantage of encryption, you must create an object from the ``MilvaEncryptionProvider`` class. In order to benefit from encryption operations with dependency injection, you must register the ``IMilvaEncryptionProvider`` type in the service collection. This class uses [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encryption. You can encrypt/decrypt string or file.
+To take advantage of encryption, you must create an object from the ``MilvaEncryptionProvider`` class. In order to benefit from encryption operations with dependency injection, you must register the ``IMilvaEncryptionProvider`` type in the service collection. This class uses [AES](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) encryption. You can encrypt/decrypt string or file. [For more.](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Helpers/Encryption)
 
 ### Usage
 
