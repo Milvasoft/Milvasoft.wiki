@@ -1,48 +1,40 @@
 Provides scheduled job operations.
+
 # Schedule Configurations
-Schedule config for scheduling jobs.<br>
+
+Schedule config for scheduling jobs.
+
 | Properties        | Description|
 | :-------------: |:-----:|
-| CronExpression | "Cron expression of job." |
-| TimeZoneInfo | "Time zone information of job." |
-| CronFormat | "If seconds requested in cron expression send this property." |
+| CronExpression | Cron expression of job. |
+| TimeZoneInfo | Time zone information of job. |
+| CronFormat | Cron format enum. |
 
-***
-***
+### Usage
 
-# Cron Job Services
-
-## 1. Execute
-Executes the job.
+Create your job class with inherit ``MilvaCronJobService``. 
+Override ``ExecuteAsync`` method. This is the method by which the work is done. Write the job you want to schedule in this method.
 
 ```csharp
- public virtual async Task ExecuteAsync(CancellationToken cancellationToken)
-```
-For Example;
-```csharp
-if (!cancellationToken.IsCancellationRequested){
-    await ExecuteAsync(cancellationToken);
+public class MyCronJob : MilvaCronJobService
+{
+    public MyCronJob(IScheduleConfig scheduleConfig) : base(scheduleConfig)
+    {
+    }
+
+    public override async Task ExecuteAsync(CancellationToken cancellationToken) => Console.WriteLine("Executed!");
 }
-
 ```
 
-***
-***
-# Service Collection Extensions
+Register the required services to service collection.
 
-## 1. Add Cron Job
-Adds scheduled cron job to application.
 ```csharp
-public static IServiceCollection AddMilvaCronJob<TJob>(this IServiceCollection services, Action<IScheduleConfig<TJob>> options) where TJob : MilvaCronJobService
-```
 
-For Example;
-```csharp
 services.AddMilvaCronJob<MyCronJob>(c =>
-     {
-         c.TimeZoneInfo = TimeZoneInfo.Local;
-         c.CronExpression = @"*/5 * * * *";
-     });
+{
+   c.TimeZoneInfo = TimeZoneInfo.Local;
+   c.CronExpression = @"* * * * * *"; // Every second
+   c.CronFormat = CronFormat.IncludeSeconds;
+});
+
 ```
-***
-***
