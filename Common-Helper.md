@@ -1,210 +1,175 @@
 
-This class contains common helper methods.
+This class contains helper methods. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/CommonHelper.cs) to understand what the methods do.
 
-## 1. Property Exists
-Checks if there is a property named `propertyName` in the properties of `typeof(T)`.
+## PropertyExists Methods
+
+Checks whether the specified type has the named property.
+
+### Usage 
+
 ```csharp
- public static bool PropertyExists<T>(string propertyName);
-```
-For example;
-```csharp
-var folderNameOfItem = CommonHelper.PropertyExists<TEntity>(propertyName)
-```
-Another overload;
-```csharp
-public static bool PropertyExists(object content, string propertyName)
-```
-For example;
-```csharp
-var folderNameOfItem = CommonHelper.PropertyExists(content, propertyName);
-```
-Another overload;
-```csharp
-public static bool PropertyExists(Type type, string propertyName)
-```
-For example;
-```csharp
-var folderNameOfItem = CommonHelper.PropertyExists(type, propertyName);
+bool propExists = CommonHelper.PropertyExists<TEntity>("propertyName");
 ```
 
-***
-## 2. Create Order by Key Selector
-Creates order by key selector by `orderByPropertyName`.
 ```csharp
-public static Expression<Func<T, object>> CreateOrderByKeySelector<T>(string orderByPropertyName)
-```
-`MilvaDeveloperException` Throwns when type of `T`'s properties doesn't contain `orderByPropertyName`.
+Poco poco = new();
 
-For example;
-
-```csharp
-Expression<Func<Material, object>> orderByKeySelector = null;
-
-orderByKeySelector = CommonHelper.CreateOrderByKeySelector<Material>(paginationParams.OrderByProperty);
-```
-***
-
-
-## 3. Create Property Selector
-Create property selector predicate.(e.g. i => i.User).
-```csharp
-private static Expression<Func<T, TPropertyType>> CreatePropertySelector<T, TPropertyType>(string propertyName)
-```
-If `T` doesn't contains `propertyName` throwns `MilvaDeveloperException`
-```csharp
-Expression<Func<Material, TPropertyType>> propertySelector = null;
-
-propertySelector = CommonHelper.CreatePropertySelector<Material, TPropertyType>(paginationParams.propertyName);
+bool propExists = poco.PropertyExists("propertyName");
 ```
 
-
-***
-
-
-## 4. Create Required Property Selector
-Create property selector predicate.(e.g. i => i.User).
-
 ```csharp
-private static Expression<Func<T, TPropertyType>> CreateRequiredPropertySelector<T, TPropertyType>(string propertyName)
-```
-If `T` doesn't contains `propertyName` returns null.
+Type pocoType = new Poco().GetType();
 
-***
-
-
-## 5. Ensure Legal Length
-Checks that MinimumLength and MaximumLength have legal values.  Throws `InvalidOperationException` if not.
-```csharp
-public static void EnsureLegalLengths(int maxLength, int minLength, IStringLocalizer stringLocalizer = null)
+bool propExists = pocoType.PropertyExists("propertyName");
 ```
 
-***
-## 6. Guid Converter
-This method return int value to guid value.
+## CreateOrderByKeySelector Methods
+
+Creates order by key selector expression according to property name. If property is not exists thw
+
+### Usage
+
 ```csharp
-public static Guid ToGuid(this int value)
+
+// Output expression : i => i.Roles
+Expression<Func<User, object>> selector = CommonHelper.CreateOrderByKeySelector<User>("Roles");
+
 ```
 
-***
-
-## 7. JSON Converter
-Converts `value` to json string.
 ```csharp
-public static string ToJson(this object value)
+
+// Output expression : i => i.Username
+Expression<Func<User, string>> selector = CommonHelper.CreateOrderByKeySelector<User, string>("Username");
+
 ```
-For example;
+
+##  EnsureLegalLengths
+
+When checking the maximum and minimum length, it controls the maximum and minimum length values.
+
+### Usage
 
 ```csharp
-public class Human
+
+// Throws MilvaUserFriendlyException.
+CommonHelper.EnsureLegalLengths(maxLength : 5, minLength : 10);
+
+```
+
+## GetEnumDesciption
+
+Returns the value of the DescriptionAttribute of the enum value.
+
+### Usage
+
+```csharp
+
+public enum PocoType
 {
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
+   [Description("This is a type!")]
+   SomeType,
 }
 
-var human = new Human{
-    FirstName = "Mark",
-    LastName = "Smith",
+```
+
+```csharp
+
+var enumValue = PocoType.SomeType;
+
+// Output : This is a type!
+var description = enumValue.GetEnumDesciption();
+
+```
+
+## ToGuid
+
+Converts int value to [Guid](https://docs.microsoft.com/tr-tr/dotnet/api/system.guid?view=net-6.0).
+
+### Usage
+```csharp
+
+int intValue = 1;
+
+// Output : "00000001-0000-0000-0000-000000000000"
+var guidValue = intValue.ToGuid();
+
+```
+
+## ToObjectId
+
+Converts int value to [ObjectId](https://mongodb.github.io/mongo-csharp-driver/2.6/apidocs/html/T_MongoDB_Bson_ObjectId.htm).
+
+### Usage
+```csharp
+
+int intValue = 1;
+
+// Output : "000000000000000000000001"
+var objectIdValue = intValue.ToObjectId();
+
+```
+
+
+## ToJson
+
+Converts value to json.
+
+### Usage
+
+```csharp
+
+var poco = new Product
+{
+   Id = 1,
+   Name = "T-Shirt"
+};
+
+var value = poco.ToJson();
+
+```
+
+Output;
+
+```json
+
+{
+   Id : 1,
+   Name : "T-Shirt"
 }
 
-var jsonString = human.ToJson();
-//jsonString is {"FirstName":"Mark","LastName":"Smith"}
 ```
 
-***
+## ToObject
 
-## 8. Custom Error Response
+Converts json string value to specified ``T`` type.
+
+## CustomErrorResponse
+
 Prepares custom validation model for response.
+
+
+## IsBetween Methods
+
+Performs a "between comparision" for dates or times.
+
 ```csharp
-public static ObjectResult CustomErrorResponse(ActionContext actionContext)
+var date = new DateTime(2022, 5, 5, 5, 5, 5);
+
+bool between = date.IsBetween(time1, time2, false);
 ```
 
-***
+## Localizer Methods
 
-## 9. Get Property Value
-Provides get nested property value. e.g. Product.Stock.Amount
-```csharp
-public static object GetPropertyValue(object obj, string propertyName)
-```
-
-***
-
-## 10. Get Enum Description
-Gets enum description.
-```csharp
-public static string GetEnumDesciption<T>(this T enumValue) where T : struct, IConvertible
-```
-
-***
-
-## 11. To Object Id
-Converts `value`'s type to `ObjectId`
-```csharp
-public static ObjectId ToObjectId(this int value)
-```
-
-***
-
-## 12. To Object
-Converts `value` to `T`.
-```csharp
-public static T ToObject<T>(this string value) where T : class
-```
-
-***
-
-## 13. Custom Error Response
-Prepares custom validation model for response.
-```csharp
-public static ObjectResult CustomErrorResponse(ActionContext actionContext)
-```
-
-***
-
-## 14. Is Between
-Compares `date` for whether between `startTime` and `endTime`.<br>
-This is a time comparison not a date comparison.
-```csharp
-public static bool IsBetween(this DateTime date, TimeSpan startTime, TimeSpan endTime)
-```
-Another overload;
-```csharp
-public static bool IsBetween(this DateTime date, TimeSpan compareTime, TimeSpan startTime, TimeSpan endTime)
-```
-Another overload;
-```csharp
-public static bool IsBetween(this DateTime date, DateTime startDate, DateTime endDate)
-```
-Another overload;
-```csharp
- public static bool IsBetween(this DateTime date, TimeSpan time, DateTime startDate, DateTime endDate)
-```
-
-***
-
-## 15. Localizer
 Creates localizer instance if IStringLocalizerFactory registered to service collection.
+
+### Usage
+
 ```csharp
-public static IStringLocalizer GetRequiredLocalizerInstance<TSource>(this IServiceProvider serviceProvider)
+
+...
+
+ var localizer = httpContext.RequestServices.GetRequiredLocalizerInstance<SharedResource>();
+
+...
+
 ```
-Another overload;
-```csharp
-public static IStringLocalizer GetLocalizerInstance<TSource>(this IServiceProvider serviceProvider)
-```
-Another overload;
-```csharp
-public static IStringLocalizer GetRequiredLocalizerInstance<TSource>(this HttpContext context)
-```
-Another overload;
-```csharp
-public static IStringLocalizer GetLocalizerInstance<TSource>(this HttpContext context)
-```
-Another overload;
-```csharp
-public static IStringLocalizer GetRequiredLocalizerInstance(this IServiceProvider serviceProvider, Type resourceType)
-```
-Another overload;
-```csharp
-public static IStringLocalizer GetLocalizerInstance(this IServiceProvider serviceProvider, Type resourceType)
-```
-***
-***
