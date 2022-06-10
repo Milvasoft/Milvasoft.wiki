@@ -1,60 +1,61 @@
-A model is a class with .cs (for C#) as an extension having both properties and methods. Models are used to set or get the data. If your application does not have data, then there is no need for a model. If your application has data, then you need a model. <a href="https://dotnettutorials.net/lesson/model-asp-net-core-mvc/"><b>For more.<b></a><br>
-## 1.Repsonse
-### 1.1 Base Response
+It contains models that you can use in the library or in your projects.
+
+## Response Models
+
+### BaseResponse
+
 Base response model for API responses.
+
 | Properties        | Description| Default Value |
 | :-------------: |:-----:|:-----:|
 | Success| "Information of whether the request was successful." | `true` |
 | Message| "Message of response." | `"Process Succesful!"`|
 | StatusCode| "Http status code of response." |`MilvaStatusCodes.Status200OK`|
 
-If request is success: `Success = true`.
-If request is fail: `Success = false`. 
+### ExceptionResponse
 
-### 1.2 Exception Response
-Model of Exception.
+Response model that can be returned in error situations.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | Result| "Result of request." |
 | ErrorCodes| "Error codes of request, if exists." |
-### 1.3 Object Response
+
+
+### ObjectResponse
+
 Response model for requests that return a object.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | Result| "Result object." |
 
-***
 
-## 2. Communication Model
-Standart communication model. <br>
-For example, it can be used when you have two APIs communicating in a project and these APIs often need the same key when communicating.
-| Properties        | Description| 
-| :-------------: |:-----:|
-| TransmittedModel| "Model transmitted during communication." |
-| TransmittedId| "Key that must always be transmitted during communication." |
+## File Models
 
-***
+### IFileDTO
 
-## 3. IFile DTO
-Abstraction for multiple file upload process.
+Abstraction for file upload process.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | FileName| "Name of file." |
 | File| "File." |
 
-***
+### IFileEntity
 
-## 4. IFile Entity
-Abstraction for multiple file upload process.
+Abstraction for file upload process.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | FileName| "Name of file." |
 | FilePath| "Path of file." |
 
-***
 
-## 5. Invalid String
-Invalid strings for prevent hacking or someting.
+## InvalidString
+
+The model used to control the blacklist with dependency injection of the attributes that perform string validation.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | Name| "Name of invalid string." |
@@ -62,23 +63,22 @@ Invalid strings for prevent hacking or someting.
 
 ***
 
-## 6. Order by Properties
-Order by properties for multiple ordey by in database.
+## OrderByProp
+
+Model used to forward multiple sort requests from the client to the database.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | PropName| "Determines order by Property name of entity." |
 | Ascending| "Determines order by ascending or descending." |
 | Priority| "Priority of order operation. Ex. first order by creation date then order by updated date." |
 
-***
+## PaginationDTO
 
-## 7. Pagination DTO
-Stores pagination information.
+Model for use in retrieving paging parameters from the client.
+
 | Properties        | Description| 
 | :-------------: |:-----:|
 | DTOList| "Items in page." |
 | PageCount| "Page count information." |
 | TotalDataCount| "Total data count of all pages." |
-
-***
-***
