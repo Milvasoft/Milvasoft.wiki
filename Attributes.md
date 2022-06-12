@@ -326,10 +326,10 @@ Provides the attribute validation exclude opportunity. You may need this attribu
 ```csharp
 
 [ValidationFilter(DisabledProperties = "Username")]
-public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO)
+public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO){ ... }
 
 [ValidationFilter(DisabledProperties = "Username,Password")]
-public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO)
+public async Task<IActionResult> UpdateUserAsync(UserUpdateDTO userUpdateDTO){ ... }
 
 ```
 | Properties        | Description|
