@@ -100,4 +100,53 @@ public async Task DoSomethingAsync()
 
 ```
 
-For more methods check [here.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/FileOperations/Abstract/IJsonOperations.cs)
+You can use ``IJsonOperations`` for store connection strings or secret keys encrypted. This methods supports 3 json file structure;
+
+```json
+"connectionstring"
+```
+
+
+```json
+[
+ {
+   "Id": 1,
+   "Name": "poco1",
+   "Which": false
+ },
+ {
+   "Id": 2,
+   "Name": "poco2",
+   "Which": true
+ },
+ {
+   "Id": 3,
+   "Name": "poco3",
+   "Which": true
+ }
+]
+
+```
+
+
+```json
+
+{
+  "Id": 1,
+  "Name": "poco1",
+  "Which": false
+},
+{
+  "Id": 2,
+  "Name": "poco2",
+  "Which": true
+},
+{
+  "Id": 3,
+  "Name": "poco3",
+  "Which": true
+}
+
+```
+
+For more check [here.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/FileOperations/Abstract/IJsonOperations.cs)
