@@ -728,3 +728,7 @@ public static async Task<bool> HasIPAddressAsync(string ipAddress)
 This method returns TRUE if the IP address is registered, FALSE otherwise.
 
 This class have ``sync`` versions of this methods. [For more information.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/NetworkUtil.cs)
+
+# Filter Helpers
+
+It contains helper methods for filtering operations. [For more.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Filter.cs)
