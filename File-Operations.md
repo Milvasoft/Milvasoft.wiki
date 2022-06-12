@@ -103,7 +103,7 @@ public async Task DoSomethingAsync()
 You can use ``IJsonOperations`` for store connection strings or secret keys encrypted. This methods supports 3 json file structure;
 
 ```json
-"connectionstring"
+"samplesecretkey"
 ```
 
 
