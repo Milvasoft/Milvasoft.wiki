@@ -1,91 +1,66 @@
-##  1. Get Pagination Response
-Return `paginationDTO` in `ObjectResponse{T}`.<br>
-```csharp
- public static IActionResult GetPaginationResponse<T>(this PaginationDTO<T> paginationDTO,
-                                                      string successMessage,
-                                                      string errorMessage = null)
-```
-For example;
-```csharp
-var errorMessage = _sharedLocalizer.GetErrorMessage("User", CrudOperation.GetAll);
+In cases where the api returns a response in a specific structure, you must create the response object at each endpoint. This class was created to reduce code duplication, increase readability, and standardize error messages to be returned. There are extension methods according to the response models in the [Models](https://github.com/Milvasoft/Milvasoft/wiki/Models) section. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Response.cs) and [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/ResponseV2.cs) to understand what the methods do.
 
-var users = await _accountService.GetAllUsersAsync(paginationParams).ConfigureAwait(false);
+### Usage
 
-return users.GetPaginationResponse(_defaultSucccessMessage, errorMessage);
-```
-If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br><br>
-Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br><br>
-Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br><br>
-Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
-
-***
-***
-
-
-## 2. Get Object Response
-This get method has **16** overloads.
-Return `ObjectResponse{T}` in `ActionResult`.
-```csharp
-public static IActionResult GetObjectResponse<T>(this List<T> contentList,
-                                                 string successMessage,
-                                                 string errorMessage = null)
-```
-For example;
-```csharp
-var assignment = await _assigmentService.GetUnconfirmedAssignmentsAsync().ConfigureAwait(false);
-
-return assignment.GetObjectResponse("Success");
-```
-If `paginationDTO`. DTOList isn't null or empty, sets the `ObjectResponse{T}`. Message to `successMessage`.<br><br>
-Otherwise if `errorMessage` is null sets the `ObjectResponse{T}`.Message to `LocalizerKeys.DefaultErrorMessage`.<br><br>
-Otherwise sets the `ObjectResponse{T}`. Message to `errorMessage`.<br><br>
-Also in this conditions sets the `ObjectResponse{T}`. StatusCode to `MilvaStatusCodes.Status204NoContent` and `ObjectResponse{T}`. Success to true. Reason to be considered the `ObjectResponse{T}`. Success true is request was successful.<br>
-
-
-***
+Sample from [Response.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Response.cs)
 
 ```csharp
-public static IActionResult GetObjectResponse<T>(this T content,
-                                                 string successMessage,
-                                                 string errorMessage = null)
-```
-For example;
-```csharp
-var errorMessage = _sharedLocalizer.GetErrorMessage("User", CrudOperation.GetById);
 
-var user = await _accountService.GetLoggedInInUserInformationAsync().ConfigureAwait(false);
+[HttpPost("Login")]
+public async Task<IActionResult> LoginAsync([FromBody] LoginDTO loginDTO)
+{
+   var loginResult = await _accountService.LoginAsync(loginDTO);
 
-return user.GetObjectResponse(_defaultSucccessMessage, errorMessage);
-```
-***
+   return loginResult.GetObjectResponse(_sharedLocalizer["SuccessfullyLoginMessage"]);
+}
 
-Run the `asyncTask"` then return `ObjectResponse{T}`.
-```csharp
-public static async Task<IActionResult> GetObjectResponseAsync<T, TKey>(this ConfiguredTaskAwaitable asyncTask,
-                                                                        IEnumerable<TKey> idList,
-                                                                        string successMessage,
-                                                                        string errorMessage = null)
 ```
-For example;
-```csharp
-return await _announcementService.DeleteAnnouncementsAsync(ids).ConfigureAwait(false).GetObjectResponseAsync<AnnouncementDTO, Guid>(ids, "Success").ConfigureAwait(false);
-```
-If `asyncTask` is success sets the `successMessage` to `ObjectResponse{T}` message.<br><br>
-Otherwise you should throw exception and cut the request pipeline in `asyncTask`.
 
-***
+```json
+
+{
+  "result": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+  },
+  "success": true,
+  "message": "Successfully logged in.",
+  "statusCode": 200
+}
+
+```
+
+Sample from [ResponseV2.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/ResponseV2.cs);
 
 ```csharp
- public static async Task<IActionResult> GetObjectResponseAsync<T>(this ConfiguredTaskAwaitable asyncTask, string successMessage)
+
+[HttpGet("Products")]
+public async Task<IActionResult> GetProductsAsync()
+{
+    var products = await _productService.GetProductsAsync();
+
+    return products.GetObjectResponseByEntities(HttpContext, "Product", isFiltering : false);
+}
+
 ```
-For example;
-```csharp
-return await _accountService.SendChangePhoneNumberMailAsync(newPhoneNumber).ConfigureAwait(false).GetObjectResponseAsync<object>(successMessage).ConfigureAwait(false);
+
+```json
+
+{
+  "result": [
+    {
+      "id": 121,
+      "name": "Water",
+      "description": "Water is life!"
+    },
+    {
+      "id": 122,
+      "name": "Tea",
+      "description": "Warm yourself!"
+    }
+  ],
+  "success": true,
+  "message": "The operation was completed successfully.",
+  "statusCode": 200
+}
+
 ```
-
-**In addition to the above overload, there are four more overloads that take guid, object, int and sbyte parameters instead of generic parameters.**
-
-***
-
-***
-
