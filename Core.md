@@ -198,15 +198,15 @@ public class ExceptionHandlerMiddleware
 
 ```
 
-## MilvaDeveloperException
+### MilvaDeveloperException
 
 It can be used to distinguish developer-related errors.
 
-## MilvaUserFriendlyException
+### MilvaUserFriendlyException
 
 It can be used to distinguish errors made by the users your application serves.
 
-### Usage
+#### Usage
 
 ```csharp
 
@@ -238,16 +238,16 @@ Response;
 ```
 
 
-## MilvaValidationException
+### MilvaValidationException
 Error class that can be thrown on validation errors. 
 
-## MilvaTestException
+### MilvaTestException
 An error class that we usually use when testing the application, the text of which we can throw in any situation we specify ourselves.
 
 
 
 
-
+<br>
 
 
 # Extensions
@@ -318,9 +318,9 @@ var upperValue = value.ToUpperFirst();
 # GeoLocation
 Helper for geographic calculations.
 
-# Models
+## Models
 
-### GeoPoint
+#### GeoPoint
 
 | Properties        | Description|
 | :-------------: |:-----:|
@@ -328,11 +328,11 @@ Helper for geographic calculations.
 | Longitude | Longitude of point. |
 
 
-# Extensions
+## Extensions
 
 Extension methods for geo calculation.
 
-## CalculateDistance
+#### CalculateDistance
 
 Calculates the distance in km from `point1` to `point2`.
 
@@ -362,7 +362,7 @@ You can confirm this values from [here.](https://www.movable-type.co.uk/scripts/
 
 ## Request Sender
 
-# What is Http Request ?
+### What is Http Request ?
 
 An HTTP request is made by a client, to a named host, which is located on a server. The aim of the request is to access a resource on the server. To make the request, the client uses components of a URL (Uniform Resource Locator), which includes the information needed to access the resource. The components of a URL explains URLs. [For more information.](https://www.ibm.com/docs/en/cics-ts/5.3?topic=protocol-http-requests)
 
@@ -412,7 +412,7 @@ var response = await httpClient.SendRequestDeserialize<ObjectResponse>(requestMe
 For more overloads check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Request.cs).
 
 
-## Response Modifier
+# Response Modifier
 
 In cases where the api returns a response in a specific structure, you must create the response object at each endpoint. This class was created to reduce code duplication, increase readability, and standardize error messages to be returned. There are extension methods according to the response models in the [Models](https://github.com/Milvasoft/Milvasoft/wiki/Models) section. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Response.cs) and [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/ResponseV2.cs) to understand what the methods do.
 
@@ -481,9 +481,9 @@ public async Task<IActionResult> GetProductsAsync()
 
 ```
 
-## Regex Matcher
+# Regex Matcher
 
-# What Is Regex ?
+## What Is Regex ?
 
 Regular expressions provide a powerful, flexible, and efficient method for processing text. The extensive pattern-matching notation of regular expressions enables you to quickly parse large amounts of text to:
 
@@ -493,10 +493,11 @@ Regular expressions provide a powerful, flexible, and efficient method for proce
 * Add extracted strings to a collection in order to generate a report.<br>
 For many applications that deal with strings or that parse large blocks of text, regular expressions are an indispensable tool. [For more information.](https://docs.microsoft.com/en-us/dotnet/standard/base-types/regular-expressions)
 
-## MatchRegex
+### MatchRegex
 
 Checks whether the entered value conforms to the requested regex or not.
 
+### Usage
 
 ```csharp
 
@@ -511,7 +512,7 @@ var result = value.MatchRegex(regex);
 
 [For more helpers.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/RegexMatcher.cs)
 
-## Common Helper Methods
+# Common Helper Methods
 
 
 This class contains helper methods. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/CommonHelper.cs) to understand what the methods do.
@@ -624,7 +625,6 @@ var objectIdValue = intValue.ToObjectId();
 
 ```
 
-
 ## ToJson
 
 Converts value to json.
@@ -692,7 +692,7 @@ Creates localizer instance if IStringLocalizerFactory registered to service coll
 
 
 
-## Networking
+# Networking
 
 Provides access host machine's network statistics.
 
