@@ -26,3 +26,5 @@ PushTicketResponse response = await expoClient.PushSendAsync(pushTicketRequest);
 
 ```
 
+You can see the models for request and response from [here](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Integrations.Expo/PushNotification).
+
