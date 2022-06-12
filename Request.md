@@ -41,6 +41,7 @@ using var requestMessage Request.CreateRequestMessage(HttpMethod.Post, Encoding.
 // Don't use HttpClient like this in your projects. Use instead AddHttpClient() service collection extension.
 using var httpClient = new HttpClient();
 
+// Sends the request and deserializes the response to the requested type.
 var response = await httpClient.SendRequestDeserialize<ObjectResponse>(requestMessage);
 
 ```
