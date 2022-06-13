@@ -340,5 +340,4 @@ services.AddScoped(sp => sp.GetRequiredService<SamplePooledDbContextScopedFactor
 
 Thats it. Later steps are same as previous sample.
 
-
-
+For other features, please see [here](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.DataAccess.EfCore).
