@@ -23,7 +23,7 @@ The library uses the [Repository Design Pattern](https://codewithmukesh.com/blog
 
 - **Context Repository :** It is a class created to perform operations that are not tied to a specific entity, but directly linked to DbContext. For example, the Transaction operation is an example of this.
 
-- **Include Library :** There are [some patterns](https://docs.microsoft.com/en-us/ef/core/querying/related-data/) in Ef Core to get related data from database. Include Library was created to use [eager loading](https://docs.microsoft.com/en-us/ef/core/querying/related-data/eager) pattern as DbContext independent.
+- **Include Library :** There are [some patterns](https://docs.microsoft.com/en-us/ef/core/querying/related-data/) in Ef Core to get related data from database. Include Library was created to use [eager loading](https://docs.microsoft.com/en-us/ef/core/querying/related-data/eager) pattern as DbContext independent. **Note:** If you do not want to use this structure and prefer a more efficient method instead, you can send projection expressions to all get methods in `BaseRepository`.
 
 Let's do some step-by-step examples with all of these components.
 
