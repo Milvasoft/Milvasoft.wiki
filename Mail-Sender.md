@@ -21,4 +21,4 @@ await _milvaMailSender.MilvaSendMailAsync("reciever@milvasoft.com", "MailSubject
 
 ```
 
-You can also send files. [For more](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Mail/IMilvaMailSender.cs)
+You can also send files. [For more](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Mail/IMilvaMailSender.cs)
