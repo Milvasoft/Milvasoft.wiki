@@ -55,7 +55,7 @@ There are a lot of auditing interfaces, so you can implement the one that you ne
 `IHasModifier` defines the following properties;
   - `LastModifierUserId`
 
-`IAuditable` has multiple versions and inherits from the `IHasModifier`, so it defines the following properties;
+`IAuditable` has multiple versions and inherits from the `IHasModifier` and `ICreationAuditable`, so it defines the following properties;
   - `LastModificationDate`
   - `LastModifierUserId`
   - `LastModifierUser`
@@ -72,7 +72,7 @@ There are a lot of auditing interfaces, so you can implement the one that you ne
 `IHasDeleter` defines the following properties;
   - `DeleterUserId`
 
-`IFullAuditable` has multiple versions and inherits from the `ISoftDeletable` and `IHasDeleter`, so it defines the following properties;
+`IFullAuditable` has multiple versions and inherits from the `ISoftDeletable`,`IHasDeleter`,`ICreationAuditable` and `IAuditable`, so it defines the following properties;
   - `IsDeleted`
   - `DeletionDate`
   - `DeleterUserId`
@@ -117,7 +117,7 @@ Base response model for API responses.
 | :-------------: |:-----:|:-----:|
 | Success| Information of whether the request was successful. | `true` |
 | Message| Message of response. | "Process Succesful!" |
-| StatusCode| Http status code of response. | [MilvaStatusCodes](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Utils/MilvaStatusCodes.cs).Status200OK |
+| StatusCode| Http status code of response. | [MilvaStatusCodes](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Utils/Constants/MilvaStatusCodes.cs).Status200OK |
 
 ### ExceptionResponse
 
@@ -192,7 +192,7 @@ Model for use in retrieving paging parameters from the client.
 
 # Exceptions 
 
-With the server-side checks, you can throw custom exceptions and catch them with a custom middleware. In this way, you can both check for errors without breaking your application and forward your user-friendly messages to the user by rewriting the response. For exception types and overloads check [here](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Helpers/Exceptions).
+With the server-side checks, you can throw custom exceptions and catch them with a custom middleware. In this way, you can both check for errors without breaking your application and forward your user-friendly messages to the user by rewriting the response. For exception types and overloads check [here](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Core/Exceptions).
 
 All exception classes in below inherit from the MilvaBaseException class.
 
@@ -340,7 +340,7 @@ An error class that we usually use when testing the application, the text of whi
 
 # Extensions
 
-Extension methods enable you to "add" methods to existing types without creating a new derived type, recompiling, or otherwise modifying the original type. There are many extension methods in the library. We will explain a few of them, for more you can check [here.](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Helpers/Extensions)
+Extension methods enable you to "add" methods to existing types without creating a new derived type, recompiling, or otherwise modifying the original type. There are many extension methods in the library. We will explain a few of them, for more you can check [here.](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Core/Extensions)
 
 ## Expression Extensions
 
@@ -497,16 +497,16 @@ using var httpClient = new HttpClient();
 var response = await httpClient.SendRequestDeserialize<ObjectResponse>(requestMessage);
 
 ```
-For more overloads check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Request.cs).
+For more overloads check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Request.cs).
 
 
 # Response Modifier
 
-In cases where the api returns a response in a specific structure, you must create the response object at each endpoint. This class was created to reduce code duplication, increase readability, and standardize error messages to be returned. There are extension methods according to the response models in the [Models](https://github.com/Milvasoft/Milvasoft/wiki/Models) section. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Response.cs) and [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/ResponseV2.cs) to understand what the methods do.
+In cases where the api returns a response in a specific structure, you must create the response object at each endpoint. This class was created to reduce code duplication, increase readability, and standardize error messages to be returned. There are extension methods according to the response models in the [Models](https://github.com/Milvasoft/Milvasoft/wiki/Core/#Models) section. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Response.cs) and [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/ResponseV2.cs) to understand what the methods do.
 
 ### Usage
 
-Sample from [Response.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Response.cs)
+Sample from [Response.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Response.cs)
 
 ```csharp
 
@@ -533,7 +533,7 @@ public async Task<IActionResult> LoginAsync([FromBody] LoginDTO loginDTO)
 
 ```
 
-Sample from [ResponseV2.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/ResponseV2.cs);
+Sample from [ResponseV2.cs](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/ResponseV2.cs);
 
 ```csharp
 
@@ -598,12 +598,12 @@ var result = value.MatchRegex(regex);
 
 ```
 
-[For more helpers.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/RegexMatcher.cs)
+[For more helpers.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/RegexMatcher.cs)
 
 # Common Helper Methods
 
 
-This class contains helper methods. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/CommonHelper.cs) to understand what the methods do.
+This class contains helper methods. You can check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/CommonHelper.cs) to understand what the methods do.
 
 ## PropertyExists Methods
 
@@ -815,8 +815,8 @@ public static async Task<bool> HasIPAddressAsync(string ipAddress)
 ```
 This method returns TRUE if the IP address is registered, FALSE otherwise.
 
-This class have ``sync`` versions of this methods. [For more information.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/NetworkUtil.cs)
+This class have ``sync`` versions of this methods. [For more information.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/NetworkUtil.cs)
 
 # Filter Helpers
 
-It contains helper methods for filtering operations. [For more.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Filter.cs)
+It contains helper methods for filtering operations. [For more.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Filter.cs)
