@@ -9,10 +9,10 @@ The library uses the [Repository Design Pattern](https://codewithmukesh.com/blog
 ## Features;
 
 - With [EntityBase](https://github.com/Milvasoft/Milvasoft/wiki/Core#entity-bases) mentioned in [Milvasoft.Core](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Core) layer, you can perform auditing automatically by inheriting only your entities.
-- Despite the use of the Repository Design Pattern, it allows `join` operations to be written in the service layer instead of the data layer. This way you don't create a custom repository for each entity (except in special cases).
+- Although the Repository Design Pattern is used, it allows writing `join` operations at the service layer instead of the data layer. This way you don't create a custom repository for each entity (except in special cases).
 - It allows different people working on the same project to develop projects with exactly the same code standards and performance.
 - Automatically converts DateTime values to `UTC` for you to develop Timezone standalone applications.
-- It ensures that Transaction and Rollback transactions are performed in a standardized way.
+- It ensures that Transaction and Rollback operations are performed in a standardized way.
 - It allows you to easily perform client-side encryption with `AES`.
 
 ## Components;
