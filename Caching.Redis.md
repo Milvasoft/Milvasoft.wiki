@@ -52,6 +52,6 @@ public async Task SetKeyAsync()
 
 ```
 
-**PerformRedisAction Method :** It performs the requested redis action in try catch blocks. If redis client not connected, connects. If an error occurs when performing action or connecting to redis, it throws the [MilvaUserFriendlyException](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Exceptions/MilvaUserFriendlyException.cs) error along with the message key. Provides logging if logger parameter is not null.
+**PerformRedisAction Method :** It performs the requested redis action in try catch blocks. If redis client not connected, connects. If an error occurs when performing action or connecting to redis, it throws the [MilvaUserFriendlyException](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Core/Exceptions/MilvaUserFriendlyException.cs) error along with the message key. Provides logging if logger parameter is not null.
 
-You can see other methods from [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/Caching/IRedisCacheService.cs).
+You can see other methods from [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Caching.Redis/IRedisCacheService.cs).
