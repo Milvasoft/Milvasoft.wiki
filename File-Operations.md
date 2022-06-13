@@ -43,7 +43,7 @@ public async Task<IActionResult> UpdateProductImageAsync(IFormFile formFile)
 
 ```
 
-You can upload multiple file at once. For more check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/FileOperations/Abstract/IJsonOperations.cs).
+You can upload multiple file at once. For more check [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.FileOperations/Concrete/FormFileOperations.cs).
 
 
 
@@ -149,4 +149,4 @@ You can use ``IJsonOperations`` for store connection strings or secret keys encr
 
 ```
 
-For more check [here.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Helpers/FileOperations/Abstract/IJsonOperations.cs)
+For more check [here.](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.FileOperations/Abstract/IJsonOperations.cs)
