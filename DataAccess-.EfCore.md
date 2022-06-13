@@ -2,9 +2,11 @@
 
 Object-relational mapping (ORM) is a programming technique in which a metadata descriptor is used to connect object code to a relational database. ORM converts data between type systems that are unable to coexist within relational databases and OOP languages. [Entity Framework (EF) Core](https://docs.microsoft.com/en-us/ef/core/) is a lightweight, extensible, [open source](https://github.com/dotnet/efcore) and cross-platform version of the popular Entity Framework data access technology. EF Core supports many database engines, see [Database Providers](https://docs.microsoft.com/en-us/ef/core/providers/) for details.
 
+# Data Access with Milva
+
 The library uses the [Repository Design Pattern](https://codewithmukesh.com/blog/repository-pattern-in-aspnet-core/) and EF Core to access the database. It is essentially an abstraction above EF Core. We recommend that you review the EF Core and Repository Design Pattern topics before continuing. Because we will explain assuming you know the basics.
 
-**Features;**
+## Features;
 
 - With [EntityBase](https://github.com/Milvasoft/Milvasoft/wiki/Core#entity-bases) mentioned in [Milvasoft.Core](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Core) layer, you can perform auditing automatically by inheriting only your entities.
 - Despite the use of the Repository Design Pattern, it allows `join` operations to be written in the service layer instead of the data layer. This way you don't create a custom repository for each entity (except in special cases).
@@ -13,21 +15,15 @@ The library uses the [Repository Design Pattern](https://codewithmukesh.com/blog
 - It ensures that Transaction and Rollback transactions are performed in a standardized way.
 - It allows you to easily perform client-side encryption with `AES`.
 
-## Milva DbContext Bases
+## Components;
 
-There are several versions of MilvaDbContext and MilvaDbContextBase for using [DbContext Pooling](https://docs.microsoft.com/en-us/ef/core/performance/advanced-performance-topics?tabs=with-di%2Cwith-constant) or [IdentityDbContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.entityframeworkcore.identitydbcontext?view=aspnetcore-6.0).
+- **Milva DbContext Bases :** There are several versions of MilvaDbContext and MilvaDbContextBase for using [DbContext Pooling](https://docs.microsoft.com/en-us/ef/core/performance/advanced-performance-topics?tabs=with-di%2Cwith-constant) or [IdentityDbContext](https://docs.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.identity.entityframeworkcore.identitydbcontext?view=aspnetcore-6.0).
 
-## Base Repository
+- **Base Repository :** It is a class that contains dozens of methods such as pagination, sorting, grouping, insertion, deletion, update, and you can send most queries to the database with these methods parametrically. These methods are written in accordance with best practices prepared for ef core. All methods have `async` and `sync` versions.
 
-It is a class that contains dozens of methods such as pagination, sorting, grouping, insertion, deletion, update, and you can send most queries to the database with these methods parametrically. These methods are written in accordance with best practices prepared for ef core. All methods have `async` and `sync` versions.
+- **Context Repository :** It is a class created to perform operations that are not tied to a specific entity, but directly linked to DbContext. For example, the Transaction operation is an example of this.
 
-## Context Repository
-
-It is a class created to perform operations that are not tied to a specific entity, but directly linked to DbContext. For example, the Transaction operation is an example of this.
-
-## Include Library
-
-There are [some patterns](https://docs.microsoft.com/en-us/ef/core/querying/related-data/) in Ef Core to get related data from database. Include Library was created to use [eager loading](https://docs.microsoft.com/en-us/ef/core/querying/related-data/eager) pattern as DbContext independent.
+- **Include Library :** There are [some patterns](https://docs.microsoft.com/en-us/ef/core/querying/related-data/) in Ef Core to get related data from database. Include Library was created to use [eager loading](https://docs.microsoft.com/en-us/ef/core/querying/related-data/eager) pattern as DbContext independent.
 
 Let's do some step-by-step examples with all of these components.
 
@@ -71,7 +67,7 @@ public class SampleDbContext : MilvaDbContext<SampleUser, Guid>
     public SampleDbContext(DbContextOptions<SampleDbContext> options,
                            IHttpContextAccessor httpContextAccessor,
                            IAuditConfiguration auditConfiguration,
-                           IMilvaEncryptionProvider provider) : base(options, httpContextAccessor, auditConfiguration, true)
+                           IMilvaEncryptionProvider provider) : base(options, httpContextAccessor, auditConfiguration, useUtcForDateTimes: true)
                         => _provider = provider;
 
     public DbSet<SampleUser> Users { get; set; }
@@ -255,7 +251,7 @@ public class SamplePooledDbContext : MilvaPooledDbContext<SampleUser, Guid>
 {
     private readonly IMilvaEncryptionProvider _provider;
 
-    public SamplePooledDbContext(DbContextOptions<SampleDbContext> options) : base(options)
+    public SamplePooledDbContext(DbContextOptions<SamplePooledDbContext> options) : base(options)
                               => _provider = new MilvaEncryptionProvider(key : "2r5u8x/A?D(G-KaP");
 
     public DbSet<SampleUser> Users { get; set; }
@@ -307,6 +303,8 @@ public class SamplePooledDbContextScopedFactory : IDbContextFactory<SamplePooled
         var context = _pooledFactory.CreateDbContext();
 
         context.HttpMethod = _httpContextAccessor?.HttpContext?.Request?.Method;
+
+        // This is important for adu
         context.UserName = _httpContextAccessor?.HttpContext?.User?.Identity?.Name;
         context.UseUtcForDateTimes = false;
         context.AuditConfiguration = _auditConfiguration;
