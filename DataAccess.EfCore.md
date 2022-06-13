@@ -281,6 +281,8 @@ public class SamplePooledDbContext : MilvaPooledDbContext<SampleUser, Guid>
 
 ```
 
+Create `DbContextFactory` for `DbContext` creation;
+
 ```csharp
 
 public class SamplePooledDbContextScopedFactory : IDbContextFactory<SamplePooledDbContext>
