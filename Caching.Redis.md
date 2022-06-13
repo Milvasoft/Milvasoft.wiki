@@ -1,6 +1,6 @@
 # What is Caching?
 
-Caching is a temporary storage mechanism that allows websites to load information faster. Instead of accessing the database directly, the website will access the cached version and pull the necessary information from the server memory. We make use of some solutions for caching operations. One of them and the most popular is Redis. Redis is an open source (BSD licensed), in-memory data structure store used as a database, cache, message broker, and streaming engine. Library use the StackExchange. Redis library to take advantage of Redis.
+Caching is a temporary storage mechanism that allows websites to load information faster. Instead of accessing the database directly, the website will access the cached version and pull the necessary information from the server memory. We make use of some solutions for caching operations. One of them and the most popular is Redis. Redis is an open source (BSD licensed), in-memory data structure store used as a database, cache, message broker, and streaming engine. Library use the [StackExchange.Redis](https://www.nuget.org/packages/StackExchange.Redis/) library to take advantage of Redis.
 
 You can install Redis from [here](https://redis.io/docs/getting-started/).
 
