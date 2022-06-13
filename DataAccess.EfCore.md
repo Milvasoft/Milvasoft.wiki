@@ -304,7 +304,7 @@ public class SamplePooledDbContextScopedFactory : IDbContextFactory<SamplePooled
 
         context.HttpMethod = _httpContextAccessor?.HttpContext?.Request?.Method;
 
-        // This is important for adu
+        // This is important for auditing
         context.UserName = _httpContextAccessor?.HttpContext?.User?.Identity?.Name;
         context.UseUtcForDateTimes = false;
         context.AuditConfiguration = _auditConfiguration;
