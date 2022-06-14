@@ -119,6 +119,13 @@ public class UserService
                 Username = "testuser",
                 PhoneNumber = (EncryptedString)"+905xxxxxxxxx",
                 RoleReference = role.Id.GetMongoDBRef<SampleRole>(),
+                Actions = new List<AccountAction>
+                {
+                    new AccountAction
+                    {
+                        Action = "Login"
+                    }
+                }
             },
             new SampleUser
             {
@@ -126,6 +133,13 @@ public class UserService
                 Username = "testuser2",
                 PhoneNumber = (EncryptedString)"+905xxxxxxxxx",
                 RoleReference = role.Id.GetMongoDBRef<SampleRole>(),
+                Actions = new List<AccountAction>
+                {
+                    new AccountAction
+                    {
+                        Action = "Logout"
+                    }
+                }
             }
         };
 
@@ -152,4 +166,4 @@ public class UserService
 
 ```
 
-BaseRepository has too many methods. For all methods, please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Abstract/IBaseRepository.cs).
+BaseRepository has too many methods. For all methods, please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Abstract/IBaseRepository.cs). For more NoSqlRelationHelper methods please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Utils/NoSqlRelationHelper.cs).
