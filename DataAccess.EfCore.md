@@ -216,7 +216,7 @@ public class UserService
         var roleName = firstUser.Role.Name;
 
         // It paginates all the records in the database with 1 record on each page and returns the records on the 2nd page. This process takes place in the database.
-        var usersInSecondPage = await _userRepository.GetAsPaginatedAsync(requestedPageNumber: 2, countOfRequestedRecordsInPage: 1);
+        var (usersInSecondPage, pageCount, totalDataCount) = await _userRepository.GetAsPaginatedAsync(requestedPageNumber: 2, countOfRequestedRecordsInPage: 1);
 
         // Output : testuser2
         var someUserUsername = usersInSecondPage.FirstOrDefault().Username;
