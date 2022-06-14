@@ -46,7 +46,7 @@ public class SampleUser : FullAuditableEntityWithCustomUser<SampleUser, Guid, Gu
 
 public class SampleRole : FullAuditableEntityWithCustomUser<SampleUser, Guid, int>
 {
-   public string RoleName { get; set; }
+   public string Name { get; set; }
 
    // Navigation property for join operations.
    public virtual ICollection<SampleUser> Users { get; set; }
