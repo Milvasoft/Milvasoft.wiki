@@ -47,7 +47,7 @@ public class SampleUser : DocumentBase
 
 public class SampleRole : DocumentBase
 {
-   public string RoleName { get; set; }
+   public string Name { get; set; }
 }
 
 public class AccountAction : IEmbedded
@@ -79,3 +79,77 @@ services.AddMilvaMongoHelper(opt =>
 services.AddScoped(typeof(IBaseRepository<>), typeof(BaseRepository<>));
 
 ```
+
+It's time to use the structure we created;
+
+```csharp
+
+public class UserService
+{
+    private readonly IBaseRepository<SampleUser> _userRepository;
+    private readonly IBaseRepository<SampleRole> _roleRepository;
+    private readonly IMongoDatabase _mongoDatabase;
+
+    public UserService(IBaseRepository<SampleUser> userRepository,
+                       IBaseRepository<SampleRole> roleRepository,
+                       IMongoDatabase mongoDatabase)
+    {
+        _userRepository = userRepository;
+        _roleRepository = roleRepository;
+        _mongoDatabase = mongoDatabase;
+    }
+
+    public async Task DoSometingAsync()
+    {
+        var role = new SampleRole
+        {
+            Id = ObjectId.GenerateNewId(),
+            Name = "Sample Role"
+        };
+
+        // Optional. If you do not assign an id, Mongo Driver will automatically assign an id to the inserted record.
+        var firstUserId = ObjectId.GenerateNewId();
+
+        // You do not need to manually set the audit properties mentioned in the Entity Bases section. BaseRepository does this automatically.
+        var users = new List<SampleUser>
+        {
+            new SampleUser
+            {
+                Id = firstUserId,
+                Username = "testuser",
+                PhoneNumber = (EncryptedString)"+905xxxxxxxxx",
+                RoleReference = role.Id.GetMongoDBRef<SampleRole>(),
+            },
+            new SampleUser
+            {
+                Id = ObjectId.GenerateNewId(),
+                Username = "testuser2",
+                PhoneNumber = (EncryptedString)"+905xxxxxxxxx",
+                RoleReference = role.Id.GetMongoDBRef<SampleRole>(),
+            }
+        };
+
+        await _roleRepository.AddAsync(role);
+
+        await _userRepository.AddRangeAsync(users);
+
+        // Gets first user with role. In other words, the join operation is done to the Role database table.
+        var firstUser = await _userRepository.GetByIdAsync(firstUserId);
+
+        // Finds the role the user is referencing from the SampleRole collection and maps it to the Role navigation property. If you want, you can send conditions and projections in other parameters while doing this.
+        await firstUser.MapReferenceAsync(_mongoDatabase, rr => rr.RoleReference, r => r.Role);
+
+        // Output : Sample Role
+        var roleName = firstUser.Role.Name;
+
+        // It paginates all the records in the database with 1 record on each page and returns the records on the 2nd page. This process takes place in the database.
+        var (usersInSecondPage, pageCount, totalDataCount) = await _userRepository.GetAsPaginatedAsync(pageIndex: 2, requestedItemCount: 1, orderByProps: null);
+
+        // Output : testuser2
+        var someUserUsername = usersInSecondPage.FirstOrDefault().Username;
+    }
+}
+
+```
+
+BaseRepository has too many methods. For all methods, please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Abstract/IBaseRepository.cs).
