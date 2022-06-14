@@ -184,14 +184,14 @@ public class UserService
             new SampleUser
             {
                 Id = firstUserId,
-                UserName = "testuser",
+                Username = "testuser",
                 PhoneNumber = "+905xxxxxxxxx",
                 RoleId = 1,
             },
             new SampleUser
             {
                 Id = Guid.NewGuid(),
-                UserName = "testuser2",
+                Username = "testuser2",
                 PhoneNumber = "+905xxxxxxxxx",
                 RoleId = 1,
             }
