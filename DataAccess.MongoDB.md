@@ -166,4 +166,4 @@ public class UserService
 
 ```
 
-BaseRepository has too many methods. For all methods, please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Abstract/IBaseRepository.cs). For more NoSqlRelationHelper methods please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Utils/NoSqlRelationHelper.cs).
+For more methods from base repository and relation helper please see [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Abstract/IBaseRepository.cs) and [here](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.DataAccess.MongoDB/Utils/NoSqlRelationHelper.cs).
