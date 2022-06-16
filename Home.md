@@ -1,4 +1,4 @@
- <div backgroundColor = "white"> 
+<div style="background-color:rgba(255, 255, 255, 0);"> 
 
 <h2 align="center">Milvasoft.Helpers</h2>
   
@@ -50,3 +50,5 @@ PM> Install-Package Milvasoft.Helpers
 ```
 
 After installation, you can use the necessary components according to your needs. You can access detailed information about the helpers in the library from [docs](#docs).
+
+</div> 
