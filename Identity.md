@@ -1,162 +1,102 @@
-## 1. Identity Operations
-Provides Identity operations like sign in, sign out.
-To use it, you must first inherit as follows;
+Includes helper structures for performing account operations such as login, logout, register, sending activation mail and more. The library takes advantage of the structure of the open source [Microsoft.AspNetCore.Identity](https://www.nuget.org/packages/Microsoft.AspNetCore.Identity/).
+
+### Usage
+
+Create `SampleUser` class and inherit from `MilvaUser`. [MilvaUser](https://github.com/Milvasoft/Milvasoft/blob/master/Milvasoft.Identity/Concrete/Entity/MilvaUser.cs) includes properties that can be found in most projects.
+
 ```csharp
- public class AccountService : IdentityOperations<UserManager, DbContext, Localizer, User, Role, Guid, LoginDTO >
-```
-### 1.1. Login
-Login for incoming user. Returns a token if login informations are valid or the user is not lockedout. Otherwise returns the error list.
-```csharp
- public virtual async Task<TLoginResultDTO> LoginAsync(ILoginDTO loginDTO,
-                                                       bool isUserType,
-                                                       IIdentityOperations<TUserManager, TDbContext, TLocalizer, TUser, TRole, TKey, TLoginResultDTO>.UserValidationByUserType userValidationByUserType,
-                                                       DateTime tokenExpiredDate)
-```
-For example;
-```csharp
-await base.LoginAsync(loginDTO,
-                      isMentor,
-                      userValidationByUserType: ValidateUserAsync,
-                      tokenExpiredDate: isMentor ? DateTime.Now.AddDays(100) : DateTime.Now.AddDays(5)).ConfigureAwait(false);
+
+public class SampleUser : MilvaUser<Guid>
+{
+
+}
+
 ```
 
-***
+Setup settings and add required services to service collection.
 
-### 1.2. Logout
-Logout from database. Returns null if already signed out.
 ```csharp
-public virtual async Task<IdentityResult> LogoutAsync()
-```
-For example;
-```csharp
-await _accountService.LogoutAsync().ConfigureAwait(false);
-```
 
-***
+services.AddMilvaIdentity<SampleUser, Guid>()
+        .WithOptions(opt =>
+        {
+            opt.Lockout.DefaultLockoutTimeSpan = new TimeSpan(3, 1, 0);
+            opt.Lockout.MaxFailedAccessAttempts = 5;
+            opt.User.RequireUniqueEmail = false;
+            opt.Password.RequireDigit = false;
+            opt.Password.RequiredLength = 1;
+            opt.Password.RequireLowercase = false;
+            opt.Password.RequireNonAlphanumeric = false;
+            opt.Password.RequireUppercase = false;
+            opt.User.AllowedUserNameCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._";
+        })
+        .WithUserManager<MilvaUserManager<SampleUser, Guid>>();
 
-### 1.3. Delete User 
-Delete user by `userId`.
-```csharp
-public async Task DeleteUserAsync(Guid userId)
-```
-For example;
-```csharp
-await base.DeleteUserAsync(userId).ConfigureAwait(false);
 ```
 
-***
+```csharp
 
-### 1.4. Reset Password
-Resetes current user's password.
-```csharp
-public async Task ResetPasswordAsync(string newPassword)
-```
-For example;
-```csharp
-await base.ResetPasswordAsync("123123").ConfigureAwait(false);
-```
+public class AccountService
+{
+    private readonly IMilvaUserManager<SampleUser, Guid> _userManager;
+    private readonly IGenericRepositoryBase<SampleUser,Guid> _userRepository;
 
-***
+    public AccountService(IMilvaUserManager<SampleUser, Guid> userManager, IGenericRepositoryBase<SampleUser,Guid> userRepository)
+    {
+        _userManager = userManager; 
+        _userRepository = userRepository;
+    }
 
-### 1.5. Change Current User Password
-Change current user's password.
-```csharp
-public async Task<IdentityResult> ChangeCurrentUserPasswordAsync(string oldPassword, string newPassword)
-```
-For example;
-```csharp
-await base.ChangeCurrentUserPasswordAsync(passDTO.OldPassword, passDTO.NewPassword);
-```
+    public async Task RegisterAsync(RegisterDTO sampleRegisterDTO)
+    {
+        ...validation code...
 
-***
+        SampleUser userToBeRegister = new()
+        {
+            UserName = sampleRegisterDTO.UserName,
+            PhoneNumber = sampleRegisterDTO.PhoneNumber,
+            PhoneNumberConfirmed = true,
+            Email = sampleRegisterDTO.Email,
+            EmailConfirmed = true,
+            TwoFactorEnabled = sampleRegisterDTO.TwoFactorEnabled,
+            LockoutEnabled = sampleRegisterDTO.LockoutEnabled     
+        };
 
-### 1.6. Change Password
-Changes `user` password.
-```csharp
-public virtual async Task<IdentityResult> ChangePasswordAsync(TUser user, string currentPassword, string newPassword)
-```
-For example;
-```csharp
-await base.ChangePasswordAsync(user, passDTO.OldPassword, passDTO.NewPassword);
-```
+        // Validates the "UserName" and "Email" information of the user to be registered according to the settings specified in "Startup.cs". 
+        // Assigns "Normalized..." properties. 
+        // Hashes the password and assigns it to the relevant column.
+        userToBeSignUp = _userManager.ConfigureForCreate(userToBeRegister, sampleRegisterDTO.Password);
+     
+        await _userRepository.AddAsync(userToBeRegister);
+    }
+    
+    public async Task SendVerificationEmailAsync(string userName)
+    {
+        var user = await _userRepository.GetFirstOrDefault(u => u.UserName == userName);
 
-***
-### 1.7. Change Email
-Changes `user` email.
-```csharp
-public virtual async Task<IdentityResult> ChangeEmailAsync(TUser user, string newEmail, string token)
-```
-For example;
-```csharp
-await base.ChangeEmailAsync(user, "newEmail", "token");
-```
-***
+        // Generates tokens to be placed in the verification mail to be sent.
+        var verificationToken = _userManager.GenerateUserToken(user, Purpose.EmailConfirm);
 
-### 1.7. Change Phone Number
-Changes `user` phone number.
-```csharp
-public virtual async Task<IdentityResult> ChangePhoneNumberAsync(TUser user, string newPhoneNumber, string token)
-```
-For example;
-```csharp
-await base.ChangeEmailAsync(user, "newNumber", "token");
-```
-***
+        ...mail send code...
+    }
 
-### 1.8. Validate User
-Validating user to login.
-```csharp
-public virtual async Task<(TUser tUser, TLoginResultDTO loginResult)> ValidateUserAsync(ILoginDTO loginDTO, TUser user)
-```
-For example;
-```csharp
-await base.ValidateUserAsync(loginDTO, user).ConfigureAwait(false);
+    
+    public async Task VerifyEmailAsync(string userName, string verificationToken)
+    {
+        var user = await _userRepository.GetFirstOrDefault(u => u.UserName == userName) ?? throw new MilvaUserFriendlyException("InvalidVerificationToken");
+        
+        // Validates token.
+        var result = _lazyUserManager.Value.VerifyUserToken(user, Purpose.EmailConfirm, verificationToken);
+
+        if (!result)
+            MilvaIdentityExceptionThrower.ThrowInvalidToken();// Throws MilvaUserFriendlyException with "IdentityInvalidToken" localizer key.
+
+        user.EmailConfirmed = true;
+
+        await _userRepository.UpdateAsync(user);
+    }
+}
+
 ```
 
-***
-### 1.9. Generate Token with Role
-Roll is added according to user type and token is produced.
-```csharp
-public virtual async Task<IToken> GenerateTokenWithRoleAsync(TUser user, DateTime tokenExpiredDate)
-```
-For example;
-```csharp
-await GenerateTokenWithRoleAsync(user: user, TokenExpiredDate).ConfigureAwait(false);
-```
-
-***
-### 1.10. Generate Token
-If Authentication is successful, JWT tokens are generated.
-```csharp
-public virtual IToken GenerateToken(string username, IList<string> roles, DateTime tokenExpiredDate)
-```
-For example;
-```csharp
-var newToken = GenerateToken(username: user.UserName, roles: roles, tokenExpiredDate);
-```
-
-***
-### 1.11. Validate Token Get Expired Time
-Decode process of token returns the time inside by decoding the token.
-```csharp
-public virtual DateTime? ValidateTokenGetExpiredTime(string token)
-```
-For example;
-```csharp
-var tokenExpiredDate = ValidateTokenGetExpiredTime("token");
-```
-
-***
-
-### 1.12. Get Principal For Access Token
-Returns claims in token for token decode.
-```csharp
-public virtual ClaimsPrincipal GetPrincipalForAccessToken(string token)
-```
-For example;
-```csharp
-var principalAccessToken = GetPrincipalForAccessToken("token");
-```
-
-***
-***
+For more please see [here](https://github.com/Milvasoft/Milvasoft/tree/master/Milvasoft.Identity/Concrete).
